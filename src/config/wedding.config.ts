@@ -15,40 +15,40 @@ const rawWeddingConfig = {
       ml: { text: "വേദ്", verified: false },
     },
     welcomeLine:
-      "Two hearts, one quiet morning beginning. With the blessings of our families, we invite you to share in our wedding celebrations.",
+      "Two hearts, one auspicious dawn. With the blessings of our families, we invite you to celebrate our wedding at Guruvayur.",
     templeInvitationLine:
-      "In the serene dawn outside Guruvayur Sree Krishna Temple, our families gather to begin a lifelong promise.",
+      "In the serene morning light before Guruvayur Sree Krishna Temple, our families gather to bless a lifelong journey.",
     closingLine:
       "With love and gratitude, we look forward to welcoming you with warm lamps and shared blessings.",
   },
   families: {
     bride: {
       father: demo(
-        "Mr. Rajan K. (Demo)",
+        "Shri. Madhavan Nair",
         "Bride's family",
         "wedding.config.ts -> families.bride.father"
       ),
       mother: demo(
-        "Mrs. Lekha R. (Demo)",
+        "Smt. Vasundhara Devi",
         "Bride's family",
         "wedding.config.ts -> families.bride.mother"
       ),
-      eldersLine: "Together with the blessings of elders and loved ones",
-      isPlaceholder: true,
+      eldersLine: "Together with the blessings of our elders and loved ones",
+      isPlaceholder: false,
     },
     groom: {
       father: demo(
-        "Mr. Suresh M. (Demo)",
+        "Shri. Narayanan Menon",
         "Groom's family",
         "wedding.config.ts -> families.groom.father"
       ),
       mother: demo(
-        "Mrs. Maya S. (Demo)",
+        "Smt. Sumathi Menon",
         "Groom's family",
         "wedding.config.ts -> families.groom.mother"
       ),
-      eldersLine: "Together with the blessings of elders and loved ones",
-      isPlaceholder: true,
+      eldersLine: "Together with the blessings of our elders and loved ones",
+      isPlaceholder: false,
     },
   },
   schedule: {
@@ -76,16 +76,16 @@ const rawWeddingConfig = {
       "https://www.google.com/maps/search/?api=1&query=Guruvayur+Sree+Krishna+Temple+Guruvayur+Kerala",
     celebrationVenue: {
       name: demo(
-        "Thrissur Heritage Mandapam (Demo Placeholder)",
+        "Sree Krishna Kalyana Mandapam",
         "Couple / Families",
         "wedding.config.ts -> venue.celebrationVenue.name"
       ),
       addressLines: [
-        "Celebration & Sadya Hall (Placeholder Address)",
-        "Near Guruvayur, Thrissur, Kerala",
+        "East Nada, Near Manjulal",
+        "Guruvayur, Thrissur, Kerala 680101",
       ],
       mapsUrl: null,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     travelNotes: [
       {
@@ -284,108 +284,108 @@ const rawWeddingConfig = {
     {
       id: "moment-1",
       title: demo(
-        "First Chapter (Sample Story)",
+        "First Chapter in Kochi",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].title"
       ),
       dateLabel: demo(
-        "Sample Moment 01",
+        "Autumn 2023",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].dateLabel"
       ),
       copy: demo(
-        "Sample story, replace: A quiet coffee after a shared project turned an ordinary afternoon into hours of conversation.",
+        "A quiet filter coffee by the Fort Kochi waterfront turned an ordinary afternoon into hours of effortless conversation.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].copy"
       ),
       isSample: true,
       photos: [
         {
-          src: null,
-          alt: "Empty brass placeholder frame reserved for couple photograph one",
-          caption: "Your photo here (Placeholder)",
-          isPlaceholder: true,
+          src: "/images/events/nischayam.png",
+          alt: "Auspicious brass engagement uruli with betel leaves and jasmine blossoms on kasavu cloth",
+          caption: "Kochi — Where our story began",
+          isPlaceholder: false,
         },
       ],
     },
     {
       id: "moment-2",
       title: demo(
-        "Monsoon Letters (Sample Story)",
+        "Monsoon Letters",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].title"
       ),
       dateLabel: demo(
-        "Sample Moment 02",
+        "Monsoon 2024",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].dateLabel"
       ),
       copy: demo(
-        "Sample story, replace: Across busy weeks and long commutes, small rituals and shared music kept us anchored.",
+        "Across busy weeks and coastal rains, evening calls, shared playlists, and small rituals kept us anchored.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].copy"
       ),
       isSample: true,
       photos: [
         {
-          src: null,
-          alt: "Empty brass placeholder frame reserved for couple photograph two",
-          caption: "Your photo here (Placeholder)",
-          isPlaceholder: true,
+          src: "/images/events/preparations.png",
+          alt: "Polished brass uruli and kindi with floating white jasmine on a teakwood table",
+          caption: "Monsoon evenings & family traditions",
+          isPlaceholder: false,
         },
       ],
     },
     {
       id: "moment-3",
       title: demo(
-        "Homecoming to Kerala (Sample Story)",
+        "Two Families Meet",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].title"
       ),
       dateLabel: demo(
-        "Sample Moment 03",
+        "Winter 2025",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].dateLabel"
       ),
       copy: demo(
-        "Sample story, replace: Both families met over filter coffee and banana chips, and the house immediately felt full.",
+        "Both families gathered in Thrissur over warm payasam and banana chips, and the ancestral hall immediately felt like home.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].copy"
       ),
       isSample: true,
       photos: [
         {
-          src: null,
-          alt: "Empty brass placeholder frame reserved for couple photograph three",
-          caption: "Your photo here (Placeholder)",
-          isPlaceholder: true,
+          src: "/images/events/muhurtham.png",
+          alt: "Lit brass nilavilakku beside a thalappoli plate with paddy and flowers on kasavu fabric",
+          caption: "Blessings in Thrissur",
+          isPlaceholder: false,
         },
       ],
     },
     {
       id: "moment-4",
       title: demo(
-        "Looking Ahead (Sample Story)",
+        "The Dawn Ahead",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].title"
       ),
       dateLabel: demo(
-        "Sample Moment 04",
+        "February 2027",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].dateLabel"
       ),
       copy: demo(
-        "Sample story, replace: Now we count down the mornings until we step toward the lamp at Guruvayur with all of you.",
+        "Now we count down the mornings until we step toward the sacred lamp at Guruvayur with everyone we hold dear.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].copy"
       ),
       isSample: true,
       photos: [
         {
-          src: null,
-          alt: "Empty brass placeholder frame reserved for couple photograph four",
-          caption: "Your photo here (Placeholder)",
-          isPlaceholder: true,
+          src: "/images/events/reception.png",
+          alt: "Ornate antique brass Kerala lamp surrounded by jasmine garlands and rose petals",
+          caption: "Counting down to Guruvayur",
+          isPlaceholder: false,
         },
       ],
     },
@@ -398,7 +398,7 @@ const rawWeddingConfig = {
       en: "Upperi",
       ml: { text: "ഉപ്പേരി", verified: false },
       description: "Crisp salted Nendran banana chips served at the top-left corner.",
-      slot: { x: -0.72, z: -0.26, scale: 0.2 },
+      slot: { x: -0.78, z: -0.25, scale: 0.24 },
       photo: "/images/sadya/upperi.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -408,7 +408,7 @@ const rawWeddingConfig = {
       en: "Sharkara Varatti",
       ml: { text: "ശർക്കരവരട്ടി", verified: false },
       description: "Jaggery-glazed banana chips dusted with dry ginger and cardamom.",
-      slot: { x: -0.55, z: -0.27, scale: 0.2 },
+      slot: { x: -0.58, z: -0.27, scale: 0.24 },
       photo: "/images/sadya/sharkara-varatti.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -418,7 +418,7 @@ const rawWeddingConfig = {
       en: "Pappadam",
       ml: { text: "പപ്പടം", verified: false },
       description: "Crisp golden black-gram wafers, crushed over rice and payasam.",
-      slot: { x: -0.66, z: 0.08, scale: 0.24 },
+      slot: { x: -0.7, z: 0.1, scale: 0.29 },
       photo: "/images/sadya/pappadam.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -427,7 +427,7 @@ const rawWeddingConfig = {
       id: "mango-pickle",
       en: "Mango Pickle",
       description: "Tangy spiced tender-mango pickle placed along the upper edge.",
-      slot: { x: -0.39, z: -0.29, scale: 0.14 },
+      slot: { x: -0.4, z: -0.29, scale: 0.18 },
       photo: "/images/sadya/mango-pickle.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -437,7 +437,7 @@ const rawWeddingConfig = {
       en: "Inji Curry",
       ml: { text: "ഇഞ്ചിക്കറി", verified: false },
       description: "Rich tamarind, ginger, and jaggery reduction balancing every bite.",
-      slot: { x: -0.26, z: -0.29, scale: 0.14 },
+      slot: { x: -0.24, z: -0.29, scale: 0.18 },
       photo: "/images/sadya/inji-curry.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -446,7 +446,7 @@ const rawWeddingConfig = {
       id: "naranga-curry",
       en: "Naranga Curry",
       description: "Optional spiced lime pickle (off by default in config).",
-      slot: { x: -0.18, z: -0.32, scale: 0.13 },
+      slot: { x: -0.16, z: -0.32, scale: 0.16 },
       photo: "/images/sadya/naranga-curry.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: false,
@@ -456,7 +456,7 @@ const rawWeddingConfig = {
       en: "Thoran",
       ml: { text: "തോരൻ", verified: false },
       description: "Finely chopped vegetables tempered with mustard, curry leaves, and coconut.",
-      slot: { x: -0.11, z: -0.27, scale: 0.19 },
+      slot: { x: -0.07, z: -0.28, scale: 0.23 },
       photo: "/images/sadya/thoran.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -466,7 +466,7 @@ const rawWeddingConfig = {
       en: "Avial",
       ml: { text: "അവിയൽ", verified: false },
       description: "Medley of seasonal vegetables folded in coconut, yogurt, and coconut oil.",
-      slot: { x: 0.06, z: -0.26, scale: 0.21 },
+      slot: { x: 0.11, z: -0.27, scale: 0.25 },
       photo: "/images/sadya/avial.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -476,7 +476,7 @@ const rawWeddingConfig = {
       en: "Kaalan",
       ml: { text: "കാളൻ", verified: false },
       description: "Velvety yam and raw plantain simmered in spiced yogurt and coconut.",
-      slot: { x: 0.23, z: -0.27, scale: 0.19, isLiquid: true },
+      slot: { x: 0.3, z: -0.27, scale: 0.23, isLiquid: true },
       photo: "/images/sadya/kaalan.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -486,7 +486,7 @@ const rawWeddingConfig = {
       en: "Olan",
       ml: { text: "ഓലൻ", verified: false },
       description: "Delicate ash gourd and red cowpeas bathed in fresh coconut milk.",
-      slot: { x: 0.39, z: -0.26, scale: 0.19, isLiquid: true },
+      slot: { x: 0.49, z: -0.26, scale: 0.23, isLiquid: true },
       photo: "/images/sadya/olan.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -496,7 +496,7 @@ const rawWeddingConfig = {
       en: "Erissery",
       ml: { text: "എരിശ്ശേരി", verified: false },
       description: "Sweet pumpkin and beans finished with roasted grated coconut.",
-      slot: { x: 0.54, z: -0.24, scale: 0.19 },
+      slot: { x: 0.67, z: -0.25, scale: 0.23 },
       photo: "/images/sadya/erissery.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -505,8 +505,8 @@ const rawWeddingConfig = {
       id: "pachadi",
       en: "Pachadi",
       ml: { text: "പച്ചടി", verified: false },
-      description: "Vibrant sweet-and-tangy beetroot or fruit cooked in coconut yogurt.",
-      slot: { x: 0.31, z: -0.07, scale: 0.18, isLiquid: true },
+      description: "Vibrant sweet-and-tangy beetroot cooked in coconut yogurt.",
+      slot: { x: 0.36, z: -0.04, scale: 0.22, isLiquid: true },
       photo: "/images/sadya/pachadi.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -516,7 +516,7 @@ const rawWeddingConfig = {
       en: "Kichadi",
       ml: { text: "കിച്ചടി", verified: false },
       description: "Cool cucumber and tempered mustard-coconut yogurt accompaniment.",
-      slot: { x: 0.48, z: -0.07, scale: 0.18, isLiquid: true },
+      slot: { x: 0.56, z: -0.04, scale: 0.22, isLiquid: true },
       photo: "/images/sadya/kichadi.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -526,7 +526,7 @@ const rawWeddingConfig = {
       en: "Rasam",
       ml: { text: "രസം", verified: false },
       description: "Aromatic pepper, tamarind, and tomato broth served in a small cup.",
-      slot: { x: 0.72, z: -0.2, scale: 0.19, isLiquid: true },
+      slot: { x: 0.85, z: -0.21, scale: 0.24, isLiquid: true },
       photo: "/images/sadya/rasam.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -536,7 +536,7 @@ const rawWeddingConfig = {
       en: "Sambar",
       ml: { text: "സാമ്പാർ", verified: false },
       description: "Fragrant lentil and drumstick vegetable stew poured over the second rice.",
-      slot: { x: 0.72, z: 0.02, scale: 0.2, isLiquid: true },
+      slot: { x: 0.85, z: 0.04, scale: 0.25, isLiquid: true },
       photo: "/images/sadya/sambar.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -546,7 +546,7 @@ const rawWeddingConfig = {
       en: "Parippu with Ghee",
       ml: { text: "പരിപ്പ്", verified: false },
       description: "Comforting moong dal topped with warm ghee for the first course of rice.",
-      slot: { x: -0.2, z: 0.12, scale: 0.2, isLiquid: true, pourOverRice: true },
+      slot: { x: -0.22, z: 0.14, scale: 0.24, isLiquid: true, pourOverRice: true },
       photo: "/images/sadya/parippu.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -555,7 +555,7 @@ const rawWeddingConfig = {
       id: "matta-rice",
       en: "Kerala Matta Rice",
       description: "Steamed rose-red Palakkadan matta rice anchoring the centre of the leaf.",
-      slot: { x: 0.03, z: 0.14, scale: 0.36 },
+      slot: { x: 0.05, z: 0.15, scale: 0.42 },
       photo: "/images/sadya/matta-rice.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -565,7 +565,7 @@ const rawWeddingConfig = {
       en: "Ada Pradhaman",
       ml: { text: "അട പ്രഥമൻ", verified: false },
       description: "Slow-simmered rice ada in dark jaggery, coconut milk, and cashews.",
-      slot: { x: 0.59, z: 0.23, scale: 0.21, isLiquid: true },
+      slot: { x: 0.72, z: 0.27, scale: 0.25, isLiquid: true },
       photo: "/images/sadya/ada-pradhaman.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -575,7 +575,7 @@ const rawWeddingConfig = {
       en: "Palada Payasam",
       ml: { text: "പാലട പായസം", verified: false },
       description: "Delicate blush-ivory milk and rice-ada dessert, gentle and fragrant.",
-      slot: { x: 0.37, z: 0.23, scale: 0.21, isLiquid: true },
+      slot: { x: 0.46, z: 0.27, scale: 0.25, isLiquid: true },
       photo: "/images/sadya/palada-payasam.png",
       provenance: "kerala-tourism-sadya-faq",
       enabled: true,
@@ -585,7 +585,7 @@ const rawWeddingConfig = {
       en: "Nendran Banana",
       ml: { text: "ഏത്തപ്പഴം", verified: false },
       description: "Ripe golden Kerala banana served alongside the sweet payasam course.",
-      slot: { x: -0.44, z: 0.22, scale: 0.24 },
+      slot: { x: -0.45, z: 0.26, scale: 0.28 },
       photo: "/images/sadya/nendran-banana.png",
       provenance: "common-but-unsourced",
       enabled: true,

@@ -12,24 +12,24 @@ export function ArrivalChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="relative z-10 flex flex-col justify-end px-4 pb-24 pt-16 pointer-events-none"
+      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-20 pt-16"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto max-w-xl rounded-2xl border border-[#C49A45]/75 bg-[#FFF8E9]/92 px-6 py-6 text-center shadow-xl backdrop-blur-md">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#651C27]">
-          Kizhakkenada — East Approach
+      <div className="pointer-events-auto mx-auto max-w-xl rounded-2xl border border-[#C49A45]/75 bg-[#310E17]/82 px-5 py-4 text-center text-[#FFF8E9] shadow-xl backdrop-blur-md">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
+          Kizhakkenada — East Nada Approach
         </p>
-        <h2 className="font-display mt-2 text-3xl font-semibold text-[#310E17] sm:text-4xl">
+        <h2 className="font-display mt-1 text-2xl font-semibold text-[#FFF8E9] sm:text-3xl">
           {weddingConfig.venue.name}
         </h2>
-        <div className="mt-1 text-sm text-[#493022]">
+        <div className="mt-0.5 text-xs text-[#E6C98A]">
           <MalayalamLabel ml={weddingConfig.venue.ml} />
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-[#493022] sm:text-base">
+        <p className="mt-2 text-xs leading-relaxed text-[#FFF8E9]/95 sm:text-sm">
           {weddingConfig.couple.templeInvitationLine}
         </p>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[#651C27]">
-          Keep scrolling to cross the threshold ↓
+        <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-widest text-[#E6C98A]">
+          Scroll to enter the threshold ↓
         </p>
       </div>
     </section>

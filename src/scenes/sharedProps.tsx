@@ -10,16 +10,68 @@ import { useUIStore } from "@/stores/uiStore";
  * Reusable warm brass material props (PBR gold/bell-metal, roughness 0.35-0.45)
  */
 export const BRASS_PROPS = {
-  color: "#C49A45",
-  metalness: 0.9,
-  roughness: 0.38,
+  color: "#D4A84E",
+  metalness: 0.92,
+  roughness: 0.32,
 } as const;
 
 export const BELL_METAL_PROPS = {
   color: "#8E6F32",
-  metalness: 0.86,
-  roughness: 0.44,
+  metalness: 0.88,
+  roughness: 0.38,
 } as const;
+
+/**
+ * Builds an authentic rectangular hipped Kerala temple roof geometry
+ * (wide horizontal sweep, steep pitch, rectangular footprint instead of square pyramid).
+ */
+export function buildKeralaHippedRoofGeometry(
+  baseWidth: number,
+  baseDepth: number,
+  ridgeWidth: number,
+  height: number
+): THREE.BufferGeometry {
+  const hw = baseWidth / 2;
+  const hd = baseDepth / 2;
+  const rw = ridgeWidth / 2;
+
+  // 4 bottom corners + 2 ridge endpoints
+  const bl = [-hw, 0, hd];
+  const br = [hw, 0, hd];
+  const tr = [hw, 0, -hd];
+  const tl = [-hw, 0, -hd];
+  const rl = [-rw, height, 0];
+  const rr = [rw, height, 0];
+
+  const verts = new Float32Array([
+    // Front slope (quad -> 2 tris)
+    ...bl, ...br, ...rr,
+    ...bl, ...rr, ...rl,
+    // Back slope
+    ...tr, ...tl, ...rl,
+    ...tr, ...rl, ...rr,
+    // Left hip triangle
+    ...tl, ...bl, ...rl,
+    // Right hip triangle
+    ...br, ...tr, ...rr,
+  ]);
+
+  // Planar UV mapping for clay roof tiles
+  const uvs = new Float32Array([
+    0, 0, 3, 0, 2.5, 1,
+    0, 0, 2.5, 1, 0.5, 1,
+    0, 0, 3, 0, 2.5, 1,
+    0, 0, 2.5, 1, 0.5, 1,
+    0, 0, 1.5, 0, 0.75, 1,
+    0, 0, 1.5, 0, 0.75, 1,
+  ]);
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(verts, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  geo.computeVertexNormals();
+  return geo;
+}
 
 /**
  * Small glowing flame with additive soft sprite (no post-processing needed).
@@ -63,7 +115,7 @@ export function LampFlame({
           map={glowTex}
           color="#FFB84D"
           transparent
-          opacity={Math.min(1, 0.72 * intensity)}
+          opacity={Math.min(1, 0.75 * intensity)}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -113,7 +165,7 @@ export function ProceduralNilavilakku({
   return (
     <group position={position} scale={scale}>
       <mesh castShadow receiveShadow>
-        <latheGeometry args={[pts, 24]} />
+        <latheGeometry args={[pts, 28]} />
         <meshStandardMaterial {...BRASS_PROPS} />
       </mesh>
       {[0, 1, 2, 3, 4].map((i) => {
@@ -135,7 +187,7 @@ export function ProceduralNilavilakku({
               <sphereGeometry args={[0.045, 8, 8]} />
               <meshStandardMaterial {...BRASS_PROPS} />
             </mesh>
-            <LampFlame lit={isLit} scale={0.75} />
+            <LampFlame lit={isLit} scale={0.78} />
           </group>
         );
       })}
@@ -222,15 +274,14 @@ export function InstancedJasminePetals({
         side={THREE.DoubleSide}
         roughness={0.6}
         emissive="#FFF0CC"
-        emissiveIntensity={0.18}
+        emissiveIntensity={0.22}
       />
     </instancedMesh>
   );
 }
 
 /**
- * Instanced coconut palm grove silhouettes framing Kerala temple scenes
- * (multi-frond radial fan per crown for authentic tropical silhouette).
+ * Instanced coconut palm grove with segmented arching fronds & coconuts.
  */
 export function InstancedCoconutPalms({
   positions,
@@ -240,7 +291,7 @@ export function InstancedCoconutPalms({
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const frondRef = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
-  const frondsPerPalm = 7;
+  const frondsPerPalm = 18; // 9 fronds x 2 arch segments each
 
   useEffect(() => {
     const trunks = trunkRef.current;
@@ -248,29 +299,41 @@ export function InstancedCoconutPalms({
     if (!trunks || !fronds) return;
 
     positions.forEach(([x, y, z, s], i) => {
-      const lean = ((i % 2 === 0 ? 1 : -1) * 0.08) + ((i % 3) * 0.02);
-      dummy.position.set(x, y + 3.2 * s, z);
-      dummy.rotation.set(lean * 0.5, i * 1.1, lean);
+      const lean = ((i % 2 === 0 ? 1 : -1) * 0.09) + ((i % 3) * 0.02);
+      dummy.position.set(x, y + 3.4 * s, z);
+      dummy.rotation.set(lean * 0.4, i * 1.1, lean);
       dummy.scale.set(s, s, s);
       dummy.updateMatrix();
       trunks.setMatrixAt(i, dummy.matrix);
 
-      const cx = x - Math.sin(lean) * 3.1 * s;
-      const cy = y + 6.35 * s;
+      const cx = x - Math.sin(lean) * 3.3 * s;
+      const cy = y + 6.75 * s;
       const cz = z;
 
-      for (let f = 0; f < frondsPerPalm; f++) {
-        const yaw = (f / frondsPerPalm) * Math.PI * 2 + i * 0.5;
-        const droop = 0.42 + (f % 2) * 0.18;
+      for (let f = 0; f < 9; f++) {
+        const yaw = (f / 9) * Math.PI * 2 + i * 0.6;
+        const baseIdx = i * frondsPerPalm + f * 2;
+        // Inner ascending rib
         dummy.position.set(
-          cx + Math.cos(yaw) * 1.05 * s,
-          cy - Math.sin(droop) * 0.35 * s,
-          cz + Math.sin(yaw) * 1.05 * s
+          cx + Math.cos(yaw) * 0.85 * s,
+          cy + 0.15 * s,
+          cz + Math.sin(yaw) * 0.85 * s
         );
-        dummy.rotation.set(0, -yaw, -droop);
-        dummy.scale.set(2.3 * s, 0.08 * s, 0.55 * s);
+        dummy.rotation.set(0, -yaw, 0.18);
+        dummy.scale.set(1.7 * s, 0.06 * s, 0.55 * s);
         dummy.updateMatrix();
-        fronds.setMatrixAt(i * frondsPerPalm + f, dummy.matrix);
+        fronds.setMatrixAt(baseIdx, dummy.matrix);
+
+        // Outer drooping tip
+        dummy.position.set(
+          cx + Math.cos(yaw) * 2.15 * s,
+          cy - 0.38 * s,
+          cz + Math.sin(yaw) * 2.15 * s
+        );
+        dummy.rotation.set(0, -yaw, -0.58);
+        dummy.scale.set(1.45 * s, 0.05 * s, 0.42 * s);
+        dummy.updateMatrix();
+        fronds.setMatrixAt(baseIdx + 1, dummy.matrix);
       }
     });
     trunks.instanceMatrix.needsUpdate = true;
@@ -280,15 +343,15 @@ export function InstancedCoconutPalms({
   return (
     <group>
       <instancedMesh ref={trunkRef} args={[undefined, undefined, positions.length]}>
-        <cylinderGeometry args={[0.13, 0.24, 6.4, 7]} />
-        <meshStandardMaterial color="#493022" roughness={0.92} />
+        <cylinderGeometry args={[0.12, 0.25, 6.8, 8]} />
+        <meshStandardMaterial color="#4B3426" roughness={0.92} />
       </instancedMesh>
       <instancedMesh
         ref={frondRef}
         args={[undefined, undefined, positions.length * frondsPerPalm]}
       >
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#344B35" roughness={0.82} />
+        <meshStandardMaterial color="#2D4D30" roughness={0.78} />
       </instancedMesh>
     </group>
   );

@@ -7,7 +7,7 @@ export function GlobalDemoBanner() {
     <div
       role="note"
       aria-label="Demonstration data notice"
-      className="fixed left-3 top-3 z-40 rounded-full border border-[#C49A45] bg-[#310E17]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#FFF8E9] shadow-sm backdrop-blur-sm"
+      className="fixed left-3 top-3 z-40 rounded-full border border-[#C49A45]/75 bg-[#310E17]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#FFF8E9] shadow-sm backdrop-blur-sm"
     >
       DEMO DATA
     </div>
@@ -16,8 +16,9 @@ export function GlobalDemoBanner() {
 
 export function InlineDemoChip({ label = "Demo" }: { label?: string }) {
   if (weddingConfig.schedule.mode !== "demo") return null;
+  // Subtle in-UI indicator when viewing demo schedule
   return (
-    <span className="ml-2 inline-flex items-center rounded border border-[#C49A45] bg-[#D9C5A0]/50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#310E17]">
+    <span className="ml-2 inline-flex items-center rounded border border-[#C49A45]/70 bg-[#FFF8E9]/85 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#310E17]">
       {label}
     </span>
   );

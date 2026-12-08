@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { QUALITY_PRESETS } from "@/config/quality";
 import { weddingConfig } from "@/config/wedding.config";
+import { createFlameGlowTexture } from "@/engine/textures";
 import { useUIStore } from "@/stores/uiStore";
 import {
   BRASS_PROPS,
@@ -14,13 +15,17 @@ import {
   InstancedJasminePetals,
   LampFlame,
   ProceduralNilavilakku,
+  buildKeralaHippedRoofGeometry,
 } from "./sharedProps";
 
 /**
- * Chapters 1 & 2: Golden Dawn Sky + Guruvayur-inspired Exterior Kerala Gateway.
- * Strictly exterior-inspired: gabled timber-and-tile Kizhakkenada, bell-metal deepastambham,
- * tall gold-sheathed dwajasthambham, balikkal plinth, and nalambalam roof ring behind.
- * Zero deity imagery, zero sanctum interior, zero Dravidian stepped gopuram.
+ * Chapters 1 & 2: Golden Kerala Dawn + Authentic Guruvayur East Nada (Kizhakkenada) Exterior.
+ * Modeled after documented Guruvayur East Nada proportions:
+ * - Granite courtyard pathway lined with flowering tropical shrubs & coconut palms
+ * - Chuttambalam / Vilakkumadam perimeter wall with Kerala mural frieze + brass lamp grid
+ * - Two-tiered rectangular hipped copper-terracotta Kerala gateway with twin front mukhappu gables
+ *   and 3 gold thazhikakudam ridge finials
+ * - 11-tier bell-metal Deepastambham + tall gold-sheathed Dwajasthambham + Balikkal plinth
  */
 export function DawnWorld({
   visible,
@@ -32,6 +37,7 @@ export function DawnWorld({
   const qualityTier = useUIStore((s) => s.qualityTier);
   const preset = QUALITY_PRESETS[qualityTier];
   const tiersCount = weddingConfig.templeVisualConfig.deepastambhamTiers;
+  const reducedMotion = useUIStore((s) => s.reducedMotion);
 
   const [roofMap, plasterMap, stoneMap] = useTexture([
     "/textures/clay_roof_tiles/diff.jpg",
@@ -47,205 +53,335 @@ export function DawnWorld({
       if (!tex) return;
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(3, 3);
+      tex.repeat.set(4, 4);
       tex.needsUpdate = true;
     });
   }, [roofMap, plasterMap, stoneMap]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     onReadyRef.current?.();
   }, []);
 
-  const mistRef = useRef<THREE.Group>(null);
-  const reducedMotion = useUIStore((s) => s.reducedMotion);
-  const [pillarHighlighted, setPillarHighlighted] = React.useState(false);
+  // Rectangular hipped Kerala roof geometries
+  const lowerRoofGeo = useMemo(() => buildKeralaHippedRoofGeometry(13.8, 5.2, 8.8, 1.85), []);
+  const upperRoofGeo = useMemo(() => buildKeralaHippedRoofGeometry(10.6, 3.8, 6.8, 1.75), []);
+  const wingRoofGeo = useMemo(() => buildKeralaHippedRoofGeometry(7.2, 3.4, 4.6, 1.35), []);
+  const softCloudTex = useMemo(() => createFlameGlowTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      lowerRoofGeo.dispose();
+      upperRoofGeo.dispose();
+      wingRoofGeo.dispose();
+      softCloudTex.dispose();
+    };
+  }, [lowerRoofGeo, upperRoofGeo, wingRoofGeo, softCloudTex]);
+
+  const cloudsRef = useRef<THREE.Group>(null);
+  const [pillarHighlighted, setPillarHighlighted] = useState(false);
 
   useFrame(({ clock }) => {
-    if (!mistRef.current || reducedMotion) return;
+    if (!cloudsRef.current || reducedMotion) return;
     const t = clock.getElapsedTime();
-    mistRef.current.children.forEach((plane, idx) => {
-      plane.position.x = Math.sin(t * 0.12 + idx * 1.4) * 1.8;
+    cloudsRef.current.children.forEach((c, idx) => {
+      c.position.x = ((idx - 2) * 9) + Math.sin(t * 0.08 + idx) * 2.0;
     });
   });
 
   const palmPositions = useMemo<Array<[number, number, number, number]>>(
     () => [
-      [-14, 0, -6, 1.1],
-      [-11, 0, -10, 1.25],
-      [-8.5, 0, -3, 0.95],
-      [9.5, 0, -4, 1.05],
-      [12.5, 0, -9, 1.2],
-      [15, 0, -5, 1.0],
-      [-17, 0, 2, 1.15],
-      [17, 0, 3, 1.1],
+      [-14.5, 0, -4, 1.15],
+      [-11.8, 0, -9.5, 1.25],
+      [-9.2, 0, 2.5, 0.98],
+      [-15.5, 0, 6.5, 1.08],
+      [9.5, 0, 2.5, 1.0],
+      [12.2, 0, -9.0, 1.22],
+      [14.8, 0, -3.5, 1.12],
+      [15.8, 0, 6.8, 1.05],
     ],
     []
   );
 
   return (
     <group visible={visible}>
-      {/* Granite temple plaza ground */}
+      {/* Granite courtyard floor & central stone approach walkway */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <circleGeometry args={[38, 48]} />
-        <meshStandardMaterial map={stoneMap} color="#C9B390" roughness={0.86} />
+        <circleGeometry args={[48, 48]} />
+        <meshStandardMaterial map={stoneMap} color="#B89F7D" roughness={0.84} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 7.5]} receiveShadow>
+        <planeGeometry args={[5.2, 18]} />
+        <meshStandardMaterial map={stoneMap} color="#D8C3A0" roughness={0.76} />
       </mesh>
 
-      {/* Low horizontal Kerala East Nada Gateway (Kizhakkenada) */}
-      <group position={[0, 0, -4.5]}>
-        {/* Lower whitewashed base wall with dark timber band */}
-        <mesh position={[-3.9, 1.4, 0]} castShadow receiveShadow>
-          <boxGeometry args={[4.8, 2.8, 2.6]} />
-          <meshStandardMaterial map={plasterMap} color="#F7EFE0" roughness={0.88} />
-        </mesh>
-        <mesh position={[3.9, 1.4, 0]} castShadow receiveShadow>
-          <boxGeometry args={[4.8, 2.8, 2.6]} />
-          <meshStandardMaterial map={plasterMap} color="#F7EFE0" roughness={0.88} />
-        </mesh>
-        {/* Dark timber band & carved lintel spanning entrance */}
-        <mesh position={[0, 2.55, 0]} castShadow>
-          <boxGeometry args={[12.8, 0.55, 2.8]} />
-          <meshStandardMaterial color="#493022" roughness={0.72} />
+      {/* ==================== GURUVAYUR EAST NADA (KIZHAKKENADA) ==================== */}
+      <group position={[0, 0, -4.8]}>
+        {/* Stepped Granite Entrance Porch Base */}
+        <mesh position={[0, 0.14, 1.2]} receiveShadow>
+          <boxGeometry args={[12.8, 0.28, 3.6]} />
+          <meshStandardMaterial color="#8A7967" roughness={0.86} />
         </mesh>
 
-        {/* Lower sloping Kerala tiled roof (wide horizontal sweep) */}
-        <mesh position={[0, 3.55, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-          <coneGeometry args={[9.8, 2.0, 4]} />
-          <meshStandardMaterial map={roofMap} color="#9C5633" roughness={0.7} />
-        </mesh>
-
-        {/* Upper timber lattice band (azhi) */}
-        <mesh position={[0, 4.75, 0]} castShadow>
-          <boxGeometry args={[8.4, 1.15, 2.1]} />
-          <meshStandardMaterial color="#3A2419" roughness={0.78} />
-        </mesh>
-
-        {/* Upper gabled Kerala roof with patinated copper/terracotta tone */}
-        <mesh position={[0, 6.05, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-          <coneGeometry args={[7.2, 2.1, 4]} />
-          <meshStandardMaterial map={roofMap} color="#AE6A3B" roughness={0.55} metalness={0.18} />
-        </mesh>
-
-        {/* Central front Mukhappu gable (upright triangular Kerala pediment) */}
-        <mesh position={[0, 4.25, 2.65]} rotation={[-Math.PI / 2, 0, Math.PI]} castShadow>
-          <coneGeometry args={[1.6, 1.3, 3]} />
-          <meshStandardMaterial color="#C49A45" metalness={0.75} roughness={0.38} />
-        </mesh>
-
-        {/* Gold Thazhikakudam roof finials */}
-        {[-2.1, 0, 2.1].map((fx, i) => (
-          <mesh key={i} position={[fx, 7.25, 0]}>
-            <cylinderGeometry args={[0.04, 0.14, 0.65, 12]} />
-            <meshStandardMaterial {...BRASS_PROPS} />
-          </mesh>
+        {/* Left & Right Whitewashed Plaster Walls with Kerala Mural Border Band */}
+        {[-3.95, 3.95].map((wx, idx) => (
+          <group key={idx} position={[wx, 0, 0]}>
+            <mesh position={[0, 1.5, 0]} castShadow receiveShadow>
+              <boxGeometry args={[4.6, 2.75, 2.4]} />
+              <meshStandardMaterial map={plasterMap} color="#FBF3E4" roughness={0.86} />
+            </mesh>
+            {/* Decorative Kerala ochre-terracotta mural border band (illustrative pattern) */}
+            <mesh position={[0, 0.95, 1.21]}>
+              <planeGeometry args={[4.4, 0.88]} />
+              <meshStandardMaterial color="#8F3B28" roughness={0.72} />
+            </mesh>
+            <mesh position={[0, 1.42, 1.22]}>
+              <planeGeometry args={[4.4, 0.09]} />
+              <meshStandardMaterial {...BRASS_PROPS} />
+            </mesh>
+          </group>
         ))}
 
-        {/* Flanking side wings */}
-        {[-8.2, 8.2].map((wx, i) => (
-          <group key={i} position={[wx, 0, 0.8]}>
-            <mesh position={[0, 1.3, 0]}>
-              <boxGeometry args={[3.8, 2.6, 2.4]} />
-              <meshStandardMaterial map={plasterMap} color="#F3E9D4" roughness={0.88} />
+        {/* Entrance Porch Pillars + Warm Inner Glow (no idol / no sanctum) */}
+        {[-1.55, -0.75, 0.75, 1.55].map((px, idx) => (
+          <mesh key={idx} position={[px, 1.45, 1.3]} castShadow>
+            <boxGeometry args={[0.24, 2.6, 0.24]} />
+            <meshStandardMaterial color="#493022" roughness={0.68} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.45, -0.2]}>
+          <planeGeometry args={[2.8, 2.4]} />
+          <meshBasicMaterial color="#FFE2A3" />
+        </mesh>
+        <pointLight position={[0, 1.8, 0.5]} color="#FFCA72" intensity={4.0} distance={8} />
+
+        {/* Carved Dark Timber Lintel Beam */}
+        <mesh position={[0, 2.82, 0.1]} castShadow>
+          <boxGeometry args={[12.8, 0.45, 2.8]} />
+          <meshStandardMaterial color="#3B2418" roughness={0.72} />
+        </mesh>
+
+        {/* LOWER WIDE HIPPED KERALA ROOF (copper-terracotta patina) */}
+        <mesh geometry={lowerRoofGeo} position={[0, 2.85, 0]} castShadow>
+          <meshStandardMaterial
+            map={roofMap}
+            color="#C97C42"
+            roughness={0.44}
+            metalness={0.28}
+          />
+        </mesh>
+
+        {/* Lower Front Mukhappu (carved triangular gable + gold trim) */}
+        <group position={[0, 3.55, 2.38]}>
+          <mesh rotation={[0.45, 0, 0]}>
+            <coneGeometry args={[1.45, 1.3, 3]} />
+            <meshStandardMaterial color="#3B2418" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 0.05, 0.08]} rotation={[0.45, 0, 0]}>
+            <coneGeometry args={[1.52, 1.36, 3]} />
+            <meshStandardMaterial {...BRASS_PROPS} wireframe />
+          </mesh>
+        </group>
+
+        {/* UPPER TIMBER AZHI LATTICE GALLERY */}
+        <mesh position={[0, 4.95, 0]} castShadow>
+          <boxGeometry args={[8.8, 1.25, 2.2]} />
+          <meshStandardMaterial color="#2D1B12" roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 4.38, 0]}>
+          <boxGeometry args={[9.0, 0.25, 2.35]} />
+          <meshStandardMaterial color="#FAF0DC" roughness={0.85} />
+        </mesh>
+
+        {/* UPPER HIPPED KERALA ROOF */}
+        <mesh geometry={upperRoofGeo} position={[0, 5.45, 0]} castShadow>
+          <meshStandardMaterial
+            map={roofMap}
+            color="#D48646"
+            roughness={0.4}
+            metalness={0.32}
+          />
+        </mesh>
+
+        {/* Upper Front Mukhappu Gable */}
+        <group position={[0, 6.25, 1.65]}>
+          <mesh rotation={[0.45, 0, 0]}>
+            <coneGeometry args={[1.15, 1.1, 3]} />
+            <meshStandardMaterial color="#3B2418" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 0.04, 0.08]} rotation={[0.45, 0, 0]}>
+            <coneGeometry args={[1.22, 1.15, 3]} />
+            <meshStandardMaterial {...BRASS_PROPS} wireframe />
+          </mesh>
+        </group>
+
+        {/* Three Gold Thazhikakudam Kalasam Finials along the Ridge */}
+        {[-2.4, 0, 2.4].map((fx, i) => (
+          <group key={i} position={[fx, 7.2, 0]}>
+            <mesh position={[0, 0.12, 0]}>
+              <sphereGeometry args={[0.16, 12, 10]} />
+              <meshStandardMaterial {...BRASS_PROPS} />
             </mesh>
-            <mesh position={[0, 3.25, 0]} rotation={[0, Math.PI / 4, 0]}>
-              <coneGeometry args={[3.5, 1.6, 4]} />
-              <meshStandardMaterial map={roofMap} color="#8E4E2E" roughness={0.74} />
+            <mesh position={[0, 0.42, 0]}>
+              <coneGeometry args={[0.1, 0.55, 12]} />
+              <meshStandardMaterial {...BRASS_PROPS} />
             </mesh>
+          </group>
+        ))}
+
+        {/* Flanking Chuttambalam / Vilakkumadam Wing Pavilions */}
+        {[-9.8, 9.8].map((wx, idx) => (
+          <group key={idx} position={[wx, 0, 0.4]}>
+            <mesh position={[0, 1.35, 0]} castShadow>
+              <boxGeometry args={[6.6, 2.7, 2.2]} />
+              <meshStandardMaterial map={plasterMap} color="#F7EFE0" roughness={0.88} />
+            </mesh>
+            {/* Mural frieze + Vilakkumadam brass lamp grid strip */}
+            <mesh position={[0, 0.85, 1.11]}>
+              <planeGeometry args={[6.4, 0.72]} />
+              <meshStandardMaterial color="#8F3B28" roughness={0.72} />
+            </mesh>
+            <mesh position={[0, 2.25, 1.11]}>
+              <planeGeometry args={[6.4, 0.52]} />
+              <meshStandardMaterial color="#3B2418" roughness={0.78} />
+            </mesh>
+            <mesh geometry={wingRoofGeo} position={[0, 2.7, 0]} castShadow>
+              <meshStandardMaterial
+                map={roofMap}
+                color="#B86B38"
+                roughness={0.5}
+                metalness={0.22}
+              />
+            </mesh>
+            {[-1.4, 1.4].map((fx, fi) => (
+              <mesh key={fi} position={[fx, 4.25, 0]}>
+                <coneGeometry args={[0.08, 0.4, 10]} />
+                <meshStandardMaterial {...BRASS_PROPS} />
+              </mesh>
+            ))}
           </group>
         ))}
       </group>
 
-      {/* Outer Nalambalam roof ring silhouette behind gateway */}
-      <group position={[0, 0, -14]}>
+      {/* Outer Nalambalam copper-tiled roof ring silhouette behind */}
+      <group position={[0, 0, -14.5]}>
         <mesh position={[0, 1.8, 0]}>
-          <boxGeometry args={[28, 3.6, 1.2]} />
-          <meshStandardMaterial color="#EADBC2" roughness={0.9} />
+          <boxGeometry args={[32, 3.6, 1.2]} />
+          <meshStandardMaterial color="#E6D7BC" roughness={0.9} />
         </mesh>
         <mesh position={[0, 4.1, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[1.8, 1.8, 29, 3]} />
-          <meshStandardMaterial color="#87482A" roughness={0.72} />
+          <cylinderGeometry args={[1.9, 1.9, 33, 3]} />
+          <meshStandardMaterial color="#A85D32" roughness={0.62} />
         </mesh>
       </group>
 
-      {/* Tall Gold-Sheathed Dwajasthambham (Flagstaff — vertical hero) */}
-      <group position={[2.2, 0, -1.6]}>
-        <mesh position={[0, 0.35, 0]} castShadow>
-          <cylinderGeometry args={[0.55, 0.7, 0.7, 16]} />
-          <meshStandardMaterial color="#8C7B68" roughness={0.85} />
+      {/* Tall Gold-Sheathed Dwajasthambham (Flagstaff) */}
+      <group position={[2.25, 0, -1.3]}>
+        <mesh position={[0, 0.42, 0]} castShadow>
+          <boxGeometry args={[1.05, 0.84, 1.05]} />
+          <meshStandardMaterial color="#8C7B68" roughness={0.84} />
         </mesh>
-        <mesh position={[0, 5.2, 0]} castShadow>
-          <cylinderGeometry args={[0.11, 0.19, 9.6, 16]} />
-          <meshStandardMaterial {...BRASS_PROPS} metalness={0.95} roughness={0.28} />
+        <mesh position={[0, 5.4, 0]} castShadow>
+          <cylinderGeometry args={[0.11, 0.2, 9.6, 18]} />
+          <meshStandardMaterial color="#E6BE62" metalness={0.96} roughness={0.22} />
         </mesh>
-        {/* Top hoop finial */}
-        <mesh position={[0, 10.15, 0]}>
-          <torusGeometry args={[0.26, 0.04, 10, 20]} />
+        {/* Parivattam ring collars along the flagstaff */}
+        {[2.2, 4.2, 6.2, 8.2].map((ry, ri) => (
+          <mesh key={ri} position={[0, ry, 0]}>
+            <torusGeometry args={[0.17 - ri * 0.015, 0.03, 8, 16]} />
+            <meshStandardMaterial {...BRASS_PROPS} />
+          </mesh>
+        ))}
+        {/* Top hoop & bell finial */}
+        <mesh position={[0, 10.35, 0]}>
+          <torusGeometry args={[0.28, 0.045, 10, 22]} />
           <meshStandardMaterial {...BRASS_PROPS} />
         </mesh>
       </group>
 
       {/* Balikkal exterior stone plinth */}
-      <mesh position={[-2.1, 0.38, -1.4]} castShadow>
-        <cylinderGeometry args={[0.38, 0.52, 0.76, 8]} />
-        <meshStandardMaterial map={stoneMap} color="#9E8F7B" roughness={0.9} />
+      <mesh position={[-2.15, 0.4, -1.2]} castShadow>
+        <cylinderGeometry args={[0.38, 0.54, 0.8, 8]} />
+        <meshStandardMaterial map={stoneMap} color="#9E8F7B" roughness={0.88} />
       </mesh>
 
-      {/* Stylised Bell-Metal Deepastambham (tier count driven by config, never stated in copy) */}
+      {/* Stylised 11-tier Bell-Metal Deepastambham */}
       <group
-        position={[0, 0, 0.2]}
+        position={[0, 0, 0.5]}
         onPointerOver={() => setPillarHighlighted(true)}
         onPointerOut={() => setPillarHighlighted(false)}
         onClick={() => setPillarHighlighted((v) => !v)}
       >
-        <mesh position={[0, 0.3, 0]} castShadow>
-          <cylinderGeometry args={[0.58, 0.75, 0.6, 16]} />
+        <mesh position={[0, 0.35, 0]} castShadow>
+          <cylinderGeometry args={[0.58, 0.78, 0.7, 16]} />
           <meshStandardMaterial color="#7C6D5E" roughness={0.85} />
         </mesh>
-        <mesh position={[0, 3.2, 0]} castShadow>
-          <cylinderGeometry args={[0.09, 0.2, 5.4, 16]} />
+        <mesh position={[0, 3.4, 0]} castShadow>
+          <cylinderGeometry args={[0.09, 0.21, 5.6, 16]} />
           <meshStandardMaterial {...BELL_METAL_PROPS} />
         </mesh>
         {Array.from({ length: tiersCount }).map((_, idx) => {
           const y = 1.05 + idx * 0.42;
-          const radius = 0.54 - idx * 0.028;
+          const radius = 0.56 - idx * 0.028;
           return (
             <group key={idx} position={[0, y, 0]}>
               <mesh castShadow>
-                <cylinderGeometry args={[radius, radius * 0.86, 0.07, 16]} />
+                <cylinderGeometry args={[radius, radius * 0.85, 0.075, 18]} />
                 <meshStandardMaterial
                   {...BRASS_PROPS}
                   emissive={pillarHighlighted ? "#E6A83A" : "#3A2208"}
-                  emissiveIntensity={pillarHighlighted ? 0.55 : 0.08}
+                  emissiveIntensity={pillarHighlighted ? 0.65 : 0.14}
                 />
               </mesh>
-              {idx % 2 === 0 && (
-                <LampFlame
-                  position={[radius * 0.85, 0.08, 0]}
-                  scale={0.45}
-                  lit={true}
-                  intensity={pillarHighlighted ? 1.2 : 0.7}
-                />
-              )}
+              <LampFlame
+                position={[radius * 0.86, 0.08, 0]}
+                scale={0.44}
+                lit={true}
+                intensity={pillarHighlighted ? 1.25 : 0.75}
+              />
             </group>
           );
         })}
       </group>
 
-      {/* Pair of hanging dawn brass lamps framing Ch1 */}
-      <ProceduralNilavilakku position={[-3.4, 5.8, 13.5]} scale={0.65} />
-      <ProceduralNilavilakku position={[3.4, 5.8, 13.5]} scale={0.65} />
-
-      {/* Ground mist alpha planes */}
-      <group ref={mistRef} position={[0, 1.4, 6]}>
-        {[0, 1, 2, 3].map((i) => (
-          <mesh key={i} position={[0, i * 0.45, -i * 2.8]} rotation={[-Math.PI / 2.2, 0, 0]}>
-            <planeGeometry args={[28, 14]} />
-            <meshBasicMaterial
-              color="#FFF0CC"
-              transparent
-              opacity={0.14 - i * 0.02}
-              depthWrite={false}
-            />
+      {/* Pair of entrance Nilavilakkus + flowering Kanikonna shrubs along the approach */}
+      <ProceduralNilavilakku position={[-2.9, 0, 6.2]} scale={0.9} />
+      <ProceduralNilavilakku position={[2.9, 0, 6.2]} scale={0.9} />
+      {[-4.2, 4.2].map((sx, idx) => (
+        <group key={idx} position={[sx, 0, 8.4]}>
+          <mesh position={[0, 0.65, 0]}>
+            <dodecahedronGeometry args={[0.85, 1]} />
+            <meshStandardMaterial color="#344B35" roughness={0.85} />
           </mesh>
+          <mesh position={[0.25, 1.05, 0.2]}>
+            <sphereGeometry args={[0.32, 8, 8]} />
+            <meshStandardMaterial color="#E6B83A" roughness={0.65} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Soft morning clouds (radial feathered sprites) */}
+      <group ref={cloudsRef} position={[0, 14.5, -20]}>
+        {[-18, -9, 0, 10, 18].map((cx, i) => (
+          <group key={i} position={[cx, (i % 2) * 1.4, (i % 3) * -2]}>
+            <sprite scale={[12, 6, 1]}>
+              <spriteMaterial
+                map={softCloudTex}
+                color="#FFF8E9"
+                transparent
+                opacity={0.42}
+                depthWrite={false}
+              />
+            </sprite>
+            <sprite position={[3.2, -0.4, 0.3]} scale={[9, 4.5, 1]}>
+              <spriteMaterial
+                map={softCloudTex}
+                color="#FFF2D6"
+                transparent
+                opacity={0.34}
+                depthWrite={false}
+              />
+            </sprite>
+          </group>
         ))}
       </group>
 

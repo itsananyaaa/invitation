@@ -40,6 +40,72 @@ function detectWebGLSupport(): boolean {
   }
 }
 
+const SKY_VERT = `
+varying vec3 vWorldPos;
+void main() {
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vWorldPos = wp.xyz;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const SKY_FRAG = `
+uniform vec3 uSkyTop;
+uniform vec3 uSkyHorizon;
+uniform float uTimeOfDay;
+varying vec3 vWorldPos;
+void main() {
+  float h = clamp(normalize(vWorldPos).y * 1.25 + 0.1, 0.0, 1.0);
+  vec3 col = mix(uSkyHorizon, uSkyTop, pow(h, 0.72));
+  // Subtle warm sunrise/lamp horizon glow
+  float sunBand = exp(-abs(normalize(vWorldPos).y - 0.08) * 12.0);
+  col += vec3(0.18, 0.11, 0.03) * sunBand * (1.0 - smoothstep(0.7, 1.0, uTimeOfDay));
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function SkyDome({
+  skyTop,
+  skyHorizon,
+  timeOfDay,
+}: {
+  skyTop: THREE.Color;
+  skyHorizon: THREE.Color;
+  timeOfDay: number;
+}) {
+  const matRef = useRef<THREE.ShaderMaterial>(null);
+  const uniforms = useMemo(
+    () => ({
+      uSkyTop: { value: skyTop.clone() },
+      uSkyHorizon: { value: skyHorizon.clone() },
+      uTimeOfDay: { value: timeOfDay },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  useFrame(() => {
+    if (!matRef.current) return;
+    matRef.current.uniforms.uSkyTop!.value.copy(skyTop);
+    matRef.current.uniforms.uSkyHorizon!.value.copy(skyHorizon);
+    matRef.current.uniforms.uTimeOfDay!.value = timeOfDay;
+  });
+
+  return (
+    <mesh scale={[-1, 1, 1]}>
+      <sphereGeometry args={[85, 24, 16]} />
+      <shaderMaterial
+        ref={matRef}
+        vertexShader={SKY_VERT}
+        fragmentShader={SKY_FRAG}
+        uniforms={uniforms}
+        side={THREE.BackSide}
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
+
 function SceneRig({
   governor,
 }: {
@@ -154,6 +220,11 @@ function SceneRig({
 
   return (
     <>
+      <SkyDome
+        skyTop={lightingSnap.skyTop}
+        skyHorizon={lightingSnap.skyHorizon}
+        timeOfDay={timeOfDay}
+      />
       <fogExp2 ref={fogRef} attach="fog" args={["#F5DFB8", 0.025]} />
       <ambientLight ref={ambientRef} color="#FCEAD0" intensity={0.9} />
       <directionalLight

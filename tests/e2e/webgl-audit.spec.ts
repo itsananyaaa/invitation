@@ -63,6 +63,14 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
         await scrollToSlug(slug, "end");
         await page.waitForTimeout(160);
         if (loop === 0 && (slug === "#sadya" || slug === "#finale" || slug === "#muhurtham")) {
+          if (slug === "#sadya") {
+            const serveBtn = page.locator("#sadya").getByRole("button", { name: "Serve next" });
+            for (let d = 0; d < 19; d++) {
+              await serveBtn.click();
+              await page.waitForTimeout(85);
+            }
+            await page.waitForTimeout(300);
+          }
           await page.screenshot({
             path: path.join(SCRATCH_DIR, `desktop-${slug.slice(1)}.png`),
           });

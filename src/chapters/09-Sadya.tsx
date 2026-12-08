@@ -26,7 +26,6 @@ export function SadyaChapter() {
 
   const handleServe = () => {
     const now = Date.now();
-    // Ignore rapid repeated taps during placement transition
     if (now - lastTapRef.current < 80 || isComplete) return;
     lastTapRef.current = now;
 
@@ -43,66 +42,55 @@ export function SadyaChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-28 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-between px-4 pb-20 pt-16"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      {/* Interactive tap surface over banana leaf */}
+      {/* Top heading pill leaving the entire banana leaf completely clear */}
+      <div className="pointer-events-auto mx-auto flex flex-wrap items-center justify-center gap-3 rounded-full border border-[#C49A45]/75 bg-[#310E17]/82 px-5 py-2 text-[#FFF8E9] shadow-md backdrop-blur-md">
+        <h2 className="font-display text-xl font-semibold sm:text-2xl">
+          The Kerala Sadya
+        </h2>
+        <span
+          data-testid="sadya-progress"
+          className="rounded-full border border-[#C49A45] bg-[#651C27] px-2.5 py-0.5 text-xs font-semibold text-[#FFF8E9]"
+        >
+          {servedCount} / {total}
+        </span>
+      </div>
+
+      {/* Unobstructed transparent tap surface over the center banana leaf */}
       <button
         type="button"
         onClick={handleServe}
         disabled={isComplete}
-        className="pointer-events-auto mx-auto mb-3 h-44 w-full max-w-2xl cursor-pointer rounded-2xl border border-dashed border-[#C49A45]/45 bg-transparent text-xs font-semibold text-[#FFF8E9] hover:bg-[#310E17]/15 disabled:cursor-default"
+        className="pointer-events-auto mx-auto my-2 flex-1 w-full max-w-4xl cursor-pointer bg-transparent focus-visible:outline-none disabled:cursor-default"
       >
-        <span className="rounded-full bg-[#310E17]/90 px-4 py-2">
+        <span className="sr-only">
           {isComplete
             ? "All Sadya courses served"
             : `Tap banana leaf to serve dish ${servedCount + 1} of ${total}`}
         </span>
       </button>
 
-      <div className="pointer-events-auto mx-auto w-full max-w-2xl rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/95 p-4 shadow-xl backdrop-blur-md sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
-              Chapter 09 · Kalyana Sadya
-            </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold text-[#310E17]">
-              The Kerala Sadya
-            </h2>
-          </div>
-          <span
-            data-testid="sadya-progress"
-            className="rounded-full border border-[#C49A45] bg-[#310E17] px-3 py-1 text-xs font-semibold text-[#FFF8E9]"
-          >
-            {servedCount} / {total}
-          </span>
-        </div>
-
-        <p className="mt-2 text-xs text-[#493022]">
-          Served from top-left to bottom-right; leaf orientation (narrow tip toward the
-          diner&apos;s left) and pouring conventions are customary and vary by family.
-        </p>
-
-        {/* Live Status Panel */}
-        <div
-          role="status"
-          aria-live="polite"
-          className="mt-4 min-h-[84px] rounded-xl border border-[#C49A45]/70 bg-[#D9C5A0]/25 p-3.5"
-        >
+      {/* Compact floating bottom bar so the entire banana leaf & all 19 dishes stay visible */}
+      <div className="pointer-events-auto mx-auto flex w-full max-w-2xl flex-col gap-3 rounded-2xl border border-[#C49A45]/85 bg-[#310E17]/90 px-4 py-3 text-[#FFF8E9] shadow-xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div role="status" aria-live="polite" className="min-w-0 flex-1">
           {currentDish ? (
             <>
               <div className="flex flex-wrap items-baseline gap-2">
-                <h3 className="font-display text-xl font-semibold text-[#310E17]">
+                <h3 className="font-display text-xl font-semibold text-[#E6C98A]">
                   {currentDish.en}
                 </h3>
-                <MalayalamLabel ml={currentDish.ml} className="text-sm text-[#493022]" />
+                <MalayalamLabel ml={currentDish.ml} className="text-xs text-[#FFF8E9]" />
               </div>
-              <p className="mt-1 text-sm text-[#493022]">{currentDish.description}</p>
+              <p className="text-xs leading-snug text-[#FFF8E9]/95">
+                {currentDish.description}
+              </p>
             </>
           ) : (
-            <p className="text-sm text-[#493022]">
-              The fresh plantain leaf is laid and ready. Select{" "}
-              <strong>Serve next</strong> to begin with crisp upperi.
+            <p className="text-xs leading-snug text-[#FFF8E9]/95">
+              Tap the banana leaf or press <strong>Serve next</strong> to lay each course
+              from top-left to bottom-right (customary, varies by family).
             </p>
           )}
         </div>
@@ -116,7 +104,7 @@ export function SadyaChapter() {
           ))}
         </ol>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <Button onClick={handleServe} disabled={isComplete} variant="primary">
             {isComplete ? "Feast Complete ✓" : "Serve next"}
           </Button>

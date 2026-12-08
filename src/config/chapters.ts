@@ -267,16 +267,16 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     posterPath: "/posters/chapter-09.png",
     keyframes: {
       portrait: [
-        { position: [0, 3.3, 0.7], target: [0, 0, 0], fov: 46 },
-        { position: [0, 2.8, 0.45], target: [0, 0, 0], fov: 44 },
+        { position: [0, 3.3, 1.35], target: [0, 0, 0.28], fov: 48 },
+        { position: [0, 2.95, 1.2], target: [0, 0, 0.28], fov: 46 },
       ],
       landscape: [
-        { position: [0, 2.55, 0.85], target: [0, 0, 0], fov: 40 },
-        { position: [0, 2.25, 0.5], target: [0, 0, 0], fov: 38 },
+        { position: [0, 2.35, 1.35], target: [0, 0, 0.22], fov: 42 },
+        { position: [0, 2.15, 1.15], target: [0, 0, 0.22], fov: 40 },
       ],
       ultrawide: [
-        { position: [0, 2.45, 0.75], target: [0, 0, 0], fov: 36 },
-        { position: [0, 2.15, 0.45], target: [0, 0, 0], fov: 35 },
+        { position: [0, 2.25, 1.25], target: [0, 0, 0.22], fov: 38 },
+        { position: [0, 2.05, 1.1], target: [0, 0, 0.22], fov: 36 },
       ],
     },
   },

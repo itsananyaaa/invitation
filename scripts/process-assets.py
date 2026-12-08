@@ -48,30 +48,39 @@ def white_bg_to_alpha(tile: Image.Image) -> Image.Image:
     visited = [[False] * h for _ in range(w)]
     q = deque()
 
-    def is_bg(r, g, b):
-        return r > 232 and g > 232 and b > 232 and (max(r, g, b) - min(r, g, b)) < 18
+    # Include light neutral studio shadows (r,g,b > 188, low chroma) in floodfill
+    # and convert neutral bright grays into soft translucent dark shadow instead of opaque white!
+    def is_neutral_bg(r, g, b):
+        return r > 188 and g > 188 and b > 188 and (max(r, g, b) - min(r, g, b)) < 20
 
     for x in range(w):
         for y in (0, h - 1):
             r, g, b, _ = px[x, y]
-            if is_bg(r, g, b):
+            if is_neutral_bg(r, g, b):
                 visited[x][y] = True
                 q.append((x, y))
     for y in range(h):
         for x in (0, w - 1):
             if not visited[x][y]:
                 r, g, b, _ = px[x, y]
-                if is_bg(r, g, b):
+                if is_neutral_bg(r, g, b):
                     visited[x][y] = True
                     q.append((x, y))
 
     while q:
         cx, cy = q.popleft()
-        px[cx, cy] = (255, 255, 255, 0)
+        r, g, b, _ = px[cx, cy]
+        lum = (r + g + b) / 3.0
+        if lum >= 242:
+            px[cx, cy] = (0, 0, 0, 0)
+        else:
+            # Convert neutral studio shadow into soft dark translucent contact shadow
+            shadow_alpha = int(max(0, min(140, (242 - lum) * 2.4)))
+            px[cx, cy] = (18, 12, 8, shadow_alpha)
         for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
             if 0 <= nx < w and 0 <= ny < h and not visited[nx][ny]:
-                r, g, b, _ = px[nx, ny]
-                if is_bg(r, g, b):
+                nr, ng, nb, _ = px[nx, ny]
+                if is_neutral_bg(nr, ng, nb):
                     visited[nx][ny] = True
                     q.append((nx, ny))
 
@@ -128,30 +137,47 @@ def generate_procedural_sadya_final_four():
     os.makedirs(out_dir, exist_ok=True)
     rng = random.Random(42)
 
-    # 1. Kerala Matta Rice (steamed rose-red rice mound)
+    # 1. Kerala Matta Rice (soft shaded mound of rose-red parboiled rice grains)
     rice = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     shadow = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-    sdraw = ImageDraw.Draw(shadow)
-    sdraw.ellipse((68, 108, 448, 412), fill=(30, 18, 10, 85))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+    ImageDraw.Draw(shadow).ellipse((66, 108, 450, 418), fill=(26, 16, 8, 95))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
     rice = Image.alpha_composite(rice, shadow)
-    rdraw = ImageDraw.Draw(rice)
-    rdraw.ellipse((70, 96, 442, 396), fill=(214, 188, 166, 255))
-    for _ in range(1800):
+
+    mound = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    rdraw = ImageDraw.Draw(mound)
+    rdraw.ellipse((74, 98, 438, 398), fill=(198, 168, 148, 255))
+    rdraw.ellipse((110, 118, 390, 350), fill=(224, 198, 180, 255))
+    mound = mound.filter(ImageFilter.GaussianBlur(4))
+
+    grains = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(grains)
+    for _ in range(2800):
         ang = rng.uniform(0, math.tau)
         rad = math.sqrt(rng.uniform(0, 1))
         cx = 256 + math.cos(ang) * rad * 172
-        cy = 246 + math.sin(ang) * rad * 134
+        cy = 248 + math.sin(ang) * rad * 136
+        light = max(0.75, min(1.15, 1.08 - (cy - 180) * 0.0012 - (cx - 220) * 0.0005))
         grain_ang = rng.uniform(0, math.pi)
-        dx = math.cos(grain_ang) * 7
-        dy = math.sin(grain_ang) * 7
-        col = rng.choice([
-            (238, 218, 200, 255),
-            (222, 186, 162, 255),
-            (196, 148, 128, 255),
-            (248, 236, 224, 255),
+        dx = math.cos(grain_ang) * 6.5
+        dy = math.sin(grain_ang) * 6.5
+        base = rng.choice([
+            (242, 224, 210),
+            (226, 192, 170),
+            (194, 148, 128),
+            (250, 238, 228),
+            (178, 130, 110),
         ])
-        rdraw.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], fill=col, width=5)
+        col = (
+            min(255, int(base[0] * light)),
+            min(255, int(base[1] * light)),
+            min(255, int(base[2] * light)),
+            245,
+        )
+        gdraw.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], fill=col, width=4)
+    grains = grains.filter(ImageFilter.GaussianBlur(0.65))
+    rice = Image.alpha_composite(rice, mound)
+    rice = Image.alpha_composite(rice, grains)
     rice.save(os.path.join(out_dir, "matta-rice.png"), format="PNG", optimize=True)
 
     # Helper for brass katori payasams with radial specular gradient & soft depth
@@ -227,29 +253,41 @@ def generate_procedural_sadya_final_four():
     make_payasam("ada-pradhaman.png", (102, 52, 22), (144, 78, 36), (196, 134, 76), ada_garnish)
     make_payasam("palada-payasam.png", (232, 204, 190), (248, 228, 218), (255, 246, 240), palada_garnish)
 
-    # 4. Nendran Banana (curved ripe golden plantain)
+    # 4. Nendran Banana (smooth curved ripe golden plantain with ridge highlight & natural spots)
     ban = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     bsh = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     bsdraw = ImageDraw.Draw(bsh)
     pts = []
-    for i in range(41):
-        t = i / 40.0
-        x = 80 + t * 352
-        y = 300 - math.sin(t * math.pi) * 105
-        pts.append((x, y))
-    for p in pts:
-        bsdraw.ellipse((p[0] - 36, p[1] - 24, p[0] + 36, p[1] + 44), fill=(26, 16, 8, 70))
-    bsh = bsh.filter(ImageFilter.GaussianBlur(12))
+    for i in range(61):
+        t = i / 60.0
+        x = 76 + t * 360
+        y = 308 - math.sin(t * math.pi) * 102
+        pts.append((x, y, t))
+    for x, y, t in pts:
+        r = 14 + math.sin(t * math.pi) * 28
+        bsdraw.ellipse((x - r, y - r + 14, x + r, y + r + 14), fill=(24, 14, 8, 55))
+    bsh = bsh.filter(ImageFilter.GaussianBlur(14))
     ban = Image.alpha_composite(ban, bsh)
-    bd = ImageDraw.Draw(ban)
-    for i, (x, y) in enumerate(pts):
-        t = i / 40.0
-        r = 16 + math.sin(t * math.pi) * 28
-        bd.ellipse((x - r, y - r, x + r, y + r), fill=(232, 184, 48, 255))
-        bd.ellipse((x - r * 0.7, y - r * 0.8, x + r * 0.6, y + r * 0.2), fill=(248, 212, 86, 180))
-    # Stem and tip
-    bd.rectangle((66, 290, 92, 312), fill=(112, 86, 38, 255))
-    bd.ellipse((424, 292, 444, 308), fill=(92, 68, 32, 255))
+
+    body = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(body)
+    for x, y, t in pts:
+        r = 12 + math.sin(t * math.pi) * 30
+        bd.ellipse((x - r, y - r, x + r, y + r), fill=(222, 168, 38, 255))
+    ridge = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ridge)
+    for x, y, t in pts:
+        r = (12 + math.sin(t * math.pi) * 30) * 0.55
+        rd.ellipse((x - r, y - r - 6, x + r, y + r * 0.5), fill=(246, 210, 82, 220))
+    ridge = ridge.filter(ImageFilter.GaussianBlur(8))
+    body = Image.alpha_composite(body, ridge)
+    # Stem & blossom tip
+    sd = ImageDraw.Draw(body)
+    sd.rounded_rectangle((62, 294, 92, 316), radius=5, fill=(108, 82, 36, 255))
+    sd.ellipse((426, 296, 444, 312), fill=(82, 58, 26, 255))
+    for sx, sy in [(180, 225), (255, 205), (315, 218), (220, 240)]:
+        sd.ellipse((sx - 3, sy - 2, sx + 3, sy + 2), fill=(138, 92, 32, 135))
+    ban = Image.alpha_composite(ban, body)
     ban.save(os.path.join(out_dir, "nendran-banana.png"), format="PNG", optimize=True)
     print("Generated 4 procedural Sadya sprites.")
 

@@ -12,10 +12,9 @@ export function QualityBadge() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const isDev = process.env.NODE_ENV !== "production";
     const hasParam =
       typeof window !== "undefined" && window.location.search.includes("debug=1");
-    setVisible(isDev || hasParam);
+    setVisible(hasParam);
   }, []);
 
   if (!visible) return null;

@@ -109,10 +109,10 @@ export function MuhurthamChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-28 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-24 pt-16"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-3xl rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/94 p-6 shadow-xl backdrop-blur-md">
+      <div className="pointer-events-auto mx-auto mb-4 w-full max-w-3xl rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/88 p-4 shadow-xl backdrop-blur-md sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
