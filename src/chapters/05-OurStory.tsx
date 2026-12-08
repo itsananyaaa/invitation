@@ -6,7 +6,6 @@ import { weddingConfig } from "@/config/wedding.config";
 import { unwrap } from "@/config/wedding.schema";
 import { FocusTrap } from "@/components/a11y/FocusTrap";
 import { Button } from "@/components/ui/Button";
-import { InlineDemoChip, PlaceholderChip } from "@/components/ui/DemoBadge";
 import { useUIStore } from "@/stores/uiStore";
 
 export function OurStoryChapter() {
@@ -68,9 +67,9 @@ export function OurStoryChapter() {
               Our Story
             </h2>
           </div>
-          {moments.some((m) => m.isSample) && (
-            <InlineDemoChip label="Sample Story (Replace)" />
-          )}
+          <p className="text-xs font-medium text-[#651C27]">
+            Scroll across chapters of our journey →
+          </p>
         </div>
 
         {moments.length === 0 ? (
@@ -78,7 +77,7 @@ export function OurStoryChapter() {
             Our story, coming soon.
           </p>
         ) : (
-          <div className="mt-5 grid gap-4 md:grid-flow-col md:auto-cols-[minmax(250px,1fr)] md:overflow-x-auto md:pb-2 snap-x">
+          <div className="mt-5 grid gap-4 md:grid-flow-col md:auto-cols-[minmax(270px,1fr)] md:overflow-x-auto md:pb-2 snap-x">
             {moments.map((moment, idx) => {
               const photo = moment.photos[0]!;
               return (
@@ -87,12 +86,17 @@ export function OurStoryChapter() {
                   className="kasavu-border flex snap-start flex-col justify-between rounded-xl bg-[#FFF8E9] p-4 shadow-sm"
                 >
                   <div>
-                    <div className="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-[#C49A45] bg-[#D9C5A0]/35 p-3 text-center">
+                    <button
+                      type="button"
+                      onClick={(e) => openGallery(idx, e.currentTarget)}
+                      aria-label={`Inspect ${unwrap(moment.title)}`}
+                      className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-[#C49A45] bg-[#D9C5A0]/35 text-center transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49A45]"
+                    >
                       {photo.src ? (
                         <img
                           src={photo.src}
                           alt={photo.alt}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <>
@@ -103,13 +107,12 @@ export function OurStoryChapter() {
                             ✦
                           </span>
                           <span className="mt-1 text-xs font-semibold text-[#310E17]">
-                            {photo.caption ?? "Your photo here"}
+                            {photo.caption ?? unwrap(moment.title)}
                           </span>
                           <span className="sr-only">{photo.alt}</span>
-                          <PlaceholderChip show={photo.isPlaceholder} label="Placeholder photo" />
                         </>
                       )}
-                    </div>
+                    </button>
 
                     <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#651C27]">
                       {unwrap(moment.dateLabel)}
@@ -120,16 +123,6 @@ export function OurStoryChapter() {
                     <p className="mt-1.5 text-sm leading-relaxed text-[#493022]">
                       {unwrap(moment.copy)}
                     </p>
-                  </div>
-
-                  <div className="mt-4">
-                    <Button
-                      variant="secondary"
-                      className="w-full text-xs"
-                      onClick={(e) => openGallery(idx, e.currentTarget)}
-                    >
-                      View gallery frame {idx + 1}
-                    </Button>
                   </div>
                 </article>
               );

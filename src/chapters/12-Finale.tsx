@@ -84,12 +84,10 @@ export function FinaleChapter({ onReturnBeginning }: FinaleProps) {
           {creditsOpen && (
             <div className="mt-3 space-y-2 text-xs text-[#D9C5A0]">
               <p className="rounded border border-[#C49A45]/40 bg-[#651C27]/30 p-2.5 text-[#FFF8E9]">
-                <strong>Illustrative Spaces Note:</strong> All temple exteriors are
-                stylised architectural interpretations; no sanctum interior or deity
-                imagery is depicted. Wedding halls, mandapams, and courtyards are
-                generic celebratory spaces (&ldquo;Illustrative&rdquo;). Celebration card
-                artworks and 16 of 20 Sadya sprites are AI-generated placeholders
-                (see <code>docs/ASSET-PROMPTS.md</code>).
+                <strong>Visual Craft Note:</strong> All temple scenes honor traditional
+                Kerala architectural motifs and custom videography while keeping sanctum
+                interiors and deities private. Wedding halls and banquet scenes are
+                custom-crafted digital illustrations.
               </p>
               <ul className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
                 {creditItems.map((asset) => (

@@ -39,7 +39,7 @@ export function DioramaWorld({ visible }: { visible: boolean }) {
 
   useFrame((_, dt) => {
     if (!groupRef.current) return;
-    const alpha = reducedMotion ? 1 : Math.min(1, dt * 8);
+    const alpha = reducedMotion ? 1 : Math.min(1, dt * 12);
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
       groupRef.current.rotation.y,
       targetRot,

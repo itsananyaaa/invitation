@@ -51,7 +51,7 @@ export function ThresholdChapter() {
             variant={lampLit ? "secondary" : "primary"}
             aria-pressed={lampLit}
           >
-            {lampLit ? "Lamp Lit ✓" : "Light the lamp"}
+            {lampLit ? "Lamp Lit · Turn Off" : "Light the lamp"}
           </Button>
           <Button onClick={handleBell} variant="secondary">
             Ring temple bell

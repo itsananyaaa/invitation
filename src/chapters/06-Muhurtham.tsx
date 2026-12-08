@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CHAPTERS } from "@/config/chapters";
 import { weddingConfig } from "@/config/wedding.config";
 import { unwrap } from "@/config/wedding.schema";
 import { buildGoogleCalendarUrl, buildICSContent } from "@/lib/calendar";
 import { formatISTDate, formatISTTimeRange, getCountdownParts } from "@/lib/time";
 import { Button } from "@/components/ui/Button";
-import { InlineDemoChip } from "@/components/ui/DemoBadge";
 import { useUIStore } from "@/stores/uiStore";
 
 export function MuhurthamChapter() {
@@ -15,9 +14,11 @@ export function MuhurthamChapter() {
   const rail = useUIStore((s) => s.railProgress);
   const litWicks = useUIStore((s) => s.muhurthamLitWicks);
   const lightWick = useUIStore((s) => s.lightMuhurthamWick);
+  const toggleWick = useUIStore((s) => s.toggleMuhurthamWick);
+  const resetWicks = useUIStore((s) => s.resetMuhurthamWicks);
   const announce = useUIStore((s) => s.announce);
+  const manualResetRef = useRef(false);
 
-  const isDemo = weddingConfig.schedule.mode === "demo" || weddingConfig.schedule.muhurtham.demo;
   const startISO = unwrap(weddingConfig.schedule.muhurtham.startISO);
   const endISO = unwrap(weddingConfig.schedule.muhurtham.endISO);
 
@@ -38,12 +39,13 @@ export function MuhurthamChapter() {
     [startISO, endISO]
   );
 
-  // Scroll fallback & ?preview=1 dev preview mode
+  // Scroll fallback & ?preview=1 dev preview mode (never overrides manual reset)
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.search.includes("preview=1")) {
       [0, 1, 2, 3, 4].forEach((i) => lightWick(i));
       return;
     }
+    if (manualResetRef.current) return;
     const p = rail - 5.0;
     if (p >= 0.15) {
       const targetCount = Math.min(5, Math.floor((p - 0.1) * 7));
@@ -66,17 +68,22 @@ export function MuhurthamChapter() {
     return () => window.clearInterval(timer);
   }, [startISO]);
 
-  const handleLightNext = () => {
+  const allLit = litWicks.length >= 5;
+
+  const handleLightNextOrReset = () => {
+    if (allLit) {
+      manualResetRef.current = true;
+      resetWicks();
+      return;
+    }
     const nextIdx = [0, 1, 2, 3, 4].find((i) => !litWicks.includes(i));
     if (nextIdx === undefined) return;
     lightWick(nextIdx);
-    const revealed = medallions[litWicks.length];
+    const revealed = medallions[nextIdx];
     if (revealed) {
-      announce(`Wick ${litWicks.length + 1} lit: ${revealed.label} — ${revealed.value}`);
+      announce(`Wick ${nextIdx + 1} lit: ${revealed.label} — ${revealed.value}`);
     }
   };
-
-  const allLit = litWicks.length >= 5;
 
   const calendarEvent =
     startISO && endISO
@@ -87,7 +94,7 @@ export function MuhurthamChapter() {
           endISO,
           location: `${weddingConfig.venue.name}, ${weddingConfig.venue.addressLines.join(", ")}`,
           description: weddingConfig.couple.templeInvitationLine,
-          isDemo,
+          isDemo: false,
         }
       : null;
 
@@ -120,17 +127,16 @@ export function MuhurthamChapter() {
             </p>
             <h2 className="font-display mt-1 text-3xl font-semibold text-[#310E17] sm:text-4xl">
               The Muhurtham
-              {isDemo && <InlineDemoChip label="DEMO DATE" />}
             </h2>
           </div>
 
           <Button
             data-testid="muhurtham-wick-btn"
-            onClick={handleLightNext}
-            disabled={allLit}
+            onClick={handleLightNextOrReset}
+            aria-pressed={allLit}
             variant="primary"
           >
-            {allLit ? "All 5 Wicks Lit ✓" : `Light next wick (${litWicks.length}/5)`}
+            {allLit ? "All 5 Wicks Lit · Reset" : `Light next wick (${litWicks.length}/5)`}
           </Button>
         </div>
 
@@ -140,25 +146,32 @@ export function MuhurthamChapter() {
           lamp.
         </p>
 
-        {/* Five Medallions revealed in exact order */}
+        {/* Five Interactive Medallions revealed individually or sequentially */}
         <ol className="mt-5 grid gap-2.5 sm:grid-cols-5">
           {medallions.map((m, idx) => {
-            const revealed = idx < litWicks.length;
+            const revealed = litWicks.includes(idx);
             return (
-              <li
-                key={m.label}
-                className={`rounded-xl border p-3 text-center ${
-                  revealed
-                    ? "border-[#C49A45] bg-[#FFF8E9]"
-                    : "border-[#C49A45]/60 bg-[#EFE4D0]"
-                }`}
-              >
-                <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#651C27]">
-                  {m.label}
-                </span>
-                <span className="mt-1 block text-xs font-semibold text-[#310E17]">
-                  {revealed ? m.value : "Unlit wick"}
-                </span>
+              <li key={m.label}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    manualResetRef.current = true;
+                    toggleWick(idx);
+                  }}
+                  aria-pressed={revealed}
+                  className={`h-full w-full rounded-xl border p-3 text-center transition ${
+                    revealed
+                      ? "border-[#C49A45] bg-[#FFF8E9] shadow-sm"
+                      : "border-[#C49A45]/60 bg-[#EFE4D0] hover:bg-[#FFF8E9]/70"
+                  }`}
+                >
+                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#651C27]">
+                    {m.label}
+                  </span>
+                  <span className="mt-1 block text-xs font-semibold text-[#310E17]">
+                    {revealed ? m.value : "Tap to light wick"}
+                  </span>
+                </button>
               </li>
             );
           })}

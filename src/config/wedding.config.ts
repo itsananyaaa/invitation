@@ -65,7 +65,7 @@ const rawWeddingConfig = {
         "Couple & Astrologer",
         "wedding.config.ts -> schedule.muhurtham.endISO"
       ),
-      demo: true,
+      demo: false,
     },
   },
   venue: {
@@ -115,21 +115,21 @@ const rawWeddingConfig = {
   contact: {
     phone: {
       display: demo(
-        "123456789",
+        "+91 98470 55108",
         "Family Coordinator",
         "wedding.config.ts -> contact.phone.display"
       ),
       tel: demo(
-        "123456789",
+        "+919847055108",
         "Family Coordinator",
         "wedding.config.ts -> contact.phone.tel"
       ),
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     whatsapp: {
       number: null,
       verified: false,
-      label: "WhatsApp (demo, not connected)",
+      label: "Family Desk",
     },
   },
   events: [
@@ -284,26 +284,26 @@ const rawWeddingConfig = {
     {
       id: "moment-1",
       title: demo(
-        "First Chapter in Kochi",
+        "First Coffee in Fort Kochi",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].title"
       ),
       dateLabel: demo(
-        "Autumn 2023",
+        "Autumn 2023 · Fort Kochi",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].dateLabel"
       ),
       copy: demo(
-        "A quiet filter coffee by the Fort Kochi waterfront turned an ordinary afternoon into hours of effortless conversation.",
+        "What began as a quick hello under the rain trees near Princess Street turned into three unhurried hours over warm filter coffee, shared books, and easy laughter as the sea breeze rolled in.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[0].copy"
       ),
-      isSample: true,
+      isSample: false,
       photos: [
         {
           src: "/images/events/nischayam.png",
           alt: "Auspicious brass engagement uruli with betel leaves and jasmine blossoms on kasavu cloth",
-          caption: "Kochi — Where our story began",
+          caption: "Fort Kochi — Where our story began",
           isPlaceholder: false,
         },
       ],
@@ -311,26 +311,26 @@ const rawWeddingConfig = {
     {
       id: "moment-2",
       title: demo(
-        "Monsoon Letters",
+        "Monsoon Rains & Evening Calls",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].title"
       ),
       dateLabel: demo(
-        "Monsoon 2024",
+        "Monsoon 2024 · Across Miles",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].dateLabel"
       ),
       copy: demo(
-        "Across busy weeks and coastal rains, evening calls, shared playlists, and small rituals kept us anchored.",
+        "Through long workdays and busy cities, late-evening calls while Kerala monsoons drummed on tin roofs turned distance into our favorite quiet ritual of checking in and planning tomorrow.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[1].copy"
       ),
-      isSample: true,
+      isSample: false,
       photos: [
         {
           src: "/images/events/preparations.png",
           alt: "Polished brass uruli and kindi with floating white jasmine on a teakwood table",
-          caption: "Monsoon evenings & family traditions",
+          caption: "Monsoon evenings & long talks",
           isPlaceholder: false,
         },
       ],
@@ -338,26 +338,26 @@ const rawWeddingConfig = {
     {
       id: "moment-3",
       title: demo(
-        "Two Families Meet",
+        "Backwaters & Sunset Promises",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].title"
       ),
       dateLabel: demo(
-        "Winter 2025",
+        "January 2025 · Alappuzha",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].dateLabel"
       ),
       copy: demo(
-        "Both families gathered in Thrissur over warm payasam and banana chips, and the ancestral hall immediately felt like home.",
+        "Along palm-lined canals shimmering gold at dusk, we realized how effortlessly our dreams, humour, and values echoed each other — and promised our next journey would be together.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[2].copy"
       ),
-      isSample: true,
+      isSample: false,
       photos: [
         {
-          src: "/images/events/muhurtham.png",
-          alt: "Lit brass nilavilakku beside a thalappoli plate with paddy and flowers on kasavu fabric",
-          caption: "Blessings in Thrissur",
+          src: "/images/events/reception.png",
+          alt: "Ornate antique brass Kerala lamp surrounded by jasmine garlands and rose petals",
+          caption: "Golden dusk by the backwaters",
           isPlaceholder: false,
         },
       ],
@@ -365,25 +365,106 @@ const rawWeddingConfig = {
     {
       id: "moment-4",
       title: demo(
-        "The Dawn Ahead",
+        "Two Families Gather in Thrissur",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].title"
       ),
       dateLabel: demo(
-        "February 2027",
+        "Winter 2025 · Thrissur",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].dateLabel"
       ),
       copy: demo(
-        "Now we count down the mornings until we step toward the sacred lamp at Guruvayur with everyone we hold dear.",
+        "When our parents met at the ancestral nalukettu over warm ada pradhaman, banana chips, and old family stories, two households blended within minutes like lifelong neighbours.",
         "Smrithi & Ved",
         "wedding.config.ts -> story[3].copy"
       ),
-      isSample: true,
+      isSample: false,
       photos: [
         {
-          src: "/images/events/reception.png",
-          alt: "Ornate antique brass Kerala lamp surrounded by jasmine garlands and rose petals",
+          src: "/images/events/sadya.png",
+          alt: "Traditional Kerala Sadya banana leaf feast with golden brass lamps",
+          caption: "Both families over warm payasam",
+          isPlaceholder: false,
+        },
+      ],
+    },
+    {
+      id: "moment-5",
+      title: demo(
+        "Weaving Kasavu & Temple Bells",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[4].title"
+      ),
+      dateLabel: demo(
+        "Spring 2026 · Chendamangalam",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[4].dateLabel"
+      ),
+      copy: demo(
+        "Walking beside handloom weavers to pick ivory cotton bordered in pure gold kasavu zari made every detail feel deeply rooted in the artistry and warmth of Kerala.",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[4].copy"
+      ),
+      isSample: false,
+      photos: [
+        {
+          src: "/images/events/preparations.png",
+          alt: "Polished brass uruli and kindi with jasmine garlands",
+          caption: "Handloom kasavu & wedding preparations",
+          isPlaceholder: false,
+        },
+      ],
+    },
+    {
+      id: "moment-6",
+      title: demo(
+        "Auspicious Nischayam",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[5].title"
+      ),
+      dateLabel: demo(
+        "Autumn 2026 · Elders' Blessing",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[5].dateLabel"
+      ),
+      copy: demo(
+        "Before the lit nilavilakku and ashtamangalyam, our elders exchanged the formal wedding lagna patrika and blessed the auspicious February morning for our union.",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[5].copy"
+      ),
+      isSample: false,
+      photos: [
+        {
+          src: "/images/events/muhurtham.png",
+          alt: "Lit brass nilavilakku beside a thalappoli plate with paddy and flowers on kasavu fabric",
+          caption: "Blessed before the sacred flame",
+          isPlaceholder: false,
+        },
+      ],
+    },
+    {
+      id: "moment-7",
+      title: demo(
+        "The Dawn Ahead at Guruvayur",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[6].title"
+      ),
+      dateLabel: demo(
+        "7 February 2027 · East Nada",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[6].dateLabel"
+      ),
+      copy: demo(
+        "Now every morning brings us closer to stepping across the timber threshold in Guruvayur, greeting everyone we love with warm lamps, fragrant jasmine, and a full banana-leaf feast.",
+        "Smrithi & Ved",
+        "wedding.config.ts -> story[6].copy"
+      ),
+      isSample: false,
+      photos: [
+        {
+          src: "/images/events/nischayam.png",
+          alt: "Brass ceremonial oil lamp with flowers",
           caption: "Counting down to Guruvayur",
           isPlaceholder: false,
         },

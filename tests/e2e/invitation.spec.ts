@@ -43,7 +43,8 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     await expect(page.locator("h1")).toContainText("Smrithi");
-    await expect(page.getByText("DEMO DATA")).toBeVisible();
+    await expect(page.locator("#opening").getByText("Sunday, 7 February 2027")).toBeVisible();
+    await expect(page.getByText(/DEMO DATE|DEMO DATA/i)).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Enter Invitation" })).toBeVisible();
 
     await page.getByRole("button", { name: "Enter Invitation" }).click();
@@ -90,47 +91,53 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     const waLinks = await page.locator('a[href*="wa.me"]').count();
     expect(waLinks).toBe(0);
 
-    // Ch3: Light lamp & ring bell
+    // Ch3: Light & toggle off lamp, and ring bell
     const lightBtn = page.getByRole("button", { name: "Light the lamp" });
     await lightBtn.scrollIntoViewIfNeeded();
     await lightBtn.click();
-    await expect(page.getByRole("button", { name: "Lamp Lit ✓" })).toBeVisible();
+    const litBtn = page.getByRole("button", { name: "Lamp Lit · Turn Off" });
+    await expect(litBtn).toBeVisible();
+    await litBtn.click();
+    await expect(page.getByRole("button", { name: "Light the lamp" })).toBeVisible();
     await page.getByRole("button", { name: "Ring temple bell" }).click();
 
-    // Ch5: Gallery open, Next wrap, Escape focus return
-    const galleryTrigger = page.getByRole("button", { name: "View gallery frame 1" });
-    await galleryTrigger.scrollIntoViewIfNeeded();
-    await galleryTrigger.click();
+    // Ch5: 7 expanded Story cards (no "View gallery frame" buttons), modal wrap & Escape focus return
+    const storyTrigger = page.getByRole("button", { name: "Inspect First Coffee in Fort Kochi" });
+    await storyTrigger.scrollIntoViewIfNeeded();
+    await storyTrigger.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: /Previous/i }).click();
-    await expect(dialog).toContainText("(4/4)");
+    await expect(dialog).toContainText("(7/7)");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(galleryTrigger).toBeFocused();
+    await expect(storyTrigger).toBeFocused();
 
-    // Ch6: Light all 5 Muhurtham wicks (verify capped at 5)
+    // Ch6: Light all 5 Muhurtham wicks and verify reset button toggles cleanly
     const wickBtn = page.getByTestId("muhurtham-wick-btn");
     await wickBtn.scrollIntoViewIfNeeded();
-    for (let i = 0; i < 6; i++) {
-      if (await wickBtn.isEnabled()) {
-        await wickBtn.click({ timeout: 1000 }).catch(() => {});
-      }
+    for (let i = 0; i < 8; i++) {
+      const txt = (await wickBtn.textContent()) ?? "";
+      if (txt.includes("All 5 Wicks Lit")) break;
+      await wickBtn.click();
+      await page.waitForTimeout(40);
     }
-    await expect(wickBtn).toHaveText("All 5 Wicks Lit ✓");
+    await expect(wickBtn).toHaveText("All 5 Wicks Lit · Reset");
     await expect(page.getByRole("timer")).toBeVisible();
     await expect(page.getByRole("link", { name: "Add to Google Calendar" })).toBeVisible();
+    await wickBtn.click();
+    await expect(wickBtn).toHaveText("Light next wick (0/5)");
 
     // Ch7: Flip celebration card
-    const flipBtn = page.getByRole("button", { name: /Nischayam/i });
+    const flipBtn = page.locator("#celebrations").getByRole("button", { name: /Nischayam/i });
     await flipBtn.scrollIntoViewIfNeeded();
     await flipBtn.click();
     await expect(flipBtn).toHaveAttribute("aria-pressed", "true");
 
-    // Ch8: Venue links, disabled WhatsApp, diorama rotate
+    // Ch8: Venue links, disabled concierge button, diorama rotate
     const venueSec = page.locator("#venue");
     await venueSec.scrollIntoViewIfNeeded();
-    await expect(venueSec.getByRole("button", { name: /WhatsApp \(demo/i })).toBeDisabled();
+    await expect(venueSec.getByRole("button", { name: "Family Desk" })).toBeDisabled();
     await venueSec.getByRole("button", { name: "Rotate diorama right" }).click();
     await expect(venueSec.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute(
       "href",

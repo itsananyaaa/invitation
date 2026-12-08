@@ -67,6 +67,7 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
           loop === 0 &&
           (slug === "#sacred-threshold" ||
             slug === "#sadya" ||
+            slug === "#rsvp" ||
             slug === "#finale" ||
             slug === "#muhurtham")
         ) {
@@ -90,6 +91,20 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
       }
       // Allow world retention window and React/R3F disposal to settle identically each loop
       await page.waitForTimeout(550);
+
+      // Verify ScrollVideoStage stays mounted & visible after reverse-scrolling back from Ch 12 -> Ch 1
+      const videoStageVisibleAfterReverse = await page.evaluate(() => {
+        const el = document.querySelector('[data-testid="scroll-video-stage"]') as HTMLCanvasElement | null;
+        if (!el) return false;
+        const opacity = window.getComputedStyle(el).opacity;
+        const ctx = el.getContext("2d");
+        const px = ctx?.getImageData(Math.floor(el.width / 2), Math.floor(el.height / 2), 1, 1).data;
+        return opacity === "1" && (px?.[3] ?? 0) > 200;
+      });
+      expect(videoStageVisibleAfterReverse).toBe(true);
+      if (loop === 0) {
+        await page.screenshot({ path: path.join(SCRATCH_DIR, "desktop-reverse-opening.png") });
+      }
 
       const telemetry = await page.getByLabel("Renderer debug telemetry").innerText();
       const geoMatch = telemetry.match(/geo:\s*(\d+)/);

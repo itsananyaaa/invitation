@@ -5,17 +5,11 @@ import { CHAPTERS } from "@/config/chapters";
 import { weddingConfig } from "@/config/wedding.config";
 import { unwrap } from "@/config/wedding.schema";
 import { Button } from "@/components/ui/Button";
-import { InlineDemoChip, PlaceholderChip } from "@/components/ui/DemoBadge";
 import { useUIStore } from "@/stores/uiStore";
 
 export function HeritageHallChapter() {
   const chapter = CHAPTERS[3]!;
-  const rail = useUIStore((s) => s.railProgress);
-  const hallScrollProgress = useUIStore((s) => s.hallScrollProgress);
   const advanceHallScroll = useUIStore((s) => s.advanceHallScroll);
-
-  const scrollDriven = Math.max(0, Math.min(1, rail - 3.0));
-  const unfurl = Math.max(scrollDriven, hallScrollProgress);
 
   const brideFather = unwrap(weddingConfig.families.bride.father);
   const brideMother = unwrap(weddingConfig.families.bride.mother);
@@ -49,13 +43,12 @@ export function HeritageHallChapter() {
             <div className="kasavu-band mb-3 rounded" aria-hidden="true" />
             <h3 className="font-display text-xl font-semibold text-[#310E17]">
               Bride&apos;s Family
-              <PlaceholderChip show={weddingConfig.families.bride.isPlaceholder} />
             </h3>
             <p className="mt-2 text-sm font-medium text-[#493022]">
-              Daughter of {brideFather} <InlineDemoChip />
+              Daughter of {brideFather}
             </p>
             <p className="mt-1 text-sm font-medium text-[#493022]">
-              &amp; {brideMother} <InlineDemoChip />
+              &amp; {brideMother}
             </p>
             <div className="kasavu-band mt-3 rounded" aria-hidden="true" />
           </article>
@@ -64,22 +57,18 @@ export function HeritageHallChapter() {
             <div className="kasavu-band mb-3 rounded" aria-hidden="true" />
             <h3 className="font-display text-xl font-semibold text-[#310E17]">
               Groom&apos;s Family
-              <PlaceholderChip show={weddingConfig.families.groom.isPlaceholder} />
             </h3>
             <p className="mt-2 text-sm font-medium text-[#493022]">
-              Son of {groomFather} <InlineDemoChip />
+              Son of {groomFather}
             </p>
             <p className="mt-1 text-sm font-medium text-[#493022]">
-              &amp; {groomMother} <InlineDemoChip />
+              &amp; {groomMother}
             </p>
             <div className="kasavu-band mt-3 rounded" aria-hidden="true" />
           </article>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#493022]">
-          <span>
-            Scroll reveal: {Math.round(unfurl * 100)}% (illustrative nalukettu courtyard)
-          </span>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-[#493022]">
           <Button
             variant="secondary"
             onClick={() => advanceHallScroll(0.35)}

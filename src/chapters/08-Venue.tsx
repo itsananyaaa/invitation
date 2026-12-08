@@ -1,17 +1,18 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { CHAPTERS } from "@/config/chapters";
 import { weddingConfig } from "@/config/wedding.config";
 import { unwrap } from "@/config/wedding.schema";
 import { Button } from "@/components/ui/Button";
-import { InlineDemoChip, PlaceholderChip } from "@/components/ui/DemoBadge";
 import { useUIStore } from "@/stores/uiStore";
 
 const ROTATION_STEP = Math.PI / 6; // 30 degrees
 
 export function VenueChapter() {
   const chapter = CHAPTERS[7]!;
+  const activeChapterIndex = useUIStore((s) => s.activeChapterIndex);
+  const venueRotationRad = useUIStore((s) => s.venueRotationRad);
   const rotateVenue = useUIStore((s) => s.rotateVenue);
   const announce = useUIStore((s) => s.announce);
   const dragRef = useRef<{ id: number; lastX: number } | null>(null);
@@ -25,6 +26,29 @@ export function VenueChapter() {
     announce(`Rotated temple diorama ${dir > 0 ? "right" : "left"}`);
   };
 
+  // Allow Left/Right arrow keys anywhere on Venue chapter when no modal or input is active
+  useEffect(() => {
+    if (activeChapterIndex !== 7) return;
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (useUIStore.getState().modalOpenCount > 0) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        rotateVenue(-ROTATION_STEP);
+        announce("Rotated temple diorama left");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        rotateVenue(ROTATION_STEP);
+        announce("Rotated temple diorama right");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeChapterIndex, rotateVenue, announce]);
+
+  const deg = Math.round((((venueRotationRad * 180) / Math.PI) % 360 + 360) % 360);
+
   return (
     <section
       id={chapter.slug}
@@ -32,17 +56,19 @@ export function VenueChapter() {
       className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-24 pt-16 lg:items-start lg:pl-12"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      {/* Interactive diorama drag zone (allows vertical touch scroll with pan-y) */}
+      {/* Full-canvas interactive drag zone for the 3D brass diorama */}
       <div
         role="img"
         tabIndex={0}
-        aria-label="Rotatable brass tabletop diorama of Guruvayur temple exterior. Use Left and Right arrow keys or the rotate toolbar below."
+        aria-label="Rotatable brass tabletop diorama of Guruvayur temple exterior. Drag horizontally or press Left and Right arrow keys to rotate."
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();
+            e.stopPropagation();
             handleStep(-1);
           } else if (e.key === "ArrowRight") {
             e.preventDefault();
+            e.stopPropagation();
             handleStep(1);
           }
         }}
@@ -54,7 +80,7 @@ export function VenueChapter() {
           if (!dragRef.current || dragRef.current.id !== e.pointerId) return;
           const dx = e.clientX - dragRef.current.lastX;
           dragRef.current.lastX = e.clientX;
-          rotateVenue(dx * 0.01);
+          rotateVenue(dx * 0.015);
         }}
         onPointerUp={(e) => {
           if (dragRef.current?.id === e.pointerId) {
@@ -65,17 +91,17 @@ export function VenueChapter() {
           dragRef.current = null;
         }}
         style={{ touchAction: "pan-y" }}
-        className="pointer-events-auto mb-2 flex h-36 w-full max-w-md cursor-grab items-center justify-center rounded-2xl border border-dashed border-[#C49A45]/60 bg-[#310E17]/25 p-3 active:cursor-grabbing"
+        className="pointer-events-auto mb-2 flex h-44 w-full max-w-md cursor-grab select-none items-center justify-center rounded-2xl border border-dashed border-[#C49A45]/75 bg-[#310E17]/30 p-3 backdrop-blur-[2px] active:cursor-grabbing lg:max-w-lg"
       >
-        <span className="rounded-full bg-[#310E17]/85 px-3 py-1 text-xs font-medium text-[#FFF8E9]">
-          Drag diorama horizontally or focus and use arrow keys
+        <span className="rounded-full border border-[#C49A45]/60 bg-[#310E17]/88 px-3.5 py-1.5 text-xs font-medium text-[#FFF8E9] shadow">
+          Drag diorama horizontally or use ← / → arrow keys ({deg}°)
         </span>
       </div>
 
       <div
         role="toolbar"
         aria-label="Rotate temple diorama"
-        className="pointer-events-auto mb-4 flex w-full max-w-md items-center justify-center gap-2 rounded-full border border-[#C49A45] bg-[#310E17]/92 px-3 py-1.5 text-xs text-[#FFF8E9] lg:mb-5"
+        className="pointer-events-auto mb-4 flex w-full max-w-md items-center justify-center gap-2 rounded-full border border-[#C49A45] bg-[#310E17]/92 px-3 py-1.5 text-xs text-[#FFF8E9] lg:mb-5 lg:max-w-lg"
       >
         <Button
           variant="dark"
@@ -85,7 +111,7 @@ export function VenueChapter() {
         >
           ↺ Left
         </Button>
-        <span className="px-2 text-xs text-[#E6C98A]">Rotate 30°</span>
+        <span className="px-2 text-xs text-[#E6C98A]">Rotate 30° · {deg}°</span>
         <Button
           variant="dark"
           onClick={() => handleStep(1)}
@@ -133,10 +159,8 @@ export function VenueChapter() {
             className="inline-flex min-h-[44px] items-center rounded-md border border-[#C49A45] bg-[#FFF8E9] px-4 py-2 text-xs font-semibold text-[#310E17] hover:bg-[#D9C5A0]/40"
           >
             Call {phoneDisplay}
-            <PlaceholderChip show={weddingConfig.contact.phone.isPlaceholder} />
           </a>
 
-          {/* WhatsApp stays disabled & NEVER creates a wa.me link until verified === true */}
           {weddingConfig.contact.whatsapp.verified && weddingConfig.contact.whatsapp.number ? (
             <a
               href={`https://wa.me/${weddingConfig.contact.whatsapp.number}`}
@@ -150,7 +174,7 @@ export function VenueChapter() {
             <Button
               disabled
               variant="secondary"
-              title="Demo placeholder — WhatsApp is not connected"
+              title="Direct family contact via phone or RSVP note"
               className="text-xs"
             >
               {weddingConfig.contact.whatsapp.label}
@@ -162,11 +186,8 @@ export function VenueChapter() {
         <div className="mt-5 rounded-xl border border-[#C49A45]/70 bg-[#D9C5A0]/25 p-3.5">
           <h3 className="font-display text-lg font-semibold text-[#310E17]">
             Sadya &amp; Reception Venue
-            <PlaceholderChip show={weddingConfig.venue.celebrationVenue.isPlaceholder} />
           </h3>
-          <p className="mt-1 text-sm font-medium text-[#310E17]">
-            {celebrationName} <InlineDemoChip />
-          </p>
+          <p className="mt-1 text-sm font-medium text-[#310E17]">{celebrationName}</p>
           <p className="mt-0.5 text-xs text-[#493022]">
             {weddingConfig.venue.celebrationVenue.addressLines.join(", ")}
           </p>

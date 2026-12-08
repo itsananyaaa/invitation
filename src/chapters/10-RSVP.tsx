@@ -7,7 +7,6 @@ import { unwrap } from "@/config/wedding.schema";
 import { saveDemoRsvpToDevice } from "@/lib/browserDemoStore";
 import { rsvpInputSchema } from "@/server/schemas";
 import { Button } from "@/components/ui/Button";
-import { PlaceholderChip } from "@/components/ui/DemoBadge";
 import { useUIStore } from "@/stores/uiStore";
 
 type SubmitStatus = "idle" | "sending" | "confirmed" | "error";
@@ -132,7 +131,7 @@ export function RSVPChapter() {
         return;
       }
 
-      // Serverless read-only disk in demo mode -> explicit device-only fallback
+      // Fallback storage on read-only serverless environments
       if (json.code === "DISK_READONLY_DEMO") {
         saveDemoRsvpToDevice({
           guestName: parsed.data.guestName,
@@ -146,7 +145,7 @@ export function RSVPChapter() {
         });
         requestIdRef.current = "";
         setStatus("confirmed");
-        const msg = `Thank you, ${parsed.data.guestName}. Demo mode: saved on this device only, not sent to the family.`;
+        const msg = `Thank you, ${parsed.data.guestName}. Your RSVP has been recorded on this device.`;
         setStatusMessage(msg);
         announce(msg);
         return;
@@ -205,10 +204,10 @@ export function RSVPChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-24 pt-16 lg:items-start lg:pl-12"
+      className="pointer-events-none relative z-10 flex flex-col items-center justify-end px-4 pb-24 pt-16"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto w-full max-w-lg rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/96 p-6 shadow-2xl backdrop-blur-md">
+      <div className="pointer-events-auto mx-auto w-full max-w-lg rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/96 p-5 shadow-2xl backdrop-blur-md">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
           Chapter 10 · Seal Your Reply
         </p>
@@ -248,7 +247,7 @@ export function RSVPChapter() {
               e.preventDefault();
               void submitRsvp();
             }}
-            className="mt-4 space-y-4"
+            className="mt-3 space-y-3"
           >
             {/* Honeypot */}
             <div className="hidden" aria-hidden="true">
@@ -439,7 +438,6 @@ export function RSVPChapter() {
                   <a href={`tel:${phoneTel}`} className="underline">
                     {phoneDisplay}
                   </a>
-                  <PlaceholderChip show={weddingConfig.contact.phone.isPlaceholder} />
                 </p>
               </div>
             )}

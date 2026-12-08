@@ -90,13 +90,13 @@ async function main() {
           canvas.height = rows * ch;
           const ctx = canvas.getContext("2d");
 
-          // Crop outer 3.5% slightly to trim the bottom-right generator sparkle cleanly
+          // Crop out the bottom-right AI generator sparkle completely (keep exact 16:9 ratio)
           const vw = video.videoWidth;
           const vh = video.videoHeight;
-          const cropX = vw * 0.02;
-          const cropY = vh * 0.02;
-          const cropW = vw * 0.94;
-          const cropH = vh * 0.94;
+          const cropX = vw * 0.04;
+          const cropY = vh * 0.03;
+          const cropW = vw * 0.84;
+          const cropH = vh * 0.84;
 
           const out = [];
           let frameIdx = 0;

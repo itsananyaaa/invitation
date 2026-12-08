@@ -19,6 +19,7 @@ export function BlessingsChapter() {
   const chapter = CHAPTERS[10]!;
   const blessingsCount = useUIStore((s) => s.blessingsCount);
   const setBlessingsCount = useUIStore((s) => s.setBlessingsCount);
+  const triggerPetalShower = useUIStore((s) => s.triggerPetalShower);
   const announce = useUIStore((s) => s.announce);
 
   const [lamps, setLamps] = useState<LampUiItem[]>([]);
@@ -84,6 +85,7 @@ export function BlessingsChapter() {
   const handleShowerPetals = () => {
     const next = blessingsCount + 1;
     setBlessingsCount(next);
+    triggerPetalShower();
     pendingPetalsRef.current += 1;
     announce(`Jasmine petals showered. Total blessings: ${next}`);
     if (flushTimerRef.current === null) {
@@ -221,8 +223,8 @@ export function BlessingsChapter() {
             {storageKind === "remote"
               ? "Shared across all guests"
               : storageKind === "device-only"
-                ? "Demo mode: saved on this device only"
-                : "Local development storage"}
+                ? "Saved on this device"
+                : "Local guestbook storage"}
           </span>
         </div>
 

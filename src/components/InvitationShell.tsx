@@ -14,6 +14,7 @@ import { ChapterNav } from "@/components/ChapterNav";
 import { MuteToggle } from "@/components/MuteToggle";
 import { ReducedMotionToggle } from "@/components/ReducedMotionToggle";
 import { QualityBadge } from "@/components/QualityBadge";
+import { JasminePetalOverlay } from "@/components/JasminePetalOverlay";
 
 import { OpeningChapter } from "@/chapters/01-Opening";
 import { ArrivalChapter } from "@/chapters/02-Arrival";
@@ -42,11 +43,25 @@ export function InvitationShell() {
   useReducedMotionSync();
 
   const engineRef = useRef<ScrollEngine | null>(null);
+  const ytHostRef = useRef<HTMLDivElement | null>(null);
   const muted = useUIStore((s) => s.muted);
   const modalOpenCount = useUIStore((s) => s.modalOpenCount);
   const reducedMotion = useUIStore((s) => s.reducedMotion);
 
   useEffect(() => {
+    audioManager.mountYouTubePlayer(ytHostRef.current);
+
+    const onFirstGesture = () => {
+      const store = useUIStore.getState();
+      if (!store.audioUnlocked) {
+        store.unlockAudio();
+        audioManager.unlockAndSync(useUIStore.getState().muted);
+      }
+    };
+
+    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("keydown", onFirstGesture, { once: true, passive: true });
+
     const engine = new ScrollEngine();
     engineRef.current = engine;
     engine.init();
@@ -74,6 +89,8 @@ export function InvitationShell() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
       window.removeEventListener("keydown", onKeyDown);
       engine.destroy();
       engineRef.current = null;
@@ -101,6 +118,15 @@ export function InvitationShell() {
       {/* Persistent WebGL Canvas (or Poster Mode fallback) */}
       <PersistentCanvas />
       <ScrollVideoStage />
+      <JasminePetalOverlay />
+
+      {/* Continuous Background Classical Music (YouTube Sitar & Flute) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-0 right-0 h-px w-px overflow-hidden opacity-0"
+      >
+        <div ref={ytHostRef} />
+      </div>
 
       {/* Top-right accessibility & sound controls */}
       <header className="fixed right-3 top-3 z-40 flex items-center gap-2 safe-top">

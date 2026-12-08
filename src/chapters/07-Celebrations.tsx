@@ -5,7 +5,6 @@ import { CHAPTERS } from "@/config/chapters";
 import { weddingConfig } from "@/config/wedding.config";
 import { unwrap } from "@/config/wedding.schema";
 import { formatISTDate, formatISTTimeRange } from "@/lib/time";
-import { InlineDemoChip } from "@/components/ui/DemoBadge";
 import { MalayalamLabel } from "@/components/ui/MalayalamLabel";
 import { useUIStore } from "@/stores/uiStore";
 
@@ -110,7 +109,7 @@ export function CelebrationsChapter() {
                       <div className="relative h-40 w-full overflow-hidden bg-[#D9C5A0]">
                         <img
                           src={ev.image}
-                          alt={`${ev.title.en} illustrative artwork`}
+                          alt={`${ev.title.en} celebration artwork`}
                           className="h-full w-full object-cover"
                         />
                       </div>
@@ -127,10 +126,7 @@ export function CelebrationsChapter() {
                           </p>
                         </div>
                         <div className="border-t border-[#D9C5A0] pt-2.5 text-xs font-medium text-[#310E17]">
-                          <p>
-                            {dateText}
-                            <InlineDemoChip />
-                          </p>
+                          <p>{dateText}</p>
                           {timeText && <p className="text-[#651C27]">{timeText}</p>}
                           <span className="mt-1 inline-block text-[11px] font-semibold uppercase tracking-wider text-[#651C27]">
                             Tap for details ↻

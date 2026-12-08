@@ -42,6 +42,7 @@ export interface UIState {
   venueRotationRad: number;
   sadyaServedCount: number;
   blessingsCount: number;
+  petalBurstSeq: number;
   finaleWaveStarted: boolean;
   finaleAllLit: boolean;
 
@@ -68,10 +69,13 @@ export interface UIState {
   ringThresholdBell: () => void;
   advanceHallScroll: (delta: number) => void;
   lightMuhurthamWick: (wickIndex: number) => void;
+  toggleMuhurthamWick: (wickIndex: number) => void;
+  resetMuhurthamWicks: () => void;
   rotateVenue: (deltaRad: number) => void;
   serveNextSadyaDish: (maxDishes: number) => void;
   resetSadya: () => void;
   setBlessingsCount: (count: number) => void;
+  triggerPetalShower: () => void;
   triggerFinaleWave: () => void;
   setFinaleAllLit: (lit: boolean) => void;
   resetAllInteractions: () => void;
@@ -126,6 +130,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   venueRotationRad: 0,
   sadyaServedCount: 0,
   blessingsCount: 0,
+  petalBurstSeq: 0,
   finaleWaveStarted: false,
   finaleAllLit: false,
 
@@ -147,8 +152,7 @@ export const useUIStore = create<UIState>((set, get) => ({
 
   unlockAudio: () => {
     const storedMute = readStoredBool(MUTE_STORAGE_KEY);
-    const reduced = get().reducedMotion;
-    const shouldMute = storedMute !== null ? storedMute : reduced;
+    const shouldMute = storedMute !== null ? storedMute : false;
     set({ audioUnlocked: true, muted: shouldMute });
   },
 
@@ -188,7 +192,15 @@ export const useUIStore = create<UIState>((set, get) => ({
     set((s) => ({ debugMetrics: { ...s.debugMetrics, ...metrics } })),
 
   lightThresholdLamp: () =>
-    set({ thresholdLampLit: true, liveAnnouncement: "Lamp lit at the sacred threshold." }),
+    set((s) => {
+      const next = !s.thresholdLampLit;
+      return {
+        thresholdLampLit: next,
+        liveAnnouncement: next
+          ? "Lamp lit at the sacred threshold."
+          : "Lamp extinguished at the sacred threshold.",
+      };
+    }),
   ringThresholdBell: () =>
     set((s) => ({
       thresholdBellPulse: s.thresholdBellPulse + 1,
@@ -205,6 +217,21 @@ export const useUIStore = create<UIState>((set, get) => ({
       }
       return { muhurthamLitWicks: [...s.muhurthamLitWicks, wickIndex] };
     }),
+  toggleMuhurthamWick: (wickIndex) =>
+    set((s) => {
+      if (s.muhurthamLitWicks.includes(wickIndex)) {
+        return {
+          muhurthamLitWicks: s.muhurthamLitWicks.filter((w) => w !== wickIndex),
+        };
+      }
+      if (s.muhurthamLitWicks.length >= 5) return s;
+      return { muhurthamLitWicks: [...s.muhurthamLitWicks, wickIndex] };
+    }),
+  resetMuhurthamWicks: () =>
+    set({
+      muhurthamLitWicks: [],
+      liveAnnouncement: "Muhurtham lamp wicks extinguished. Tap to light again.",
+    }),
   rotateVenue: (deltaRad) =>
     set((s) => ({ venueRotationRad: s.venueRotationRad + deltaRad })),
   serveNextSadyaDish: (maxDishes) =>
@@ -213,6 +240,8 @@ export const useUIStore = create<UIState>((set, get) => ({
     })),
   resetSadya: () => set({ sadyaServedCount: 0, liveAnnouncement: "Banana leaf cleared." }),
   setBlessingsCount: (blessingsCount) => set({ blessingsCount }),
+  triggerPetalShower: () =>
+    set((s) => ({ petalBurstSeq: s.petalBurstSeq + 1 })),
   triggerFinaleWave: () => set({ finaleWaveStarted: true }),
   setFinaleAllLit: (finaleAllLit) =>
     set({
