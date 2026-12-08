@@ -3,75 +3,143 @@
 import React, { useEffect, useRef } from "react";
 import { useUIStore } from "@/stores/uiStore";
 
-interface ClipConfig {
-  id: "clip1" | "clip2" | "clip3";
-  railStart: number;
-  railEnd: number;
-  fadeInEnd: number;
-  fadeOutStart: number;
-  totalFrames: number;
-  cols: number;
-  rows: number;
-  cellW: number;
-  cellH: number;
-  sheetCount: number;
-}
+const TOTAL_FRAMES = 240;
+const COLS = 2;
+const ROWS = 2;
+const PER_SHEET = COLS * ROWS; // 4 frames per 2x2 sheet
+const TOTAL_SHEETS = Math.ceil(TOTAL_FRAMES / PER_SHEET); // 60 sheets
+const CELL_W = 1280;
+const CELL_H = 720;
+const VIDEO_DURATION_SEC = 40.0;
 
-const CLIPS: readonly ClipConfig[] = [
-  {
-    id: "clip1",
-    railStart: 0.0,
-    railEnd: 2.18,
-    fadeInEnd: 0.0,
-    fadeOutStart: 1.92,
-    totalFrames: 96,
-    cols: 4,
-    rows: 4,
-    cellW: 640,
-    cellH: 360,
-    sheetCount: 6,
-  },
-  {
-    id: "clip2",
-    railStart: 1.92,
-    railEnd: 4.98,
-    fadeInEnd: 2.18,
-    fadeOutStart: 4.72,
-    totalFrames: 96,
-    cols: 4,
-    rows: 4,
-    cellW: 640,
-    cellH: 360,
-    sheetCount: 6,
-  },
-  {
-    id: "clip3",
-    railStart: 4.72,
-    railEnd: 7.02,
-    fadeInEnd: 4.98,
-    fadeOutStart: 6.65,
-    totalFrames: 96,
-    cols: 4,
-    rows: 4,
-    cellW: 640,
-    cellH: 360,
-    sheetCount: 6,
-  },
+/**
+ * Exact piecewise mapping between vertical rail progress [0..12] and timestamps
+ * in our continuous 40-second Guruvayur-to-Vilakkumadam video so every chapter
+ * aligns to its matching cinematic scene.
+ */
+const RAIL_ANCHORS: ReadonlyArray<readonly [number, number]> = [
+  [0.0, 0.0], // Ch01 Opening: Guruvayur dawn wide courtyard
+  [1.0, 1.4], // Ch02 Arrival: forecourt approach toward Kizhakkenada & Deepastambham
+  [2.0, 3.8], // Ch03 Threshold: carved doors, temple bells, Nilavilakku & Nirapara
+  [3.0, 6.2], // Ch04 Heritage Hall: Nalukettu courtyard & flowing Kasavu scrolls
+  [4.0, 11.2], // Ch05 Our Story: Hanging Polaroid couple memory veranda
+  [5.0, 15.6], // Ch06 Muhurtham: Mandapam arch, vazha stalks & 5-wick Nilavilakku
+  [6.0, 18.8], // Ch07 Celebrations: Silk celebration banners & sunlit hall
+  [7.0, 21.3], // Ch08 Venue: Hammered brass architectural diorama
+  [8.0, 23.6], // Ch09 Kalyana Sadya: Full banana leaf feast & Palada Payasam pour
+  [9.0, 30.2], // Ch10 RSVP: Rosewood twilight writing desk & wax seal
+  [10.0, 32.6], // Ch11 Blessings: Dusk/night temple kulam pond & floating oil lamps
+  [11.0, 35.6], // Ch12 Finale: Crane-up Vilakkumadam lamp wall & blazing Deepastambham
+  [12.0, 39.8], // Finale end tableau: thousand lamps & cascading jasmine petals
 ];
 
-// Module-level image cache so sprite sheets remain warm across any scroll or resize
-const SHEET_CACHE: Record<string, HTMLImageElement[]> = {};
-let sheetLoadCounter = 0;
+function railToVideoTime(rail: number): number {
+  const clamped = Math.max(0, Math.min(12, rail));
+  for (let i = 0; i < RAIL_ANCHORS.length - 1; i++) {
+    const [r0, t0] = RAIL_ANCHORS[i]!;
+    const [r1, t1] = RAIL_ANCHORS[i + 1]!;
+    if (clamped >= r0 && clamped <= r1) {
+      const f = (clamped - r0) / Math.max(0.0001, r1 - r0);
+      return t0 + f * (t1 - t0);
+    }
+  }
+  return 39.8;
+}
 
-function computeClipOpacity(clip: ClipConfig, rail: number): number {
-  if (rail < clip.railStart || rail > clip.railEnd) return 0;
-  if (clip.fadeInEnd > clip.railStart && rail < clip.fadeInEnd) {
-    return (rail - clip.railStart) / (clip.fadeInEnd - clip.railStart);
+// Module-level image pool + load version so sheets stay cached across forward/reverse scroll
+const SHEET_CACHE = new Map<number, HTMLImageElement>();
+let sheetLoadVersion = 0;
+let priorityLoaderRunning = false;
+
+function sheetUrl(idx: number): string {
+  return `/videos/sheets/master-${String(idx).padStart(2, "0")}.webp`;
+}
+
+function ensureSheetLoaded(idx: number): HTMLImageElement {
+  const existing = SHEET_CACHE.get(idx);
+  if (existing) return existing;
+
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    sheetLoadVersion++;
+    if (idx === 0) {
+      useUIStore.getState().setTempleReady(true);
+    }
+  };
+  img.src = sheetUrl(idx);
+  SHEET_CACHE.set(idx, img);
+  return img;
+}
+
+function startPriorityPreloader() {
+  if (priorityLoaderRunning || typeof window === "undefined") return;
+  priorityLoaderRunning = true;
+
+  // Immediately warm opening hero sheets (0..4) for zero-delay entrance clarity
+  for (let i = 0; i <= 4 && i < TOTAL_SHEETS; i++) {
+    ensureSheetLoaded(i);
   }
-  if (rail > clip.fadeOutStart) {
-    return Math.max(0, 1 - (rail - clip.fadeOutStart) / (clip.railEnd - clip.fadeOutStart));
+
+  // Stream remaining sheets cleanly in small waves prioritizing nearest to current rail
+  const loadBatch = () => {
+    if (SHEET_CACHE.size >= TOTAL_SHEETS) return;
+    const currentRail = useUIStore.getState().railProgress;
+    const centerFrame = Math.floor(
+      (railToVideoTime(currentRail) / VIDEO_DURATION_SEC) * (TOTAL_FRAMES - 1)
+    );
+    const centerSheet = Math.floor(centerFrame / PER_SHEET);
+
+    const remaining: number[] = [];
+    for (let s = 0; s < TOTAL_SHEETS; s++) {
+      if (!SHEET_CACHE.has(s)) remaining.push(s);
+    }
+    if (remaining.length === 0) return;
+
+    remaining.sort((a, b) => Math.abs(a - centerSheet) - Math.abs(b - centerSheet));
+    const batch = remaining.slice(0, 4);
+    let pending = batch.length;
+    for (const idx of batch) {
+      const img = ensureSheetLoaded(idx);
+      const done = () => {
+        pending--;
+        if (pending === 0) {
+          window.setTimeout(loadBatch, 25);
+        }
+      };
+      if (img.complete) done();
+      else {
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+      }
+    }
+  };
+
+  window.setTimeout(loadBatch, 120);
+}
+
+function findNearestReadySheet(targetSheet: number): { sheet: number; cell: number } | null {
+  const exact = SHEET_CACHE.get(targetSheet);
+  if (exact && exact.complete && exact.naturalWidth > 0) {
+    return null;
   }
-  return 1;
+  for (let offset = 1; offset < TOTAL_SHEETS; offset++) {
+    const prev = targetSheet - offset;
+    if (prev >= 0) {
+      const img = SHEET_CACHE.get(prev);
+      if (img && img.complete && img.naturalWidth > 0) {
+        return { sheet: prev, cell: PER_SHEET - 1 };
+      }
+    }
+    const next = targetSheet + offset;
+    if (next < TOTAL_SHEETS) {
+      const img = SHEET_CACHE.get(next);
+      if (img && img.complete && img.naturalWidth > 0) {
+        return { sheet: next, cell: 0 };
+      }
+    }
+  }
+  return null;
 }
 
 function drawCoverImageFrame(
@@ -83,7 +151,8 @@ function drawCoverImageFrame(
   sh: number,
   cw: number,
   ch: number,
-  alpha: number
+  alpha: number,
+  panX = 0
 ) {
   if (alpha <= 0.005 || !img.complete || img.naturalWidth === 0) return;
   const imgAspect = sw / sh;
@@ -103,7 +172,19 @@ function drawCoverImageFrame(
     dx = (cw - dw) / 2;
   }
 
+  // Slight overscan when horizontal diorama panning is active so edges never expose background
+  if (panX !== 0) {
+    const extra = Math.abs(panX) * 2 + 24;
+    const scale = (dw + extra) / dw;
+    dw *= scale;
+    dh *= scale;
+    dx = (cw - dw) / 2 + panX;
+    dy = (ch - dh) / 2;
+  }
+
   ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
   ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
   ctx.restore();
@@ -115,31 +196,9 @@ export function ScrollVideoStage() {
   const dampedRailRef = useRef(0);
   const lastFrameTimeRef = useRef(0);
 
-  // Preload WebP sheets cleanly once into module cache
   useEffect(() => {
     if (posterMode) return;
-    for (const clip of CLIPS) {
-      if (SHEET_CACHE[clip.id]) {
-        if (clip.id === "clip1" && SHEET_CACHE[clip.id]?.[0]?.complete) {
-          useUIStore.getState().setTempleReady(true);
-        }
-        continue;
-      }
-      const arr: HTMLImageElement[] = [];
-      for (let s = 0; s < clip.sheetCount; s++) {
-        const img = new Image();
-        img.decoding = "async";
-        img.onload = () => {
-          sheetLoadCounter++;
-          if (clip.id === "clip1" && s === 0) {
-            useUIStore.getState().setTempleReady(true);
-          }
-        };
-        img.src = `/videos/sheets/${clip.id}-${s}.webp`;
-        arr.push(img);
-      }
-      SHEET_CACHE[clip.id] = arr;
-    }
+    startPriorityPreloader();
   }, [posterMode]);
 
   useEffect(() => {
@@ -150,7 +209,8 @@ export function ScrollVideoStage() {
     if (!ctx) return;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Render at native display DPR up to 2.0 for crystal clarity on Retina/HiDPI displays
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
     };
@@ -159,6 +219,7 @@ export function ScrollVideoStage() {
 
     let rafId = 0;
     let lastDrawKey = "";
+
     const render = (now: number) => {
       const dt = lastFrameTimeRef.current
         ? Math.min(0.08, (now - lastFrameTimeRef.current) / 1000)
@@ -166,11 +227,10 @@ export function ScrollVideoStage() {
       lastFrameTimeRef.current = now;
 
       const state = useUIStore.getState();
-      const targetRail = Math.max(0, state.railProgress);
+      const targetRail = Math.max(0, Math.min(12, state.railProgress));
       const reduced = state.reducedMotion;
 
       if (reduced || Math.abs(targetRail - dampedRailRef.current) > 2.2) {
-        // Keep forward/reverse chapter jumps responsive while damping smooth wheel travel
         dampedRailRef.current = reduced
           ? targetRail
           : dampedRailRef.current + (targetRail - dampedRailRef.current) * 0.42;
@@ -180,93 +240,120 @@ export function ScrollVideoStage() {
       }
 
       const rail = dampedRailRef.current;
-      const inRange = rail <= 7.05;
-      canvas.style.opacity = inRange ? "1" : "0";
+      const cw = canvas.width;
+      const ch = canvas.height;
 
-      // Draw when in Chapters 1-7 range (never unmount <canvas>, so reverse scroll always restores seamlessly)
-      if (inRange) {
-        const cw = canvas.width;
-        const ch = canvas.height;
-        const drawKey = `${rail.toFixed(4)}|${cw}x${ch}|${sheetLoadCounter}|${state.thresholdLampLit}|${state.muhurthamLitWicks.length}|${state.activeEventTint}`;
+      const dioramaPan =
+        rail >= 6.7 && rail <= 8.2 ? Math.sin(state.venueRotationRad) * (cw * 0.032) : 0;
 
-        if (drawKey !== lastDrawKey) {
-          lastDrawKey = drawKey;
-          ctx.clearRect(0, 0, cw, ch);
+      const drawKey = `${rail.toFixed(4)}|${cw}x${ch}|${sheetLoadVersion}|${state.thresholdLampLit}|${state.muhurthamLitWicks.length}|${state.activeEventTint}|${dioramaPan.toFixed(1)}|${state.finaleWaveStarted}`;
 
-          for (const clip of CLIPS) {
-            const clipAlpha = computeClipOpacity(clip, rail);
-            if (clipAlpha <= 0.005) continue;
+      if (drawKey !== lastDrawKey) {
+        lastDrawKey = drawKey;
 
-            const norm = Math.max(
-              0,
-              Math.min(1, (rail - clip.railStart) / (clip.railEnd - clip.railStart))
+        const videoSec = railToVideoTime(rail);
+        const norm = Math.max(0, Math.min(1, videoSec / VIDEO_DURATION_SEC));
+        const frameFloat = norm * (TOTAL_FRAMES - 1);
+        const f0 = Math.floor(frameFloat);
+        const f1 = Math.min(TOTAL_FRAMES - 1, f0 + 1);
+        const blend = reduced ? 0 : frameFloat - f0;
+
+        // Immediately prioritize exact sheets needed for current scroll position
+        const s0 = Math.floor(f0 / PER_SHEET);
+        const s1 = Math.floor(f1 / PER_SHEET);
+        ensureSheetLoaded(s0);
+        if (s1 !== s0) ensureSheetLoaded(s1);
+        if (s0 + 1 < TOTAL_SHEETS) ensureSheetLoaded(s0 + 1);
+        if (s0 - 1 >= 0) ensureSheetLoaded(s0 - 1);
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        const drawFrame = (frameIdx: number, alpha: number) => {
+          const sheetIdx = Math.floor(frameIdx / PER_SHEET);
+          const cellIdx = frameIdx % PER_SHEET;
+          const img = SHEET_CACHE.get(sheetIdx);
+
+          if (img && img.complete && img.naturalWidth > 0) {
+            const col = cellIdx % COLS;
+            const row = Math.floor(cellIdx / COLS);
+            drawCoverImageFrame(
+              ctx,
+              img,
+              col * CELL_W,
+              row * CELL_H,
+              CELL_W,
+              CELL_H,
+              cw,
+              ch,
+              alpha,
+              dioramaPan
             );
-            const frameFloat = norm * (clip.totalFrames - 1);
-            const f0 = Math.floor(frameFloat);
-            const f1 = Math.min(clip.totalFrames - 1, f0 + 1);
-            const blend = reduced ? 0 : frameFloat - f0;
+            return true;
+          }
 
-            const perSheet = clip.cols * clip.rows;
-            const sheets = SHEET_CACHE[clip.id];
-            if (!sheets) continue;
-
-            const drawFrameIndex = (frameIdx: number, alpha: number) => {
-              const sheetIdx = Math.floor(frameIdx / perSheet);
-              const cellIdx = frameIdx % perSheet;
-              const col = cellIdx % clip.cols;
-              const row = Math.floor(cellIdx / clip.cols);
-              const img = sheets[sheetIdx];
-              if (!img) return;
+          // Smooth fallback to nearest already-decoded sheet while fast scrolling so frame never blanks
+          const fallback = findNearestReadySheet(sheetIdx);
+          if (fallback) {
+            const fbImg = SHEET_CACHE.get(fallback.sheet);
+            if (fbImg) {
+              const col = fallback.cell % COLS;
+              const row = Math.floor(fallback.cell / COLS);
               drawCoverImageFrame(
                 ctx,
-                img,
-                col * clip.cellW,
-                row * clip.cellH,
-                clip.cellW,
-                clip.cellH,
+                fbImg,
+                col * CELL_W,
+                row * CELL_H,
+                CELL_W,
+                CELL_H,
                 cw,
                 ch,
-                alpha
+                alpha,
+                dioramaPan
               );
-            };
-
-            drawFrameIndex(f0, clipAlpha);
-            if (blend > 0.02 && f1 !== f0) {
-              drawFrameIndex(f1, clipAlpha * blend);
+              return true;
             }
           }
+          return false;
+        };
 
-          // Interactive golden lamp flare overlay for Threshold (Ch3) & Muhurtham (Ch6)
-          if (
-            (rail >= 1.9 && rail <= 3.1 && state.thresholdLampLit) ||
-            (rail >= 4.9 && rail <= 6.2 && state.muhurthamLitWicks.length > 0)
-          ) {
-            const glowStrength =
-              rail >= 4.9
+        drawFrame(f0, 1);
+        if (blend > 0.02 && f1 !== f0) {
+          drawFrame(f1, blend);
+        }
+
+        // Interactive golden lamp flare overlay for Threshold (Ch3) & Muhurtham (Ch6)
+        if (
+          (rail >= 1.8 && rail <= 3.1 && state.thresholdLampLit) ||
+          (rail >= 4.8 && rail <= 6.2 && state.muhurthamLitWicks.length > 0) ||
+          (rail >= 10.9 && state.finaleWaveStarted)
+        ) {
+          const glowStrength =
+            rail >= 10.9
+              ? 0.2
+              : rail >= 4.8
                 ? 0.08 + (state.muhurthamLitWicks.length / 5) * 0.16
                 : 0.16;
-            const grad = ctx.createRadialGradient(
-              cw * 0.5,
-              ch * 0.56,
-              10,
-              cw * 0.5,
-              ch * 0.56,
-              Math.max(cw, ch) * 0.34
-            );
-            grad.addColorStop(0, `rgba(255, 224, 138, ${glowStrength})`);
-            grad.addColorStop(1, "rgba(255, 184, 77, 0)");
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, cw, ch);
-          }
+          const grad = ctx.createRadialGradient(
+            cw * 0.5,
+            ch * 0.54,
+            10,
+            cw * 0.5,
+            ch * 0.54,
+            Math.max(cw, ch) * 0.36
+          );
+          grad.addColorStop(0, `rgba(255, 224, 138, ${glowStrength})`);
+          grad.addColorStop(1, "rgba(255, 184, 77, 0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, cw, ch);
+        }
 
-          // Subtle celebration tint wash in Ch7
-          if (rail >= 5.9 && rail <= 6.95) {
-            ctx.save();
-            ctx.globalAlpha = 0.14;
-            ctx.fillStyle = state.activeEventTint;
-            ctx.fillRect(0, 0, cw, ch);
-            ctx.restore();
-          }
+        // Subtle celebration silk tint wash in Ch7
+        if (rail >= 5.9 && rail <= 7.0) {
+          ctx.save();
+          ctx.globalAlpha = 0.12;
+          ctx.fillStyle = state.activeEventTint;
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.restore();
         }
       }
 
@@ -287,7 +374,7 @@ export function ScrollVideoStage() {
       ref={canvasRef}
       aria-hidden="true"
       data-testid="scroll-video-stage"
-      className="pointer-events-none fixed inset-0 z-[1] h-[100dvh] w-full transition-opacity duration-200"
+      className="pointer-events-none fixed inset-0 z-[1] h-[100dvh] w-full"
     />
   );
 }

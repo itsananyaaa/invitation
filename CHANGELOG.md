@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] — Unified 40-Second Native-HD Master Video Integration
+- **Full 12-Chapter Continuous Video Pipeline:** Replaced partial 3-clip sheets with the unified 40-second continuous Kerala wedding journey (`public/videos/master-journey.mp4`), extracted at full native 720p clarity (`1280×720` per cell, 240 frames across 60 `2×2` WebP sheets `public/videos/sheets/master-00..59.webp` at `0.92` quality) via `scripts/extract-video-sheets.mjs`.
+- **Harmonic Gemini Watermark Erasure:** Auto-detected the exact corner sparkle mask from dark video frames and applied 80-iteration Gauss-Seidel SOR Laplace restoration with micro film-grain matching so 100% of widescreen composition stays uncropped with zero watermark trace.
+- **Exact Chapter-Synced Scrubbing (`ScrollVideoStage`):** Mapped exact piecewise timestamps across Chapters 1–12 (`railToVideoTime`) with Retina HiDPI `dpr <= 2` bicubic smoothing, progressive priority preloading, interactive lamp flares, Diorama horizontal pan, and zero-unmount reverse scrolling.
+
 ## [0.2.1] — Authentic Polish, Watermark Removal, Reverse-Scroll Fix & Continuous Music
 - **Watermark-Free Video Sheets:** Tightened crop in `scripts/extract-video-sheets.mjs` (`0.84 × 0.84` top-left framing) to remove the bottom-right AI watermark across all 96-frame WebP sprite sheets of `clip1..clip3`.
 - **Reverse-Scroll Video Restoration:** Kept `<canvas data-testid="scroll-video-stage">` mounted permanently in `src/scenes/ScrollVideoStage.tsx` with module-cached sprite sheets so reverse-scrolling back from Chapters 8–12 cleanly restores the video backdrop instead of exposing an unattached WebGL canvas.
