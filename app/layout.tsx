@@ -5,21 +5,18 @@ import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const notoMalayalam = Noto_Serif_Malayalam({
   subsets: ["malayalam"],
-  weight: ["400", "600"],
   variable: "--font-malayalam",
   display: "swap",
 });

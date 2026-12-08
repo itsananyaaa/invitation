@@ -77,12 +77,12 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
         { position: [0, 3.6, 17.5], target: [0, 4.1, 0], fov: 46 },
       ],
       landscape: [
-        { position: [0, 7.2, 19], target: [0, 4.0, 0], fov: 40 },
-        { position: [0, 2.7, 13.5], target: [0, 3.4, 0], fov: 39 },
+        { position: [0, 7.2, 20.5], target: [0, 4.4, 0], fov: 42 },
+        { position: [0, 3.1, 16.0], target: [0, 4.5, 0], fov: 42 },
       ],
       ultrawide: [
-        { position: [0, 6.8, 17.5], target: [0, 3.8, 0], fov: 36 },
-        { position: [0, 2.5, 12.5], target: [0, 3.3, 0], fov: 36 },
+        { position: [0, 6.8, 20.5], target: [0, 4.4, 0], fov: 40 },
+        { position: [0, 3.1, 16.5], target: [0, 4.6, 0], fov: 40 },
       ],
     },
   },
