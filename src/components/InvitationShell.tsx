@@ -33,6 +33,11 @@ const PersistentCanvas = dynamic(
   { ssr: false }
 );
 
+const ScrollVideoStage = dynamic(
+  () => import("@/scenes/ScrollVideoStage").then((m) => m.ScrollVideoStage),
+  { ssr: false }
+);
+
 export function InvitationShell() {
   useReducedMotionSync();
 
@@ -95,6 +100,7 @@ export function InvitationShell() {
 
       {/* Persistent WebGL Canvas (or Poster Mode fallback) */}
       <PersistentCanvas />
+      <ScrollVideoStage />
 
       {/* Top-right accessibility & sound controls */}
       <header className="fixed right-3 top-3 z-40 flex items-center gap-2 safe-top">

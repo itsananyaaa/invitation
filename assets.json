@@ -784,6 +784,447 @@
       ],
       "localPath": "/textures/granite_tile_02/rough.jpg",
       "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "video-clip1-mp4",
+      "name": "Guruvayur & Kerala Temple Videography — clip1.mp4",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1.mp4, Illustrative)",
+      "modified": false,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/clip1.mp4",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-mp4",
+      "name": "Guruvayur & Kerala Temple Videography — clip2.mp4",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2.mp4, Illustrative)",
+      "modified": false,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/clip2.mp4",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-mp4",
+      "name": "Guruvayur & Kerala Temple Videography — clip3.mp4",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3.mp4, Illustrative)",
+      "modified": false,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/clip3.mp4",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-0-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-0.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-0.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-0.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-1-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-1.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-1.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-1.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-2-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-2.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-2.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-2.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-3-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-3.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-3.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-3.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-4-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-4.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-4.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-4.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip1-5-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip1-5.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip1-5.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip1-5.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-0-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-0.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-0.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-0.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-1-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-1.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-1.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-1.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-2-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-2.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-2.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-2.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-3-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-3.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-3.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-3.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-4-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-4.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-4.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-4.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip2-5-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip2-5.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip2-5.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip2-5.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-0-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-0.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-0.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-0.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-1-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-1.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-1.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-1.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-2-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-2.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-2.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-2.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-3-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-3.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-3.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-3.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-4-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-4.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-4.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-4.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "video-clip3-5-webp",
+      "name": "Guruvayur & Kerala Temple Videography — clip3-5.webp",
+      "author": "AI Generated Videography (Gemini / Veo, user-supplied)",
+      "sourceUrl": "local://public/videos",
+      "licence": "ORIGINAL",
+      "attribution": "User-supplied AI-generated Kerala temple videography (clip3-5.webp, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7"
+      ],
+      "localPath": "/videos/sheets/clip3-5.webp",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
     }
   ]
 }

@@ -52,27 +52,27 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
       className="chapter-viewport pointer-events-none relative z-10 flex flex-col items-center justify-between px-4 py-14 text-center safe-top"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto mt-12 max-w-3xl rounded-3xl bg-[#FFF8E9]/68 px-6 py-7 shadow-lg backdrop-blur-sm sm:mt-8 sm:px-10 sm:py-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#651C27]">
+      <div className="pointer-events-auto mx-auto mt-10 max-w-2xl rounded-3xl border border-[#C49A45]/60 bg-[#310E17]/74 px-6 py-6 text-[#FFF8E9] shadow-2xl backdrop-blur-md sm:mt-8 sm:px-10 sm:py-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#E6C98A]">
           The Wedding of · Guruvayur, Kerala
         </p>
 
-        <h1 className="font-display mt-2 text-5xl font-semibold tracking-tight text-[#310E17] sm:text-7xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold tracking-tight text-[#FFF8E9] sm:text-7xl">
           {weddingConfig.couple.bride.display}{" "}
-          <span className="font-normal italic text-[#651C27]">&amp;</span>{" "}
+          <span className="font-normal italic text-[#E6C98A]">&amp;</span>{" "}
           {weddingConfig.couple.groom.display}
         </h1>
 
-        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3 text-base text-[#310E17]">
+        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3 text-base text-[#E6C98A]">
           <MalayalamLabel ml={weddingConfig.couple.bride.ml} />
           <MalayalamLabel ml={weddingConfig.couple.groom.ml} />
         </div>
 
-        <p className="mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-[#310E17] sm:text-base">
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FFF8E9]/95 sm:text-base">
           {weddingConfig.couple.welcomeLine}
         </p>
 
-        <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#C49A45] bg-[#FFF8E9]/90 px-4 py-1 text-xs font-semibold tracking-wide text-[#310E17] sm:text-sm">
+        <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#C49A45]/80 bg-[#1F080E]/80 px-4 py-1 text-xs font-semibold tracking-wide text-[#FFF8E9] sm:text-sm">
           <span>{dateDisplay}</span>
           <InlineDemoChip label="DEMO DATE" />
         </div>
@@ -81,7 +81,7 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
           <Button onClick={handleEnter} variant="primary" className="px-8 py-3 text-base shadow-md">
             Enter Invitation
           </Button>
-          <p className="text-xs font-medium text-[#310E17]">
+          <p className="text-xs font-medium text-[#E6C98A]">
             Scroll gently or use the chapter menu below
           </p>
         </div>

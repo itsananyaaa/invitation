@@ -168,6 +168,23 @@ function buildEntry(rel: string): AssetEntry {
     };
   }
 
+  if (rel.startsWith("/videos/")) {
+    const base = path.basename(rel);
+    return {
+      id: `video-${base.replace(/[^a-z0-9]+/gi, "-")}`,
+      name: `Guruvayur & Kerala Temple Videography — ${base}`,
+      author: "AI Generated Videography (Gemini / Veo, user-supplied)",
+      sourceUrl: "local://public/videos",
+      licence: "ORIGINAL",
+      attribution: `User-supplied AI-generated Kerala temple videography (${base}, Illustrative)`,
+      modified: rel.includes("/sheets/"),
+      usedIn: ["chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "chapter-6", "chapter-7"],
+      localPath: rel,
+      verifiedOn,
+      aiGenerated: true,
+    };
+  }
+
   throw new Error(`Unhandled public file path: ${rel}`);
 }
 

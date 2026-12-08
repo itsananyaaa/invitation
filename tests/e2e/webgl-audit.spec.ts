@@ -21,7 +21,8 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
     await page.goto("/?debug=1", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
 
-    await expect(page.locator("canvas")).toBeVisible();
+    await expect(page.locator("canvas[data-engine]")).toBeVisible();
+    await expect(page.getByTestId("scroll-video-stage")).toBeVisible();
     await expect(page.getByLabel("Renderer debug telemetry")).toBeVisible();
 
     const scrollToSlug = async (slug: string, block: ScrollLogicalPosition = "end") => {
@@ -62,7 +63,13 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
       for (const slug of slugOrder) {
         await scrollToSlug(slug, "end");
         await page.waitForTimeout(160);
-        if (loop === 0 && (slug === "#sadya" || slug === "#finale" || slug === "#muhurtham")) {
+        if (
+          loop === 0 &&
+          (slug === "#sacred-threshold" ||
+            slug === "#sadya" ||
+            slug === "#finale" ||
+            slug === "#muhurtham")
+        ) {
           if (slug === "#sadya") {
             const serveBtn = page.locator("#sadya").getByRole("button", { name: "Serve next" });
             for (let d = 0; d < 19; d++) {
@@ -71,6 +78,7 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
             }
             await page.waitForTimeout(300);
           }
+          await page.waitForTimeout(450);
           await page.screenshot({
             path: path.join(SCRATCH_DIR, `desktop-${slug.slice(1)}.png`),
           });

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0] — Realism Pass & Scroll-Scrubbed Guruvayur Videography
+- **Scroll Video Stage:** Ingested `clip1.mp4`, `clip2.mp4`, and `clip3.mp4` into `public/videos/`, extracted 96 HD WebP frames per clip into `4×4` sprite sheets (`public/videos/sheets/clip{1..3}-{0..5}.webp`) via `scripts/extract-video-sheets.mjs` (cropping outer edges to remove watermarks and eliminating 1-keyframe H.264 reverse-scroll stutter), and built `src/scenes/ScrollVideoStage.tsx` for frame-rate-independent damped scroll scrubbing with cross-frame alpha blending across Chapters 1–7.
+- **Architectural & Sadya Realism:** Added realistic sample Kerala family & venue names in `src/config/wedding.config.ts` (preserving `demo` flags), upgraded procedural `SkyDome` & 3D worlds (`DawnWorld`, `CourtyardWorld`, `DioramaWorld`, `SadyaWorld`), refined Sadya sprite alpha matting, and made Opening (`01-Opening.tsx`) and Sacred Threshold (`03-Threshold.tsx`) overlays compact dark maroon so videography remains prominent while maintaining WCAG 2.2 AA contrast.
+
 ## [0.1.0] — Complete Build & Audit (Phases 0A–10)
 - **Phase 0A:** Researched Guruvayur Sree Krishna Temple architecture, Kerala wedding customs, and documented Sadya serving order (`docs/RESEARCH.md`). Verified Poly Haven CC0 textures, Wikimedia Commons CC0 architectural reference, synthesized CC0 audio, built procedural `nilavilakku.glb` (9.2 KB), and generated celebration/sadya assets (`assets.json`, `docs/ASSETS.md`, `docs/ASSET-PROMPTS.md`, `docs/REPLACE-ME.md`).
 - **Phases 0–1:** Scaffolded Next.js 15 App Router, React 19, TypeScript strict, Tailwind v4 tokens, Zod-validated `wedding.config.ts`, `chapters.ts`, `quality.ts`, `ScrollEngine` (Lenis + GSAP), `cameraPath`, `lighting`, `sceneManager`, `SustainedPerfGovernor`, `audio`, Poster Mode, and `?debug=1` telemetry HUD.

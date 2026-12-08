@@ -135,14 +135,13 @@ function SceneRig({
     [activeChapterIndex]
   );
 
-  // Warm newly mounted worlds safely
+  // Warm newly mounted worlds synchronously so Three.js doesn't retain
+  // orphaned compileAsync timers across fast chapter unmounts
   useEffect(() => {
     try {
-      if ("compileAsync" in gl && typeof gl.compileAsync === "function") {
-        void gl.compileAsync(scene, camera);
-      }
+      gl.compile(scene, camera);
     } catch {
-      // Ignore compileAsync errors on older drivers
+      // Ignore compile errors on older drivers
     }
   }, [mountedWorlds, gl, scene, camera]);
 
