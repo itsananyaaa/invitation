@@ -12,25 +12,27 @@ export function ArrivalChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-20 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto max-w-xl rounded-2xl border border-[#C49A45]/75 bg-[#310E17]/82 px-5 py-4 text-center text-[#FFF8E9] shadow-xl backdrop-blur-md">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
-          Kizhakkenada — East Nada Approach
-        </p>
-        <h2 className="font-display mt-1 text-2xl font-semibold text-[#FFF8E9] sm:text-3xl">
-          {weddingConfig.venue.name}
-        </h2>
-        <div className="mt-0.5 text-xs text-[#E6C98A]">
-          <MalayalamLabel ml={weddingConfig.venue.ml} />
+      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-24 pt-20 text-center text-[#FFF8E9]">
+        <div className="mx-auto max-w-2xl">
+          <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98A]">
+            Kizhakkenada — East Nada Approach
+          </p>
+          <h2 className="font-display cinema-title-shadow mt-1.5 text-3xl font-semibold text-[#FFF8E9] sm:text-5xl">
+            {weddingConfig.venue.name}
+          </h2>
+          <div className="cinema-text-shadow mt-1 text-xs text-[#E6C98A]">
+            <MalayalamLabel ml={weddingConfig.venue.ml} />
+          </div>
+          <p className="cinema-text-shadow mx-auto mt-3 max-w-xl text-xs leading-relaxed text-[#FFF8E9] sm:text-sm">
+            {weddingConfig.couple.templeInvitationLine}
+          </p>
+          <p className="cinema-text-shadow mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E6C98A]">
+            Scroll to enter the threshold ↓
+          </p>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#FFF8E9]/95 sm:text-sm">
-          {weddingConfig.couple.templeInvitationLine}
-        </p>
-        <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-widest text-[#E6C98A]">
-          Scroll to enter the threshold ↓
-        </p>
       </div>
     </section>
   );

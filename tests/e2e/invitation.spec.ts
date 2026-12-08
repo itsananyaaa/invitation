@@ -56,8 +56,7 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await page.goto("/?poster=1", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByTestId("poster-mode-backdrop")).toBeVisible();
-    const reduceBtn = page.getByRole("button", { name: /reduced? motion/i });
-    await expect(reduceBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: /motion/i })).toHaveCount(0);
   });
 
   test("full interactive journey Ch1 -> Ch12, accessibility axe check, and return to beginning", async ({
@@ -144,23 +143,16 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
       /Guruvayur\+Sree\+Krishna\+Temple/
     );
 
-    // Ch9: Serve all 19 Sadya dishes in order (verify rapid-tap guard + full 19/19), then Reset Feast
+    // Ch9: Unobstructed Kerala Sadya editorial view (zero obstructing control boxes)
     const sadyaSec = page.locator("#sadya");
     await sadyaSec.scrollIntoViewIfNeeded();
-    const serveBtn = sadyaSec.getByRole("button", { name: "Serve next" });
-    await expect(sadyaSec.getByTestId("sadya-progress")).toHaveText("0 / 19");
-    for (let i = 0; i < 19; i++) {
-      await serveBtn.click();
-      await page.waitForTimeout(95);
-    }
-    await expect(sadyaSec.getByTestId("sadya-progress")).toHaveText("19 / 19");
-    await expect(sadyaSec.getByRole("status")).toContainText("Nendran Banana");
-    await sadyaSec.getByRole("button", { name: "Reset Feast" }).click();
-    await expect(sadyaSec.getByTestId("sadya-progress")).toHaveText("0 / 19");
+    await expect(sadyaSec.getByRole("heading", { name: /The Kalyana Sadya/i })).toBeVisible();
+    await expect(sadyaSec.getByRole("button", { name: "Serve next" })).toHaveCount(0);
 
-    // Ch10: RSVP validation, prefill check, and submission
+    // Ch10: Vintage Scroll RSVP validation, prefill check, and zero privacy note clutter
     const rsvpSec = page.locator("#rsvp");
     await rsvpSec.scrollIntoViewIfNeeded();
+    await expect(rsvpSec.getByText(/Privacy note:/i)).toHaveCount(0);
     const nameInput = rsvpSec.getByLabel(/Your full name/i);
     await expect(nameInput).toHaveValue("Aarav");
 
@@ -201,12 +193,11 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await page.locator("#blessings").scrollIntoViewIfNeeded();
     await expect(page.locator("#blessings")).toContainText(uniqueBlessing);
 
-    // Ch12: Finale lamp wave, Visual Credits, Return to beginning
+    // Ch12: Finale lamp wave, clean closure (zero Visual Credits clutter), Return to beginning
     const finaleSec = page.locator("#finale");
     await finaleSec.scrollIntoViewIfNeeded();
     await finaleSec.getByRole("button", { name: /Light the first lamp/i }).click();
-    await finaleSec.getByRole("button", { name: /Visual Credits/i }).click();
-    await expect(finaleSec).toContainText("Dark Wood PBR Texture Set");
+    await expect(finaleSec.getByText(/Visual Credits & Disclaimers/i)).toHaveCount(0);
     await finaleSec.getByRole("button", { name: /Return to the beginning/i }).click();
     await expect(page.locator("#opening")).toBeInViewport();
   });

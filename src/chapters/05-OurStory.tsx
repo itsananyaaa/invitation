@@ -54,23 +54,24 @@ export function OurStoryChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-24 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-5xl rounded-2xl border border-[#C49A45]/80 bg-[#FFF8E9]/94 p-6 shadow-xl backdrop-blur-md">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
-              Chapter 05 · Courtyard Timeline
+      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-24 pt-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[#FFF8E9]">
+            <div>
+              <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
+                Chapter 05 · Courtyard Timeline
+              </p>
+              <h2 className="font-display cinema-title-shadow mt-1 text-3xl font-semibold text-[#FFF8E9] sm:text-5xl">
+                Our Story
+              </h2>
+            </div>
+            <p className="cinema-text-shadow text-xs font-medium text-[#E6C98A]">
+              Scroll across chapters of our journey →
             </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold text-[#310E17] sm:text-4xl">
-              Our Story
-            </h2>
           </div>
-          <p className="text-xs font-medium text-[#651C27]">
-            Scroll across chapters of our journey →
-          </p>
-        </div>
 
         {moments.length === 0 ? (
           <p className="mt-6 rounded-xl border border-[#D9C5A0] bg-[#FFF8E9] p-6 text-center text-sm text-[#493022]">
@@ -129,6 +130,7 @@ export function OurStoryChapter() {
             })}
           </div>
         )}
+        </div>
       </div>
 
       {galleryIdx !== null && moments[galleryIdx] && (

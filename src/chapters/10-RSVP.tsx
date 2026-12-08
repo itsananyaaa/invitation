@@ -33,7 +33,7 @@ export function RSVPChapter() {
   );
   const [dietary, setDietary] = useState("");
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState(""); // honeypot
+  const [website, setWebsite] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
@@ -43,7 +43,6 @@ export function RSVPChapter() {
   const holdTimerRef = useRef<number | null>(null);
   const requestIdRef = useRef<string>("");
 
-  // Prefill from ?guest= only while empty
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -124,14 +123,13 @@ export function RSVPChapter() {
         setStatus("confirmed");
         const wording =
           json.storageKind === "remote"
-            ? "Your reply has been saved."
-            : "Saved to this site's local development storage.";
-        setStatusMessage(`Thank you, ${parsed.data.guestName}. ${wording}`);
+            ? "Your reply has been sent to the families."
+            : "Saved locally with heartfelt thanks.";
+        setStatusMessage(wording);
         announce(`Thank you, ${parsed.data.guestName}. ${wording}`);
         return;
       }
 
-      // Fallback storage on read-only serverless environments
       if (json.code === "DISK_READONLY_DEMO") {
         saveDemoRsvpToDevice({
           guestName: parsed.data.guestName,
@@ -166,7 +164,6 @@ export function RSVPChapter() {
     }
   };
 
-  // Brass seal press-and-hold (~700ms)
   const startHold = () => {
     if (status === "sending") return;
     if (reducedMotion) {
@@ -207,275 +204,274 @@ export function RSVPChapter() {
       className="pointer-events-none relative z-10 flex flex-col items-center justify-end px-4 pb-24 pt-16"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-lg rounded-2xl border border-[#C49A45]/85 bg-[#FFF8E9]/96 p-5 shadow-2xl backdrop-blur-md">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
-          Chapter 10 · Seal Your Reply
-        </p>
-        <h2 className="font-display mt-1 text-3xl font-semibold text-[#310E17]">
-          Your RSVP
-        </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#493022]">
-          Privacy note: We store only the reply fields you enter below (plus a salted hash
-          to update duplicate submissions). No tracking cookies or raw IPs are stored on
-          your RSVP.
-        </p>
+      {/* Vintage Dark Rosewood & Antique Brass Scroll */}
+      <div className="pointer-events-auto mx-auto w-full max-w-lg">
+        {/* Top Wooden & Brass Scroll Roller */}
+        <div className="relative flex items-center px-1" aria-hidden="true">
+          <span className="vintage-scroll-finial shrink-0" />
+          <div className="vintage-scroll-roller -mx-1 flex-1" />
+          <span className="vintage-scroll-finial shrink-0" />
+        </div>
 
-        {status === "confirmed" ? (
-          <div
-            role="status"
-            className="kasavu-border mt-5 rounded-xl bg-[#FFF8E9] p-5 text-center"
-          >
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#C49A45] bg-[#651C27] font-display text-2xl text-[#FFF8E9]">
-              ✓
-            </div>
-            <h3 className="font-display mt-3 text-2xl font-semibold text-[#310E17]">
-              Thank you, {guestName.trim()}
-            </h3>
-            <p className="mt-1.5 text-sm text-[#493022]">{statusMessage}</p>
-            <Button
-              variant="secondary"
-              className="mt-4 text-xs"
-              onClick={() => setStatus("idle")}
-            >
-              Update reply
-            </Button>
+        {/* Scroll Parchment Body (Deep Rosewood-Obsidian) */}
+        <div className="vintage-scroll-sheet mx-3 px-6 py-5 text-[#FFF8E9] backdrop-blur-md sm:mx-4 sm:px-8">
+          <div className="border-b border-[#C49A45]/45 pb-3 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E6C98A]">
+              ✦ Chapter 10 · Seal Your Reply ✦
+            </p>
+            <h2 className="font-display mt-1 text-3xl font-semibold text-[#FFF8E9] sm:text-4xl">
+              Your RSVP
+            </h2>
           </div>
-        ) : (
-          <form
-            noValidate
-            onSubmit={(e) => {
-              e.preventDefault();
-              void submitRsvp();
-            }}
-            className="mt-3 space-y-3"
-          >
-            {/* Honeypot */}
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="rsvp-website">Website</label>
-              <input
-                id="rsvp-website"
-                name="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-              />
-            </div>
 
-            <div>
-              <label htmlFor={nameId} className="block text-xs font-semibold text-[#310E17]">
-                Your full name <span className="text-[#651C27]">*</span>
-              </label>
-              <input
-                ref={nameInputRef}
-                id={nameId}
-                name="guestName"
-                type="text"
-                required
-                aria-required="true"
-                aria-invalid={!!fieldErrors.guestName}
-                aria-describedby={fieldErrors.guestName ? errNameId : undefined}
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Enter your name"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-sm text-[#310E17]"
-              />
-              {fieldErrors.guestName && (
-                <p id={errNameId} className="mt-1 text-xs font-medium text-[#651C27]">
-                  {fieldErrors.guestName}
-                </p>
-              )}
-            </div>
-
-            <fieldset>
-              <legend className="text-xs font-semibold text-[#310E17]">
-                Will you join us?
-              </legend>
-              <div className="mt-1.5 grid grid-cols-2 gap-2.5">
-                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-xs font-medium text-[#310E17]">
-                  <input
-                    type="radio"
-                    name="attending"
-                    checked={attending}
-                    onChange={() => setAttending(true)}
-                  />
-                  Joyfully attending
-                </label>
-                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-xs font-medium text-[#310E17]">
-                  <input
-                    type="radio"
-                    name="attending"
-                    checked={!attending}
-                    onChange={() => setAttending(false)}
-                  />
-                  Unable to attend
-                </label>
+          {status === "confirmed" ? (
+            <div role="status" className="py-6 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#E6C98A] bg-[#651C27] font-display text-2xl text-[#FFF8E9]">
+                ✓
               </div>
-            </fieldset>
+              <h3 className="font-display mt-3 text-2xl font-semibold text-[#FFF8E9]">
+                Thank you, {guestName.trim()}
+              </h3>
+              <p className="mt-1.5 text-sm text-[#E6C98A]">{statusMessage}</p>
+              <Button
+                variant="secondary"
+                className="mt-4 text-xs"
+                onClick={() => setStatus("idle")}
+              >
+                Update reply
+              </Button>
+            </div>
+          ) : (
+            <form
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault();
+                void submitRsvp();
+              }}
+              className="mt-4 space-y-3"
+            >
+              {/* Honeypot */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="rsvp-website">Website</label>
+                <input
+                  id="rsvp-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor={guestsId}
-                  className="block text-xs font-semibold text-[#310E17]"
-                >
-                  Number of guests
+                <label htmlFor={nameId} className="block text-xs font-semibold text-[#E6C98A]">
+                  Your full name <span className="text-[#FFF8E9]">*</span>
                 </label>
-                <select
-                  ref={guestsInputRef}
-                  id={guestsId}
-                  disabled={!attending}
-                  aria-invalid={!!fieldErrors.guestCount}
-                  aria-describedby={fieldErrors.guestCount ? errGuestsId : undefined}
-                  value={attending ? guestCount : 0}
-                  onChange={(e) => setGuestCount(Number(e.target.value))}
-                  className="mt-1 min-h-[44px] w-full rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-sm text-[#310E17] disabled:bg-[#D9C5A0]/30"
-                >
-                  {!attending && <option value={0}>0 guests</option>}
-                  {Array.from({ length: weddingConfig.rsvp.maxGuests }, (_, i) => i + 1).map(
-                    (n) => (
-                      <option key={n} value={n}>
-                        {n} {n === 1 ? "guest" : "guests"}
-                      </option>
-                    )
-                  )}
-                </select>
-                {fieldErrors.guestCount && (
-                  <p id={errGuestsId} className="mt-1 text-xs font-medium text-[#651C27]">
-                    {fieldErrors.guestCount}
+                <input
+                  ref={nameInputRef}
+                  id={nameId}
+                  name="guestName"
+                  type="text"
+                  required
+                  aria-required="true"
+                  aria-invalid={!!fieldErrors.guestName}
+                  aria-describedby={fieldErrors.guestName ? errNameId : undefined}
+                  value={guestName}
+                  onChange={(e) => setGuestName(e.target.value)}
+                  placeholder="Enter your name"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#C49A45]/70 bg-[#120508]/80 px-3 py-2 text-sm text-[#FFF8E9] placeholder-[#D9C5A0]/55 focus:border-[#E6C98A]"
+                />
+                {fieldErrors.guestName && (
+                  <p id={errNameId} className="mt-1 text-xs font-medium text-[#E6C98A]">
+                    {fieldErrors.guestName}
                   </p>
                 )}
               </div>
 
-              <div>
-                <label
-                  htmlFor="rsvp-meal"
-                  className="block text-xs font-semibold text-[#310E17]"
-                >
-                  Sadya / meal preference
-                </label>
-                <select
-                  id="rsvp-meal"
-                  disabled={!attending}
-                  value={mealPreference}
-                  onChange={(e) => setMealPreference(e.target.value)}
-                  className="mt-1 min-h-[44px] w-full rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-sm text-[#310E17] disabled:bg-[#D9C5A0]/30"
-                >
-                  {weddingConfig.rsvp.mealOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <fieldset disabled={!attending}>
-              <legend className="text-xs font-semibold text-[#310E17]">
-                Celebrations attending
-              </legend>
-              <div className="mt-1.5 flex flex-wrap gap-2">
-                {weddingConfig.rsvp.events.map((evId) => (
-                  <label
-                    key={evId}
-                    className="flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#C49A45]/70 bg-white px-3 py-1.5 text-xs capitalize text-[#310E17]"
-                  >
+              <fieldset>
+                <legend className="text-xs font-semibold text-[#E6C98A]">
+                  Will you join us?
+                </legend>
+                <div className="mt-1.5 grid grid-cols-2 gap-2.5">
+                  <label className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#C49A45]/60 bg-[#120508]/70 px-3 py-2 text-xs font-medium text-[#FFF8E9]">
                     <input
-                      type="checkbox"
-                      checked={attending && events.includes(evId)}
-                      onChange={() => toggleEvent(evId)}
+                      type="radio"
+                      name="attending"
+                      checked={attending}
+                      onChange={() => setAttending(true)}
+                      className="accent-[#C49A45]"
                     />
-                    {evId}
+                    Joyfully attending
                   </label>
-                ))}
+                  <label className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md border border-[#C49A45]/60 bg-[#120508]/70 px-3 py-2 text-xs font-medium text-[#FFF8E9]">
+                    <input
+                      type="radio"
+                      name="attending"
+                      checked={!attending}
+                      onChange={() => setAttending(false)}
+                      className="accent-[#C49A45]"
+                    />
+                    Unable to attend
+                  </label>
+                </div>
+              </fieldset>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={guestsId} className="block text-xs font-semibold text-[#E6C98A]">
+                    Number of guests
+                  </label>
+                  <select
+                    ref={guestsInputRef}
+                    id={guestsId}
+                    disabled={!attending}
+                    aria-invalid={!!fieldErrors.guestCount}
+                    aria-describedby={fieldErrors.guestCount ? errGuestsId : undefined}
+                    value={attending ? guestCount : 0}
+                    onChange={(e) => setGuestCount(Number(e.target.value))}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#C49A45]/70 bg-[#120508]/85 px-3 py-2 text-sm text-[#FFF8E9] disabled:opacity-50"
+                  >
+                    {!attending && <option value={0}>0 guests</option>}
+                    {Array.from({ length: weddingConfig.rsvp.maxGuests }, (_, i) => i + 1).map(
+                      (n) => (
+                        <option key={n} value={n}>
+                          {n} {n === 1 ? "guest" : "guests"}
+                        </option>
+                      )
+                    )}
+                  </select>
+                  {fieldErrors.guestCount && (
+                    <p id={errGuestsId} className="mt-1 text-xs font-medium text-[#E6C98A]">
+                      {fieldErrors.guestCount}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="rsvp-meal" className="block text-xs font-semibold text-[#E6C98A]">
+                    Sadya / meal preference
+                  </label>
+                  <select
+                    id="rsvp-meal"
+                    disabled={!attending}
+                    value={mealPreference}
+                    onChange={(e) => setMealPreference(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-[#C49A45]/70 bg-[#120508]/85 px-3 py-2 text-sm text-[#FFF8E9] disabled:opacity-50"
+                  >
+                    {weddingConfig.rsvp.mealOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </fieldset>
 
-            <div>
-              <label
-                htmlFor="rsvp-dietary"
-                className="block text-xs font-semibold text-[#310E17]"
-              >
-                Dietary notes (optional)
-              </label>
-              <input
-                id="rsvp-dietary"
-                type="text"
-                maxLength={weddingConfig.rsvp.dietaryMaxLen}
-                value={dietary}
-                onChange={(e) => setDietary(e.target.value)}
-                placeholder="Allergies or accessibility requests"
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-sm text-[#310E17]"
-              />
-            </div>
+              <fieldset disabled={!attending}>
+                <legend className="text-xs font-semibold text-[#E6C98A]">
+                  Celebrations attending
+                </legend>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {weddingConfig.rsvp.events.map((evId) => (
+                    <label
+                      key={evId}
+                      className="flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md border border-[#C49A45]/60 bg-[#120508]/70 px-3 py-1 text-xs capitalize text-[#FFF8E9]"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={attending && events.includes(evId)}
+                        onChange={() => toggleEvent(evId)}
+                        className="accent-[#C49A45]"
+                      />
+                      {evId}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-            <div>
-              <label
-                htmlFor="rsvp-message"
-                className="block text-xs font-semibold text-[#310E17]"
-              >
-                Warm note for the families (optional)
-              </label>
-              <textarea
-                id="rsvp-message"
-                rows={2}
-                maxLength={weddingConfig.rsvp.messageMaxLen}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#C49A45] bg-white px-3 py-2 text-sm text-[#310E17]"
-              />
-            </div>
-
-            {status === "error" && (
-              <div
-                role="alert"
-                className="rounded-lg border border-[#651C27] bg-[#651C27]/10 p-3 text-xs text-[#310E17]"
-              >
-                <p className="font-semibold">{statusMessage}</p>
-                <p className="mt-1">
-                  Fallback phone:{" "}
-                  <a href={`tel:${phoneTel}`} className="underline">
-                    {phoneDisplay}
-                  </a>
-                </p>
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onPointerDown={startHold}
-                onPointerUp={cancelHold}
-                onPointerLeave={cancelHold}
-                onPointerCancel={cancelHold}
-                disabled={status === "sending"}
-                className="relative min-h-[44px] flex-1 overflow-hidden rounded-lg border border-[#C49A45] bg-[#310E17] px-4 py-2.5 text-xs font-semibold text-[#FFF8E9] disabled:opacity-50"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 bg-[#651C27] transition-none"
-                  style={{ width: `${holdProgress * 100}%` }}
+              <div>
+                <label htmlFor="rsvp-dietary" className="block text-xs font-semibold text-[#E6C98A]">
+                  Dietary notes (optional)
+                </label>
+                <input
+                  id="rsvp-dietary"
+                  type="text"
+                  maxLength={weddingConfig.rsvp.dietaryMaxLen}
+                  value={dietary}
+                  onChange={(e) => setDietary(e.target.value)}
+                  placeholder="Allergies or accessibility requests"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#C49A45]/70 bg-[#120508]/80 px-3 py-2 text-sm text-[#FFF8E9] placeholder-[#D9C5A0]/55"
                 />
-                <span className="relative z-10">
-                  {status === "sending"
-                    ? "Sealing..."
-                    : holdProgress > 0
-                      ? "Keep holding to seal..."
-                      : "Hold brass seal (0.7s)"}
-                </span>
-              </button>
+              </div>
 
-              <Button
-                type="submit"
-                variant="primary"
-                disabled={status === "sending"}
-              >
-                {status === "sending" ? "Sending..." : "Submit RSVP"}
-              </Button>
-            </div>
-          </form>
-        )}
+              <div>
+                <label htmlFor="rsvp-message" className="block text-xs font-semibold text-[#E6C98A]">
+                  Warm note for the families (optional)
+                </label>
+                <textarea
+                  id="rsvp-message"
+                  rows={2}
+                  maxLength={weddingConfig.rsvp.messageMaxLen}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="mt-1 w-full rounded-md border border-[#C49A45]/70 bg-[#120508]/80 px-3 py-2 text-sm text-[#FFF8E9]"
+                />
+              </div>
+
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="rounded-md border border-[#E6C98A]/60 bg-[#651C27]/40 p-3 text-xs text-[#FFF8E9]"
+                >
+                  <p className="font-semibold">{statusMessage}</p>
+                  <p className="mt-1">
+                    Fallback phone:{" "}
+                    <a href={`tel:${phoneTel}`} className="underline">
+                      {phoneDisplay}
+                    </a>
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onPointerDown={startHold}
+                  onPointerUp={cancelHold}
+                  onPointerLeave={cancelHold}
+                  onPointerCancel={cancelHold}
+                  disabled={status === "sending"}
+                  className="relative min-h-[44px] flex-1 overflow-hidden rounded-md border border-[#C49A45] bg-[#140509] px-4 py-2.5 text-xs font-semibold text-[#E6C98A] disabled:opacity-50"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 bg-[#651C27] transition-none"
+                    style={{ width: `${holdProgress * 100}%` }}
+                  />
+                  <span className="relative z-10">
+                    {status === "sending"
+                      ? "Sealing..."
+                      : holdProgress > 0
+                        ? "Keep holding to seal..."
+                        : "Hold brass seal (0.7s)"}
+                  </span>
+                </button>
+
+                <Button type="submit" variant="primary" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending..." : "Submit RSVP"}
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
+
+        {/* Bottom Wooden & Brass Scroll Roller */}
+        <div className="relative flex items-center px-1" aria-hidden="true">
+          <span className="vintage-scroll-finial shrink-0" />
+          <div className="vintage-scroll-roller -mx-1 flex-1" />
+          <span className="vintage-scroll-finial shrink-0" />
+        </div>
       </div>
     </section>
   );

@@ -72,12 +72,7 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
             slug === "#muhurtham")
         ) {
           if (slug === "#sadya") {
-            const serveBtn = page.locator("#sadya").getByRole("button", { name: "Serve next" });
-            for (let d = 0; d < 19; d++) {
-              await serveBtn.click();
-              await page.waitForTimeout(85);
-            }
-            await page.waitForTimeout(300);
+            await page.waitForTimeout(250);
           }
           await page.waitForTimeout(450);
           await page.screenshot({

@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import assetsManifest from "../../assets.json";
+import React from "react";
 import { CHAPTERS } from "@/config/chapters";
 import { weddingConfig } from "@/config/wedding.config";
 import { Button } from "@/components/ui/Button";
@@ -19,11 +18,6 @@ export function FinaleChapter({ onReturnBeginning }: FinaleProps) {
   const triggerWave = useUIStore((s) => s.triggerFinaleWave);
   const resetAll = useUIStore((s) => s.resetAllInteractions);
 
-  const [creditsOpen, setCreditsOpen] = useState(false);
-
-  // Deduplicate grouped credits nicely while listing every single asset from assets.json
-  const creditItems = useMemo(() => assetsManifest.assets, []);
-
   const handleReturn = () => {
     resetAll();
     onReturnBeginning();
@@ -33,77 +27,45 @@ export function FinaleChapter({ onReturnBeginning }: FinaleProps) {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-28 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-2xl rounded-2xl border border-[#C49A45]/90 bg-[#310E17]/94 p-6 text-center text-[#FFF8E9] shadow-2xl backdrop-blur-md sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
-          Chapter 12 · Vilakkumadam &amp; Courtyard Lamps
-        </p>
-        <h2 className="font-display mt-2 text-3xl font-semibold text-[#FFF8E9] sm:text-5xl">
-          With love and gratitude, {weddingConfig.couple.bride.display} &amp;{" "}
-          {weddingConfig.couple.groom.display}
-        </h2>
-        <div className="mt-2 flex items-center justify-center gap-3 text-base text-[#E6C98A]">
-          <MalayalamLabel ml={weddingConfig.couple.bride.ml} />
-          <MalayalamLabel ml={weddingConfig.couple.groom.ml} />
-        </div>
-
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#D9C5A0] sm:text-base">
-          {weddingConfig.couple.closingLine}
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {!waveStarted && (
-            <Button onClick={triggerWave} variant="primary">
-              Light the first lamp ✦
-            </Button>
-          )}
-          {waveStarted && (
-            <span className="rounded-full border border-[#C49A45] bg-[#651C27] px-4 py-2 text-xs font-semibold text-[#FFF8E9]">
-              {allLit ? "All lamps lit across the courtyard ✦" : "Lighting courtyard lamps..."}
+      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-28 pt-24 text-center text-[#FFF8E9]">
+        <div className="mx-auto max-w-2xl">
+          <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98A]">
+            Chapter 12 · Vilakkumadam &amp; Courtyard Lamps
+          </p>
+          <h2 className="font-display cinema-title-shadow mt-2 text-4xl font-semibold text-[#FFF8E9] sm:text-6xl">
+            With love and gratitude, {weddingConfig.couple.bride.display} &amp;{" "}
+            {weddingConfig.couple.groom.display}
+          </h2>
+          <div className="cinema-text-shadow mt-2 flex items-center justify-center gap-4 text-base text-[#E6C98A]">
+            <MalayalamLabel ml={weddingConfig.couple.bride.ml} />
+            <span aria-hidden="true" className="text-xs text-[#C49A45]">
+              ✦
             </span>
-          )}
-          <Button onClick={handleReturn} variant="secondary">
-            Return to the beginning ↑
-          </Button>
-        </div>
+            <MalayalamLabel ml={weddingConfig.couple.groom.ml} />
+          </div>
 
-        {/* Visual Credits generated directly from assets.json */}
-        <div className="mt-7 border-t border-[#C49A45]/40 pt-4 text-left">
-          <button
-            type="button"
-            onClick={() => setCreditsOpen((v) => !v)}
-            aria-expanded={creditsOpen}
-            className="flex min-h-[44px] w-full items-center justify-between text-xs font-semibold uppercase tracking-widest text-[#E6C98A]"
-          >
-            <span>Visual Credits &amp; Disclaimers ({creditItems.length} verified assets)</span>
-            <span>{creditsOpen ? "−" : "+"}</span>
-          </button>
+          <p className="cinema-text-shadow mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#FFF8E9]/95 sm:text-base">
+            {weddingConfig.couple.closingLine}
+          </p>
 
-          {creditsOpen && (
-            <div className="mt-3 space-y-2 text-xs text-[#D9C5A0]">
-              <p className="rounded border border-[#C49A45]/40 bg-[#651C27]/30 p-2.5 text-[#FFF8E9]">
-                <strong>Visual Craft Note:</strong> All temple scenes honor traditional
-                Kerala architectural motifs and custom videography while keeping sanctum
-                interiors and deities private. Wedding halls and banquet scenes are
-                custom-crafted digital illustrations.
-              </p>
-              <ul className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
-                {creditItems.map((asset) => (
-                  <li
-                    key={asset.id}
-                    className="rounded border border-[#C49A45]/25 bg-[#1E080E]/70 px-3 py-1.5"
-                  >
-                    <span className="font-semibold text-[#FFF8E9]">{asset.name}</span> ·{" "}
-                    <span>{asset.attribution}</span> ·{" "}
-                    <span className="text-[#E6C98A]">{asset.licence}</span>
-                    {asset.modified && " (adapted)"}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {!waveStarted && (
+              <Button onClick={triggerWave} variant="primary">
+                Light the first lamp ✦
+              </Button>
+            )}
+            {waveStarted && (
+              <span className="rounded-full border border-[#C49A45] bg-[#651C27]/85 px-4 py-2 text-xs font-semibold text-[#FFF8E9]">
+                {allLit ? "All lamps lit across the courtyard ✦" : "Lighting courtyard lamps..."}
+              </span>
+            )}
+            <Button onClick={handleReturn} variant="secondary">
+              Return to the beginning ↑
+            </Button>
+          </div>
         </div>
       </div>
     </section>

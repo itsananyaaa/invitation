@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0] — Card-Free Editorial Cinema Layout & Dark Vintage Scroll RSVP
+- **Card-Free Editorial Flow:** Replaced opaque cards in Chapters 01–04, 06, 08, 09, 11, and 12 with feathered dark gradient scrims and luminous ivory/gold typography (`Cormorant Garamond` + `Hanken Grotesk`) so the 40-second Guruvayur videography remains the focal visual character, keeping cards strictly on Our Story (`05-OurStory.tsx`) and The Wedding Celebrations (`07-Celebrations.tsx`).
+- **Focused Cleanup:** Removed the Sadya interactive dish box (`09-Sadya.tsx`), RSVP privacy disclaimer (`10-RSVP.tsx`), Finale Visual Credits section (`12-Finale.tsx`), and top-right Motion toggle button (`InvitationShell.tsx`).
+- **Dark Vintage Heirloom Scroll RSVP:** Redesigned Chapter 10 RSVP (`10-RSVP.tsx`) as an ornate dark rosewood-and-brass heirloom scroll with top/bottom turned rollers and deep-plum/gold inputs matching the twilight desk backdrop.
+
 ## [0.3.0] — Unified 40-Second Native-HD Master Video Integration
 - **Full 12-Chapter Continuous Video Pipeline:** Replaced partial 3-clip sheets with the unified 40-second continuous Kerala wedding journey (`public/videos/master-journey.mp4`), extracted at full native 720p clarity (`1280×720` per cell, 240 frames across 60 `2×2` WebP sheets `public/videos/sheets/master-00..59.webp` at `0.92` quality) via `scripts/extract-video-sheets.mjs`.
 - **Harmonic Gemini Watermark Erasure:** Auto-detected the exact corner sparkle mask from dark video frames and applied 80-iteration Gauss-Seidel SOR Laplace restoration with micro film-grain matching so 100% of widescreen composition stays uncropped with zero watermark trace.

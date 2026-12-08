@@ -29,33 +29,35 @@ export function ThresholdChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-20 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto max-w-xl rounded-2xl border border-[#C49A45]/80 bg-[#310E17]/84 px-5 py-4 text-[#FFF8E9] shadow-xl backdrop-blur-md">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E6C98A]">
-          Chapter 03 · Nilavilakku &amp; Nirapara
-        </p>
-        <h2 className="font-display mt-1 text-2xl font-semibold text-[#FFF8E9] sm:text-3xl">
-          Step in with us
-        </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#FFF8E9]/95 sm:text-sm">
-          In many Kerala weddings, families welcome guests across the timber threshold with
-          a lit brass nilavilakku, a nirapara brimming with paddy, and thalappoli plates
-          bearing warm flames and flowers.
-        </p>
+      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-24 pt-20 text-center text-[#FFF8E9]">
+        <div className="mx-auto max-w-2xl">
+          <p className="cinema-text-shadow text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
+            Chapter 03 · Nilavilakku &amp; Nirapara
+          </p>
+          <h2 className="font-display cinema-title-shadow mt-1.5 text-3xl font-semibold text-[#FFF8E9] sm:text-5xl">
+            Step in with us
+          </h2>
+          <p className="cinema-text-shadow mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-[#FFF8E9] sm:text-sm">
+            In many Kerala weddings, families welcome guests across the timber threshold with
+            a lit brass nilavilakku, a nirapara brimming with paddy, and thalappoli plates
+            bearing warm flames and flowers.
+          </p>
 
-        <div className="mt-3.5 flex flex-wrap items-center gap-3">
-          <Button
-            onClick={handleLight}
-            variant={lampLit ? "secondary" : "primary"}
-            aria-pressed={lampLit}
-          >
-            {lampLit ? "Lamp Lit · Turn Off" : "Light the lamp"}
-          </Button>
-          <Button onClick={handleBell} variant="secondary">
-            Ring temple bell
-          </Button>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <Button
+              onClick={handleLight}
+              variant={lampLit ? "secondary" : "primary"}
+              aria-pressed={lampLit}
+            >
+              {lampLit ? "Lamp Lit · Turn Off" : "Light the lamp"}
+            </Button>
+            <Button onClick={handleBell} variant="secondary">
+              Ring temple bell
+            </Button>
+          </div>
         </div>
       </div>
     </section>

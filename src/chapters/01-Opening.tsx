@@ -51,35 +51,46 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
       className="chapter-viewport pointer-events-none relative z-10 flex flex-col items-center justify-center px-4 py-12 text-center safe-top"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto my-auto max-w-2xl rounded-3xl border border-[#C49A45]/60 bg-[#310E17]/74 px-6 py-6 text-[#FFF8E9] shadow-2xl backdrop-blur-md sm:px-10 sm:py-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#E6C98A]">
-          The Wedding of · Guruvayur, Kerala
-        </p>
+      <div className="cinema-scrim-radial pointer-events-auto mx-auto my-auto max-w-2xl px-6 py-10 text-[#FFF8E9]">
+        <div className="mx-auto flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-[#E6C98A]/70" aria-hidden="true" />
+          <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.34em] text-[#E6C98A]">
+            The Wedding of · Guruvayur, Kerala
+          </p>
+          <span className="h-px w-10 bg-[#E6C98A]/70" aria-hidden="true" />
+        </div>
 
-        <h1 className="font-display mt-2 text-5xl font-semibold tracking-tight text-[#FFF8E9] sm:text-7xl">
+        <h1 className="font-display cinema-title-shadow mt-3 text-6xl font-semibold tracking-tight text-[#FFF8E9] sm:text-8xl">
           {weddingConfig.couple.bride.display}{" "}
           <span className="font-normal italic text-[#E6C98A]">&amp;</span>{" "}
           {weddingConfig.couple.groom.display}
         </h1>
 
-        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3 text-base text-[#E6C98A]">
+        <div className="cinema-text-shadow mt-2 flex flex-wrap items-center justify-center gap-4 text-base text-[#E6C98A]">
           <MalayalamLabel ml={weddingConfig.couple.bride.ml} />
+          <span aria-hidden="true" className="text-xs text-[#C49A45]">
+            ✦
+          </span>
           <MalayalamLabel ml={weddingConfig.couple.groom.ml} />
         </div>
 
-        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FFF8E9]/95 sm:text-base">
+        <p className="cinema-text-shadow mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#FFF8E9] sm:text-base">
           {weddingConfig.couple.welcomeLine}
         </p>
 
-        <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#C49A45]/80 bg-[#1F080E]/80 px-5 py-1.5 text-xs font-semibold tracking-wide text-[#FFF8E9] sm:text-sm">
+        <div className="mt-5 inline-flex items-center justify-center rounded-full border border-[#E6C98A]/70 bg-[#1B070C]/70 px-5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#FFF8E9] backdrop-blur-sm sm:text-sm">
           <span>{dateDisplay}</span>
         </div>
 
-        <div className="mt-5 flex flex-col items-center gap-2">
-          <Button onClick={handleEnter} variant="primary" className="px-8 py-3 text-base shadow-md">
+        <div className="mt-6 flex flex-col items-center gap-2.5">
+          <Button
+            onClick={handleEnter}
+            variant="primary"
+            className="px-9 py-3 text-base shadow-lg"
+          >
             Enter Invitation
           </Button>
-          <p className="text-xs font-medium text-[#E6C98A]">
+          <p className="cinema-text-shadow text-xs font-medium tracking-wider text-[#E6C98A]">
             Scroll gently or use the chapter menu below
           </p>
         </div>

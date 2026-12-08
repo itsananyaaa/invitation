@@ -31,23 +31,24 @@ export function CelebrationsChapter() {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="pointer-events-none relative z-10 flex flex-col justify-end px-4 pb-24 pt-16"
+      className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-6xl rounded-2xl border border-[#C49A45]/80 bg-[#FFF8E9]/94 p-5 shadow-xl backdrop-blur-md sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#651C27]">
-              Chapter 07 · Gatherings &amp; Attire
+      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-24 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[#FFF8E9]">
+            <div>
+              <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.26em] text-[#E6C98A]">
+                Chapter 07 · Gatherings &amp; Attire
+              </p>
+              <h2 className="font-display cinema-title-shadow mt-1 text-3xl font-semibold text-[#FFF8E9] sm:text-5xl">
+                The Wedding Celebrations
+              </h2>
+            </div>
+            <p className="cinema-text-shadow text-xs text-[#E6C98A]">
+              Activate any card to view venue, dress code, and swatches
             </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold text-[#310E17] sm:text-4xl">
-              The Wedding Celebrations
-            </h2>
           </div>
-          <p className="text-xs text-[#493022]">
-            Activate any card to view venue, dress code, and swatches
-          </p>
-        </div>
 
         {/* Horizontal snap rail on narrow screens, 5-column or 3-column grid on wide screens */}
         <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
@@ -195,6 +196,7 @@ export function CelebrationsChapter() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </section>

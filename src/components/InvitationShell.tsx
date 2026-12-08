@@ -12,7 +12,6 @@ import { LiveRegion } from "@/components/a11y/LiveRegion";
 import { GlobalDemoBanner } from "@/components/ui/DemoBadge";
 import { ChapterNav } from "@/components/ChapterNav";
 import { MuteToggle } from "@/components/MuteToggle";
-import { ReducedMotionToggle } from "@/components/ReducedMotionToggle";
 import { QualityBadge } from "@/components/QualityBadge";
 import { JasminePetalOverlay } from "@/components/JasminePetalOverlay";
 
@@ -128,9 +127,8 @@ export function InvitationShell() {
         <div ref={ytHostRef} />
       </div>
 
-      {/* Top-right accessibility & sound controls */}
+      {/* Top-right sound control */}
       <header className="fixed right-3 top-3 z-40 flex items-center gap-2 safe-top">
-        <ReducedMotionToggle />
         <MuteToggle />
       </header>
 
