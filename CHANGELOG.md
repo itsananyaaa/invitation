@@ -1,7 +1,7 @@
 # Changelog
 
-## [0.1.0] — Phase 0A & Phase 0 Foundations
-- Cloned reference showcase repository into `/reference` (read-only, gitignored) and documented architectural decisions in `docs/ARCHITECTURE.md`.
-- Completed cultural and architectural research on Guruvayur Sree Krishna Temple, Kerala Hindu wedding rituals, and Kerala Sadya serving order in `docs/RESEARCH.md`.
-- Sourced verified CC0 PBR textures from Poly Haven, verified Wikimedia Commons CC0 architectural reference, synthesized original CC0 temple bell and dawn ambience audio, built an original procedural `nilavilakku.glb` (9.2 KB meshopt), and generated consistent celebration/sadya artwork tracked in `assets.json`.
-- Implemented Zod-validated `wedding.config.ts` with `demo()` wrappers, Malayalam `verified` flags, `verify:assets`, `check:live`, and `generate:docs`.
+## [0.1.0] — Complete Build & Audit (Phases 0A–10)
+- **Phase 0A:** Researched Guruvayur Sree Krishna Temple architecture, Kerala wedding customs, and documented Sadya serving order (`docs/RESEARCH.md`). Verified Poly Haven CC0 textures, Wikimedia Commons CC0 architectural reference, synthesized CC0 audio, built procedural `nilavilakku.glb` (9.2 KB), and generated celebration/sadya assets (`assets.json`, `docs/ASSETS.md`, `docs/ASSET-PROMPTS.md`, `docs/REPLACE-ME.md`).
+- **Phases 0–1:** Scaffolded Next.js 15 App Router, React 19, TypeScript strict, Tailwind v4 tokens, Zod-validated `wedding.config.ts`, `chapters.ts`, `quality.ts`, `ScrollEngine` (Lenis + GSAP), `cameraPath`, `lighting`, `sceneManager`, `SustainedPerfGovernor`, `audio`, Poster Mode, and `?debug=1` telemetry HUD.
+- **Phases 2–7:** Built `DawnWorld`, `ThresholdWorld`, `HeritageHallWorld`, `CourtyardWorld`, `DioramaWorld`, and `SadyaWorld` with semantic HTML chapters 01–09, accessible modal gallery, 5-wick Muhurtham reveal + IST `.ics`/Google Calendar utilities, 5 celebration flip cards, rotatable venue diorama, and 19-course Sadya serving order.
+- **Phases 8–10:** Implemented server persistence (`fileStore`, `upstashStore`, `supabaseStore`, `browserDemo`), rate limiting, moderation, idempotency, RSVP & Blessings chapters 10–11, `NightWorld` & Chapter 12 Finale with generated Visual Credits, and passed full unit, build, Playwright E2E, Axe WCAG 2.2 AA, and 3-loop WebGL memory plateau audits.
