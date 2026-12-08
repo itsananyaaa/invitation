@@ -1,0 +1,789 @@
+{
+  "generatedOn": "2026-12-08",
+  "assets": [
+    {
+      "id": "audio-bell-chime",
+      "name": "Synthesized Audio — bell-chime",
+      "author": "Project WebAudio/DSP Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Original CC0 synthesized Kerala bell chime audio",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-12"
+      ],
+      "localPath": "/audio/bell-chime.wav",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "audio-dawn-ambience",
+      "name": "Synthesized Audio — dawn-ambience",
+      "author": "Project WebAudio/DSP Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Original CC0 synthesized Kerala dawn ambience audio",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-12"
+      ],
+      "localPath": "/audio/dawn-ambience.wav",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "event-art-muhurtham",
+      "name": "Celebration Card Artwork — muhurtham",
+      "author": "AI Generated Placeholder (Gemini Image Model)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder artwork for muhurtham celebration card (AI-generated, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-7"
+      ],
+      "localPath": "/images/events/muhurtham.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "event-art-nischayam",
+      "name": "Celebration Card Artwork — nischayam",
+      "author": "AI Generated Placeholder (Gemini Image Model)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder artwork for nischayam celebration card (AI-generated, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-7"
+      ],
+      "localPath": "/images/events/nischayam.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "event-art-preparations",
+      "name": "Celebration Card Artwork — preparations",
+      "author": "AI Generated Placeholder (Gemini Image Model)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder artwork for preparations celebration card (AI-generated, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-7"
+      ],
+      "localPath": "/images/events/preparations.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "event-art-reception",
+      "name": "Celebration Card Artwork — reception",
+      "author": "AI Generated Placeholder (Gemini Image Model)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder artwork for reception celebration card (AI-generated, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-7"
+      ],
+      "localPath": "/images/events/reception.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "event-art-sadya",
+      "name": "Celebration Card Artwork — sadya",
+      "author": "AI Generated Placeholder (Gemini Image Model)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder artwork for sadya celebration card (AI-generated, Illustrative)",
+      "modified": true,
+      "usedIn": [
+        "chapter-7"
+      ],
+      "localPath": "/images/events/sadya.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-ada-pradhaman",
+      "name": "Sadya Dish Sprite — ada-pradhaman",
+      "author": "Project Procedural Illustration (PIL)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Procedural top-down placeholder illustration for ada-pradhaman",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/ada-pradhaman.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": false
+    },
+    {
+      "id": "sadya-dish-avial",
+      "name": "Sadya Dish Sprite — avial",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for avial (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/avial.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-erissery",
+      "name": "Sadya Dish Sprite — erissery",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for erissery (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/erissery.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-inji-curry",
+      "name": "Sadya Dish Sprite — inji-curry",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for inji-curry (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/inji-curry.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-kaalan",
+      "name": "Sadya Dish Sprite — kaalan",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for kaalan (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/kaalan.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-kichadi",
+      "name": "Sadya Dish Sprite — kichadi",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for kichadi (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/kichadi.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-mango-pickle",
+      "name": "Sadya Dish Sprite — mango-pickle",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for mango-pickle (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/mango-pickle.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-matta-rice",
+      "name": "Sadya Dish Sprite — matta-rice",
+      "author": "Project Procedural Illustration (PIL)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Procedural top-down placeholder illustration for matta-rice",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/matta-rice.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": false
+    },
+    {
+      "id": "sadya-dish-naranga-curry",
+      "name": "Sadya Dish Sprite — naranga-curry",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for naranga-curry (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/naranga-curry.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-nendran-banana",
+      "name": "Sadya Dish Sprite — nendran-banana",
+      "author": "Project Procedural Illustration (PIL)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Procedural top-down placeholder illustration for nendran-banana",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/nendran-banana.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": false
+    },
+    {
+      "id": "sadya-dish-olan",
+      "name": "Sadya Dish Sprite — olan",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for olan (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/olan.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-pachadi",
+      "name": "Sadya Dish Sprite — pachadi",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for pachadi (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/pachadi.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-palada-payasam",
+      "name": "Sadya Dish Sprite — palada-payasam",
+      "author": "Project Procedural Illustration (PIL)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Procedural top-down placeholder illustration for palada-payasam",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/palada-payasam.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": false
+    },
+    {
+      "id": "sadya-dish-pappadam",
+      "name": "Sadya Dish Sprite — pappadam",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for pappadam (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/pappadam.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-parippu",
+      "name": "Sadya Dish Sprite — parippu",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for parippu (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/parippu.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-rasam",
+      "name": "Sadya Dish Sprite — rasam",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for rasam (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/rasam.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-sambar",
+      "name": "Sadya Dish Sprite — sambar",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for sambar (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/sambar.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-sharkara-varatti",
+      "name": "Sadya Dish Sprite — sharkara-varatti",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for sharkara-varatti (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/sharkara-varatti.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-thoran",
+      "name": "Sadya Dish Sprite — thoran",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for thoran (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/thoran.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "sadya-dish-upperi",
+      "name": "Sadya Dish Sprite — upperi",
+      "author": "AI Generated Placeholder (Gemini Image Model, cropped & alpha-matted)",
+      "sourceUrl": "local://docs/ASSET-PROMPTS.md",
+      "licence": "ORIGINAL",
+      "attribution": "Generated placeholder top-down dish cut-out for upperi (AI-generated)",
+      "modified": true,
+      "usedIn": [
+        "chapter-9"
+      ],
+      "localPath": "/images/sadya/upperi.png",
+      "verifiedOn": "2026-12-08",
+      "aiGenerated": true
+    },
+    {
+      "id": "nilavilakku-procedural",
+      "name": "Kerala Bell-Metal Nilavilakku (Procedural 3D Model)",
+      "author": "Project Procedural Generator (inspired by Kerala bell-metal forms & connect2vineeth CC BY 4.0 reference)",
+      "sourceUrl": "https://sketchfab.com/3d-models/kerala-lamp-lowpoly-nilavilakku-08bf16615d7945ac9f457ac6b359f584",
+      "licence": "CC0-1.0",
+      "attribution": "Original procedural Kerala Nilavilakku 3D model (CC0); inspired by Kerala bell-metal lamp proportions",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-6",
+        "chapter-8"
+      ],
+      "localPath": "/models/nilavilakku.glb",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-01",
+      "name": "Chapter Fallback Poster — chapter-01",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-01) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-01"
+      ],
+      "localPath": "/posters/chapter-01.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-02",
+      "name": "Chapter Fallback Poster — chapter-02",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-02) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-02"
+      ],
+      "localPath": "/posters/chapter-02.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-03",
+      "name": "Chapter Fallback Poster — chapter-03",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-03) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-03"
+      ],
+      "localPath": "/posters/chapter-03.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-04",
+      "name": "Chapter Fallback Poster — chapter-04",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-04) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-04"
+      ],
+      "localPath": "/posters/chapter-04.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-05",
+      "name": "Chapter Fallback Poster — chapter-05",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-05) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-05"
+      ],
+      "localPath": "/posters/chapter-05.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-06",
+      "name": "Chapter Fallback Poster — chapter-06",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-06) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-06"
+      ],
+      "localPath": "/posters/chapter-06.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-07",
+      "name": "Chapter Fallback Poster — chapter-07",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-07) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-07"
+      ],
+      "localPath": "/posters/chapter-07.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-08",
+      "name": "Chapter Fallback Poster — chapter-08",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-08) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-08"
+      ],
+      "localPath": "/posters/chapter-08.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-09",
+      "name": "Chapter Fallback Poster — chapter-09",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-09) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-09"
+      ],
+      "localPath": "/posters/chapter-09.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-10",
+      "name": "Chapter Fallback Poster — chapter-10",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-10) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-10"
+      ],
+      "localPath": "/posters/chapter-10.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-11",
+      "name": "Chapter Fallback Poster — chapter-11",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-11) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-11"
+      ],
+      "localPath": "/posters/chapter-11.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "poster-chapter-12",
+      "name": "Chapter Fallback Poster — chapter-12",
+      "author": "Project Poster Generator",
+      "sourceUrl": "local://scripts/process-assets.py",
+      "licence": "CC0-1.0",
+      "attribution": "Generated static fallback poster (chapter-12) for WebGL-off Poster Mode",
+      "modified": false,
+      "usedIn": [
+        "chapter-12"
+      ],
+      "localPath": "/posters/chapter-12.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_plaster-diff",
+      "name": "Clay Plaster PBR Texture Set (diff)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_plaster",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Plaster PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-3",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_plaster/diff.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_plaster-nor",
+      "name": "Clay Plaster PBR Texture Set (nor)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_plaster",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Plaster PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-3",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_plaster/nor.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_plaster-rough",
+      "name": "Clay Plaster PBR Texture Set (rough)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_plaster",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Plaster PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-3",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_plaster/rough.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_roof_tiles-diff",
+      "name": "Clay Roof Tiles PBR Texture Set (diff)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_roof_tiles",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Roof Tiles PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-4",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_roof_tiles/diff.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_roof_tiles-nor",
+      "name": "Clay Roof Tiles PBR Texture Set (nor)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_roof_tiles",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Roof Tiles PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-4",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_roof_tiles/nor.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-clay_roof_tiles-rough",
+      "name": "Clay Roof Tiles PBR Texture Set (rough)",
+      "author": "Amal Kumar",
+      "sourceUrl": "https://polyhaven.com/a/clay_roof_tiles",
+      "licence": "CC0-1.0",
+      "attribution": "Clay Roof Tiles PBR Texture Set by Amal Kumar via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-4",
+        "chapter-8"
+      ],
+      "localPath": "/textures/clay_roof_tiles/rough.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-dark_wood-diff",
+      "name": "Dark Wood PBR Texture Set (diff)",
+      "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers",
+      "sourceUrl": "https://polyhaven.com/a/dark_wood",
+      "licence": "CC0-1.0",
+      "attribution": "Dark Wood PBR Texture Set by Dario Barresi, Dimitrios Savva, Rico Cilliers via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-4",
+        "chapter-9"
+      ],
+      "localPath": "/textures/dark_wood/diff.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-dark_wood-nor",
+      "name": "Dark Wood PBR Texture Set (nor)",
+      "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers",
+      "sourceUrl": "https://polyhaven.com/a/dark_wood",
+      "licence": "CC0-1.0",
+      "attribution": "Dark Wood PBR Texture Set by Dario Barresi, Dimitrios Savva, Rico Cilliers via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-4",
+        "chapter-9"
+      ],
+      "localPath": "/textures/dark_wood/nor.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-dark_wood-rough",
+      "name": "Dark Wood PBR Texture Set (rough)",
+      "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers",
+      "sourceUrl": "https://polyhaven.com/a/dark_wood",
+      "licence": "CC0-1.0",
+      "attribution": "Dark Wood PBR Texture Set by Dario Barresi, Dimitrios Savva, Rico Cilliers via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-3",
+        "chapter-4",
+        "chapter-9"
+      ],
+      "localPath": "/textures/dark_wood/rough.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-granite_tile_02-diff",
+      "name": "Granite Tile 02 PBR Texture Set (diff)",
+      "author": "Charlotte Baglioni",
+      "sourceUrl": "https://polyhaven.com/a/granite_tile_02",
+      "licence": "CC0-1.0",
+      "attribution": "Granite Tile 02 PBR Texture Set by Charlotte Baglioni via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-8",
+        "chapter-11",
+        "chapter-12"
+      ],
+      "localPath": "/textures/granite_tile_02/diff.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-granite_tile_02-nor",
+      "name": "Granite Tile 02 PBR Texture Set (nor)",
+      "author": "Charlotte Baglioni",
+      "sourceUrl": "https://polyhaven.com/a/granite_tile_02",
+      "licence": "CC0-1.0",
+      "attribution": "Granite Tile 02 PBR Texture Set by Charlotte Baglioni via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-8",
+        "chapter-11",
+        "chapter-12"
+      ],
+      "localPath": "/textures/granite_tile_02/nor.jpg",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "polyhaven-granite_tile_02-rough",
+      "name": "Granite Tile 02 PBR Texture Set (rough)",
+      "author": "Charlotte Baglioni",
+      "sourceUrl": "https://polyhaven.com/a/granite_tile_02",
+      "licence": "CC0-1.0",
+      "attribution": "Granite Tile 02 PBR Texture Set by Charlotte Baglioni via Poly Haven, CC0 1.0",
+      "modified": false,
+      "usedIn": [
+        "chapter-2",
+        "chapter-8",
+        "chapter-11",
+        "chapter-12"
+      ],
+      "localPath": "/textures/granite_tile_02/rough.jpg",
+      "verifiedOn": "2026-12-08"
+    }
+  ]
+}

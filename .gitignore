@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Reference (read-only study copy, excluded from build & git)
+/reference/
+/docs/references/
+
+# Local runtime data & test artifacts
+/.data/
+/playwright-report/
+/test-results/
+/.vitest/
+
+# Debug & env
+npm-debug.log*
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
