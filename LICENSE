@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-Notice Regarding Third-Party Media, Fonts & Libraries:
-This MIT License applies strictly to the original source code authored in this
-repository. Third-party fonts, PBR textures, open-source/commercial libraries
-(including GSAP), streamed audio embeds, AI-generated placeholder media, and
-sample couple imagery remain governed by their respective licences and usage
-terms documented in THIRD_PARTY_LICENSES.md and assets.json.
