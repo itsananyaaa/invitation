@@ -22,7 +22,7 @@ declare global {
         opts: {
           height?: string | number;
           width?: string | number;
-          videoId: string;
+          videoId?: string;
           playerVars?: Record<string, string | number>;
           events?: {
             onReady?: (e: { target: YTPlayer }) => void;
@@ -47,6 +47,7 @@ class InvitationAudioManager {
   private ytErrored = false;
   private ytInitStarted = false;
   private unlocked = false;
+  private hasTrustedGesture = false;
   private muted = false;
 
   public mountYouTubePlayer(hostEl: HTMLElement | null): void {
@@ -60,46 +61,59 @@ class InvitationAudioManager {
     }
     this.ytInitStarted = true;
 
+    // Pre-create iframe with explicit autoplay + compute-pressure permission before YT embed boots
+    let iframeEl = hostEl.querySelector("iframe");
+    if (!iframeEl) {
+      const origin = encodeURIComponent(window.location.origin);
+      iframeEl = document.createElement("iframe");
+      iframeEl.id = "sv-yt-player";
+      iframeEl.width = "200";
+      iframeEl.height = "113";
+      iframeEl.title = "Background Classical Instrumental — Sitar & Flute";
+      iframeEl.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure";
+      iframeEl.src =
+        `https://www.youtube.com/embed/${YOUTUBE_TRACK_ID}` +
+        `?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_TRACK_ID}` +
+        `&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&origin=${origin}`;
+      hostEl.appendChild(iframeEl);
+    }
+
     const createPlayer = () => {
       if (!window.YT?.Player || this.ytPlayer) return;
-      this.ytPlayer = new window.YT.Player(hostEl, {
-        width: "200",
-        height: "113",
-        videoId: YOUTUBE_TRACK_ID,
-        playerVars: {
-          autoplay: 1,
-          mute: 1,
-          loop: 1,
-          playlist: YOUTUBE_TRACK_ID,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          rel: 0,
-          playsinline: 1,
-          enablejsapi: 1,
-          origin: window.location.origin,
-        },
+      this.ytPlayer = new window.YT.Player(iframeEl, {
         events: {
           onReady: (e) => {
             this.ytReady = true;
             this.ytPlayer = e.target;
             e.target.setVolume(72);
-            // Keep video pre-buffered in Chrome even prior to user gesture
+
+            const browserActivated =
+              typeof navigator !== "undefined" &&
+              !!(navigator as Navigator & { userActivation?: { hasBeenActive?: boolean } })
+                .userActivation?.hasBeenActive;
+
+            if (this.muted) {
+              e.target.mute();
+              return;
+            }
+
+            // Always start muted first so Chrome lets YouTube stream & buffer without halting at t=0
             try {
+              e.target.mute();
               e.target.playVideo();
             } catch {
               // Ignore
             }
-            if (!this.muted && this.unlocked) {
+
+            if (this.hasTrustedGesture || browserActivated) {
               try {
                 e.target.unMute();
+                e.target.setVolume(72);
                 e.target.playVideo();
               } catch {
-                // Will unmute cleanly on first trusted gesture
+                // Will retry cleanly on gesture
               }
-            } else if (this.muted) {
-              e.target.mute();
             }
           },
           onStateChange: (e) => {
@@ -164,14 +178,54 @@ class InvitationAudioManager {
 
   public isActivelyPlayingUnmuted(): boolean {
     if (this.muted) return true; // Nothing expected when muted
-    const wavPlaying = !!this.ambience && !this.ambience.paused;
-    return this.ytPlaying || wavPlaying;
+    if (this.ytErrored) {
+      return !!this.ambience && !this.ambience.paused;
+    }
+    if (this.ytPlayer && this.ytReady) {
+      const st = this.ytPlayer.getPlayerState?.();
+      const stillMuted = this.ytPlayer.isMuted?.() ?? true;
+      if (st === 1 && !stillMuted) {
+        this.ytPlaying = true;
+        return true;
+      }
+    }
+    return this.ytPlaying;
   }
 
-  public unlockAndSync(muted: boolean): void {
-    if (!weddingConfig.features.audio || typeof window === "undefined") return;
-    this.muted = muted;
+  /**
+   * Probes browser autoplay permission silently on load without breaking pre-buffered YT playback.
+   */
+  public tryAutoStartOnLoad(): void {
+    if (!weddingConfig.features.audio || typeof window === "undefined" || this.muted) return;
 
+    this.ensureAudioElements();
+    const browserActivated = !!(
+      navigator as Navigator & { userActivation?: { hasBeenActive?: boolean } }
+    ).userActivation?.hasBeenActive;
+
+    if (browserActivated) {
+      this.hasTrustedGesture = true;
+      this.ensureWebAudio();
+      this.syncPlayback();
+      return;
+    }
+
+    if (this.ambience) {
+      void this.ambience
+        .play()
+        .then(() => {
+          // Browser allowed unmuted autoplay on cold load/refresh!
+          this.hasTrustedGesture = true;
+          this.ensureWebAudio();
+          this.syncPlayback();
+        })
+        .catch(() => {
+          // Autoplay gated by browser until first interaction; YT continues buffering muted
+        });
+    }
+  }
+
+  private ensureAudioElements(): void {
     if (!this.unlocked) {
       this.unlocked = true;
       this.ambience = new Audio("/audio/dawn-ambience.wav");
@@ -181,7 +235,13 @@ class InvitationAudioManager {
       this.bell = new Audio("/audio/bell-chime.wav");
       this.bell.volume = 0.72;
     }
+  }
 
+  public unlockAndSync(muted: boolean): void {
+    if (!weddingConfig.features.audio || typeof window === "undefined") return;
+    this.muted = muted;
+    this.hasTrustedGesture = true;
+    this.ensureAudioElements();
     this.ensureWebAudio();
     this.syncPlayback();
   }
@@ -189,7 +249,7 @@ class InvitationAudioManager {
   public setMuted(muted: boolean): void {
     this.muted = muted;
     if (!this.unlocked && !muted) {
-      this.unlockAndSync(false);
+      this.tryAutoStartOnLoad();
       return;
     }
     this.syncPlayback();
@@ -210,20 +270,26 @@ class InvitationAudioManager {
       return;
     }
 
-    if (this.ytPlayer && this.ytReady && !this.ytErrored) {
+    if (this.ytPlayer && this.ytReady && !this.ytErrored && this.hasTrustedGesture) {
       try {
         this.ytPlayer.unMute();
         this.ytPlayer.setVolume(72);
         this.ytPlayer.playVideo();
-        const st = this.ytPlayer.getPlayerState?.();
-        const stillMuted = this.ytPlayer.isMuted?.() ?? false;
-        this.ytPlaying = st === 1 && !stillMuted;
+        window.setTimeout(() => {
+          if (this.muted || !this.ytPlayer) return;
+          const st = this.ytPlayer.getPlayerState?.();
+          const stillMuted = this.ytPlayer.isMuted?.() ?? true;
+          this.ytPlaying = st === 1 && !stillMuted;
+          if (this.ytPlaying && this.ambience && !this.ambience.paused) {
+            this.ambience.pause();
+          }
+        }, 250);
       } catch {
         // Fallback bed handles initial gesture if player is still buffering
       }
     }
 
-    if (this.ambience && !this.ytPlaying) {
+    if (this.ambience && !this.ytPlaying && this.hasTrustedGesture) {
       void this.ambience.play().catch(() => {});
     }
   }

@@ -50,27 +50,24 @@ export function InvitationShell() {
   useEffect(() => {
     audioManager.mountYouTubePlayer(ytHostRef.current);
 
-    // Attempt optimistic music start on load if permitted by browser policy
-    const tryStartAudio = () => {
-      const store = useUIStore.getState();
-      if (!store.muted) {
-        store.unlockAudio();
-        audioManager.unlockAndSync(false);
-      }
-    };
-    tryStartAudio();
+    // Attempt optimistic music start on load/refresh if permitted by browser autoplay policy
+    const store = useUIStore.getState();
+    if (!store.muted) {
+      audioManager.tryAutoStartOnLoad();
+    }
 
-    // Retry cleanly on real trusted user activation gestures until playback confirms unmuted
+    // Retry cleanly on ANY interaction anywhere on the page until YouTube confirms unmuted playback
     const onTrustedGesture = () => {
-      const store = useUIStore.getState();
-      if (store.muted) return;
-      if (!store.audioUnlocked || !audioManager.isActivelyPlayingUnmuted()) {
-        store.unlockAudio();
+      const current = useUIStore.getState();
+      if (current.muted) return;
+      if (!current.audioUnlocked || !audioManager.isActivelyPlayingUnmuted()) {
+        current.unlockAudio();
         audioManager.unlockAndSync(false);
       }
     };
 
     window.addEventListener("pointerdown", onTrustedGesture, { capture: true, passive: true });
+    window.addEventListener("mousedown", onTrustedGesture, { capture: true, passive: true });
     window.addEventListener("click", onTrustedGesture, { capture: true, passive: true });
     window.addEventListener("touchstart", onTrustedGesture, { capture: true, passive: true });
     window.addEventListener("keydown", onTrustedGesture, { capture: true, passive: true });
@@ -103,6 +100,7 @@ export function InvitationShell() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("pointerdown", onTrustedGesture, { capture: true });
+      window.removeEventListener("mousedown", onTrustedGesture, { capture: true });
       window.removeEventListener("click", onTrustedGesture, { capture: true });
       window.removeEventListener("touchstart", onTrustedGesture, { capture: true });
       window.removeEventListener("keydown", onTrustedGesture, { capture: true });
