@@ -9,9 +9,9 @@ interface YTPlayer {
   pauseVideo: () => void;
   mute: () => void;
   unMute: () => void;
-  setVolume: (v: number) => void;
+  isMuted?: () => boolean;
   getPlayerState?: () => number;
-  destroy?: () => void;
+  setVolume: (v: number) => void;
 }
 
 declare global {
@@ -27,6 +27,7 @@ declare global {
           events?: {
             onReady?: (e: { target: YTPlayer }) => void;
             onStateChange?: (e: { data: number }) => void;
+            onError?: () => void;
           };
         }
       ) => YTPlayer;
@@ -41,7 +42,9 @@ class InvitationAudioManager {
   private bell: HTMLAudioElement | null = null;
   private audioCtx: AudioContext | null = null;
   private ytPlayer: YTPlayer | null = null;
+  private ytReady = false;
   private ytPlaying = false;
+  private ytErrored = false;
   private ytInitStarted = false;
   private unlocked = false;
   private muted = false;
@@ -60,11 +63,12 @@ class InvitationAudioManager {
     const createPlayer = () => {
       if (!window.YT?.Player || this.ytPlayer) return;
       this.ytPlayer = new window.YT.Player(hostEl, {
-        width: "240",
-        height: "135",
+        width: "200",
+        height: "113",
         videoId: YOUTUBE_TRACK_ID,
         playerVars: {
           autoplay: 1,
+          mute: 0,
           loop: 1,
           playlist: YOUTUBE_TRACK_ID,
           controls: 0,
@@ -74,33 +78,55 @@ class InvitationAudioManager {
           rel: 0,
           playsinline: 1,
           enablejsapi: 1,
+          origin: window.location.origin,
         },
         events: {
           onReady: (e) => {
+            this.ytReady = true;
             this.ytPlayer = e.target;
-            e.target.setVolume(62);
+            e.target.setVolume(65);
             if (!this.muted) {
+              // Attempt immediate unmuted start on load; fall back to muted pre-buffer if browser restricts
               try {
                 e.target.unMute();
                 e.target.playVideo();
               } catch {
                 e.target.mute();
+                e.target.playVideo();
               }
+              window.setTimeout(() => {
+                if (!this.muted && !this.ytPlaying && this.ytPlayer) {
+                  try {
+                    this.ytPlayer.mute();
+                    this.ytPlayer.playVideo();
+                  } catch {
+                    // Ignore
+                  }
+                }
+              }, 350);
             } else {
               e.target.mute();
             }
           },
           onStateChange: (e) => {
-            // 1 === PLAYING, 0 === ENDED
             if (e.data === 1) {
-              this.ytPlaying = true;
-              if (this.ambience && !this.ambience.paused) {
+              // Actually playing unmuted?
+              const isStillMuted = this.ytPlayer?.isMuted?.() ?? false;
+              this.ytPlaying = !isStillMuted;
+              if (this.ytPlaying && this.ambience && !this.ambience.paused) {
                 this.ambience.pause();
               }
             } else if (e.data === 0) {
               this.ytPlayer?.playVideo();
             } else if (e.data === 2) {
               this.ytPlaying = false;
+            }
+          },
+          onError: () => {
+            this.ytErrored = true;
+            this.ytPlaying = false;
+            if (!this.muted && this.ambience) {
+              void this.ambience.play().catch(() => {});
             }
           },
         },
@@ -143,6 +169,12 @@ class InvitationAudioManager {
     return this.audioCtx;
   }
 
+  public isActivelyPlayingUnmuted(): boolean {
+    if (this.muted) return true; // Nothing expected when muted
+    const wavPlaying = !!this.ambience && !this.ambience.paused;
+    return this.ytPlaying || wavPlaying;
+  }
+
   public unlockAndSync(muted: boolean): void {
     if (!weddingConfig.features.audio || typeof window === "undefined") return;
     this.muted = muted;
@@ -173,43 +205,40 @@ class InvitationAudioManager {
   private syncPlayback(): void {
     if (this.muted) {
       this.ambience?.pause();
-      if (this.ytPlayer) {
+      if (this.ytPlayer && this.ytReady) {
         try {
           this.ytPlayer.mute();
           this.ytPlayer.pauseVideo();
         } catch {
-          // Ignore YT iframe state timing errors
+          // Ignore YT iframe timing
         }
       }
+      this.ytPlaying = false;
       return;
     }
 
-    if (this.ytPlayer) {
+    if (this.ytPlayer && this.ytReady && !this.ytErrored) {
       try {
         this.ytPlayer.unMute();
-        this.ytPlayer.setVolume(62);
+        this.ytPlayer.setVolume(65);
         this.ytPlayer.playVideo();
       } catch {
         // Fallback bed handles initial gesture if player is still buffering
       }
     }
 
-    // Play soft acoustic bed until YouTube track starts streaming cleanly
     if (this.ambience && !this.ytPlaying) {
       void this.ambience.play().catch(() => {});
     }
   }
 
   /**
-   * Plays an instant, resonant bronze Kerala temple bell chime via Web Audio API
-   * plus the bundled WAV buffer so every tap produces an unmistakable bell ring.
+   * Plays a resonant multi-partial bronze temple bell chime immediately on user click.
    */
   public playBellChime(): void {
     if (!weddingConfig.features.audio || typeof window === "undefined") {
       return;
     }
-
-    // Direct user gesture on the bell should always unlock & sound audible immediately
     if (!this.unlocked) {
       this.unlockAndSync(this.muted);
     }
@@ -224,13 +253,12 @@ class InvitationAudioManager {
         master.gain.exponentialRampToValueAtTime(0.0008, now + 2.9);
         master.connect(ctx.destination);
 
-        // Authentic South Indian bronze bell partials (inharmonic overtones + warm hum)
         const partials: Array<[number, number, number]> = [
-          [261.63, 0.35, 2.8], // Warm fundamental hum
-          [523.25, 0.52, 2.4], // Primary strike tone
-          [1046.5, 0.28, 1.8], // Bright bronze octave
-          [1396.9, 0.16, 1.3], // Metallic bell crown ring
-          [1975.5, 0.09, 0.75], // Initial clapper transient
+          [261.63, 0.35, 2.8],
+          [523.25, 0.52, 2.4],
+          [1046.5, 0.28, 1.8],
+          [1396.9, 0.16, 1.3],
+          [1975.5, 0.09, 0.75],
         ];
 
         for (const [freq, amp, decay] of partials) {

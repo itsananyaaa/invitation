@@ -50,18 +50,30 @@ export function InvitationShell() {
   useEffect(() => {
     audioManager.mountYouTubePlayer(ytHostRef.current);
 
-    const onFirstGesture = () => {
+    // Attempt optimistic music start on load if permitted by browser policy
+    const tryStartAudio = () => {
       const store = useUIStore.getState();
-      if (!store.audioUnlocked) {
+      if (!store.muted) {
         store.unlockAudio();
-        audioManager.unlockAndSync(useUIStore.getState().muted);
+        audioManager.unlockAndSync(false);
+      }
+    };
+    tryStartAudio();
+
+    // Retry cleanly on real trusted user activation gestures until playback confirms unmuted
+    const onTrustedGesture = () => {
+      const store = useUIStore.getState();
+      if (store.muted) return;
+      if (!store.audioUnlocked || !audioManager.isActivelyPlayingUnmuted()) {
+        store.unlockAudio();
+        audioManager.unlockAndSync(false);
       }
     };
 
-    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
-    window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
-    window.addEventListener("wheel", onFirstGesture, { once: true, passive: true });
-    window.addEventListener("keydown", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("pointerdown", onTrustedGesture, { passive: true });
+    window.addEventListener("click", onTrustedGesture, { passive: true });
+    window.addEventListener("touchend", onTrustedGesture, { passive: true });
+    window.addEventListener("keydown", onTrustedGesture, { passive: true });
 
     const engine = new ScrollEngine();
     engineRef.current = engine;
@@ -90,10 +102,10 @@ export function InvitationShell() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("touchstart", onFirstGesture);
-      window.removeEventListener("wheel", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
+      window.removeEventListener("pointerdown", onTrustedGesture);
+      window.removeEventListener("click", onTrustedGesture);
+      window.removeEventListener("touchend", onTrustedGesture);
+      window.removeEventListener("keydown", onTrustedGesture);
       window.removeEventListener("keydown", onKeyDown);
       engine.destroy();
       engineRef.current = null;
@@ -123,10 +135,10 @@ export function InvitationShell() {
       <ScrollVideoStage />
       <JasminePetalOverlay />
 
-      {/* Continuous Background Classical Music (YouTube Sitar & Flute) */}
+      {/* Continuous Background Classical Music (YouTube Sitar & Flute — real viewport dimensions prevent browser suspension) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 right-0 h-px w-px overflow-hidden opacity-0"
+        className="pointer-events-none fixed bottom-0 right-0 z-0 h-[113px] w-[200px] overflow-hidden opacity-[0.005]"
       >
         <div ref={ytHostRef} />
       </div>

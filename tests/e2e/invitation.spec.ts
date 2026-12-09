@@ -141,11 +141,11 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await expect(page.locator("#celebrations")).not.toContainText("Palette Swatches");
     await expect(flipBtn).toContainText("Sacred Highlights");
 
-    // Ch8: Venue links, disabled concierge button, diorama rotate
+    // Ch8: Venue links, disabled concierge button, and clean diorama view (no drag toolbar)
     const venueSec = page.locator("#venue");
     await venueSec.scrollIntoViewIfNeeded();
     await expect(venueSec.getByRole("button", { name: "Family Desk" })).toBeDisabled();
-    await venueSec.getByRole("button", { name: "Rotate diorama right" }).click();
+    await expect(venueSec.getByRole("button", { name: "Rotate diorama right" })).toHaveCount(0);
     await expect(venueSec.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute(
       "href",
       /Guruvayur\+Sree\+Krishna\+Temple/

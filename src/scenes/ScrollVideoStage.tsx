@@ -76,12 +76,13 @@ function startPriorityPreloader() {
   if (priorityLoaderRunning || typeof window === "undefined") return;
   priorityLoaderRunning = true;
 
-  // Immediately warm opening hero sheets (0..4) for zero-delay entrance clarity
-  for (let i = 0; i <= 4 && i < TOTAL_SHEETS; i++) {
-    ensureSheetLoaded(i);
+  // Immediately warm Opening frames + key anchor sheets for all 12 chapters so jumping never buffers
+  const keyAnchors = [0, 1, 2, 5, 9, 16, 23, 28, 32, 35, 45, 48, 53, 59];
+  for (const idx of keyAnchors) {
+    if (idx < TOTAL_SHEETS) ensureSheetLoaded(idx);
   }
 
-  // Stream remaining sheets cleanly in small waves prioritizing nearest to current rail
+  // Stream remaining intermediate sheets in fast parallel waves prioritizing current scroll position
   const loadBatch = () => {
     if (SHEET_CACHE.size >= TOTAL_SHEETS) return;
     const currentRail = useUIStore.getState().railProgress;
@@ -97,14 +98,14 @@ function startPriorityPreloader() {
     if (remaining.length === 0) return;
 
     remaining.sort((a, b) => Math.abs(a - centerSheet) - Math.abs(b - centerSheet));
-    const batch = remaining.slice(0, 4);
+    const batch = remaining.slice(0, 8);
     let pending = batch.length;
     for (const idx of batch) {
       const img = ensureSheetLoaded(idx);
       const done = () => {
         pending--;
         if (pending === 0) {
-          window.setTimeout(loadBatch, 25);
+          window.setTimeout(loadBatch, 8);
         }
       };
       if (img.complete) done();
@@ -115,7 +116,7 @@ function startPriorityPreloader() {
     }
   };
 
-  window.setTimeout(loadBatch, 120);
+  window.setTimeout(loadBatch, 40);
 }
 
 function findNearestReadySheet(targetSheet: number): { sheet: number; cell: number } | null {
@@ -151,8 +152,7 @@ function drawCoverImageFrame(
   sh: number,
   cw: number,
   ch: number,
-  alpha: number,
-  panX = 0
+  alpha: number
 ) {
   if (alpha <= 0.005 || !img.complete || img.naturalWidth === 0) return;
   const imgAspect = sw / sh;
@@ -170,16 +170,6 @@ function drawCoverImageFrame(
     dh = ch;
     dw = ch * imgAspect;
     dx = (cw - dw) / 2;
-  }
-
-  // Slight overscan when horizontal diorama panning is active so edges never expose background
-  if (panX !== 0) {
-    const extra = Math.abs(panX) * 2 + 24;
-    const scale = (dw + extra) / dw;
-    dw *= scale;
-    dh *= scale;
-    dx = (cw - dw) / 2 + panX;
-    dy = (ch - dh) / 2;
   }
 
   ctx.save();
@@ -243,10 +233,7 @@ export function ScrollVideoStage() {
       const cw = canvas.width;
       const ch = canvas.height;
 
-      const dioramaPan =
-        rail >= 6.7 && rail <= 8.2 ? Math.sin(state.venueRotationRad) * (cw * 0.032) : 0;
-
-      const drawKey = `${rail.toFixed(4)}|${cw}x${ch}|${sheetLoadVersion}|${state.thresholdLampLit}|${state.muhurthamLitWicks.length}|${state.activeEventTint}|${dioramaPan.toFixed(1)}|${state.finaleWaveStarted}`;
+      const drawKey = `${rail.toFixed(4)}|${cw}x${ch}|${sheetLoadVersion}|${state.thresholdLampLit}|${state.muhurthamLitWicks.length}|${state.activeEventTint}|${state.finaleWaveStarted}`;
 
       if (drawKey !== lastDrawKey) {
         lastDrawKey = drawKey;
@@ -266,14 +253,13 @@ export function ScrollVideoStage() {
         if (s0 + 1 < TOTAL_SHEETS) ensureSheetLoaded(s0 + 1);
         if (s0 - 1 >= 0) ensureSheetLoaded(s0 - 1);
 
-        ctx.clearRect(0, 0, cw, ch);
-
-        const drawFrame = (frameIdx: number, alpha: number) => {
+        const drawFrame = (frameIdx: number, alpha: number, shouldClear = false) => {
           const sheetIdx = Math.floor(frameIdx / PER_SHEET);
           const cellIdx = frameIdx % PER_SHEET;
           const img = SHEET_CACHE.get(sheetIdx);
 
           if (img && img.complete && img.naturalWidth > 0) {
+            if (shouldClear) ctx.clearRect(0, 0, cw, ch);
             const col = cellIdx % COLS;
             const row = Math.floor(cellIdx / COLS);
             drawCoverImageFrame(
@@ -285,8 +271,7 @@ export function ScrollVideoStage() {
               CELL_H,
               cw,
               ch,
-              alpha,
-              dioramaPan
+              alpha
             );
             return true;
           }
@@ -296,6 +281,7 @@ export function ScrollVideoStage() {
           if (fallback) {
             const fbImg = SHEET_CACHE.get(fallback.sheet);
             if (fbImg) {
+              if (shouldClear) ctx.clearRect(0, 0, cw, ch);
               const col = fallback.cell % COLS;
               const row = Math.floor(fallback.cell / COLS);
               drawCoverImageFrame(
@@ -307,8 +293,7 @@ export function ScrollVideoStage() {
                 CELL_H,
                 cw,
                 ch,
-                alpha,
-                dioramaPan
+                alpha
               );
               return true;
             }
@@ -316,9 +301,9 @@ export function ScrollVideoStage() {
           return false;
         };
 
-        drawFrame(f0, 1);
-        if (blend > 0.02 && f1 !== f0) {
-          drawFrame(f1, blend);
+        const drawnPrimary = drawFrame(f0, 1, true);
+        if (drawnPrimary && blend > 0.02 && f1 !== f0) {
+          drawFrame(f1, blend, false);
         }
 
         // Interactive golden lamp flare overlay for Threshold (Ch3) & Muhurtham (Ch6)

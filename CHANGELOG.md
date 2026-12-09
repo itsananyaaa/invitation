@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0] — Burgundy Opening Restoration, Clean Venue, Auto-Music & Solo Showcase Documentation
+- **Opening Card & Flanking Portraits (`01-Opening.tsx`):** Restored the deep reddish-burgundy frosted title card (`bg-[#310E17]/78` with Antique Gold border & blur backdrop) anchored at centre while trimming mobile corner clip overlap cleanly so desktop/tablet frames show the Bride & Groom leaning beside the card and mobile frames cleanly showcase the Guruvayur East Nada gateway behind the card.
+- **Venue Cleanup (`08-Venue.tsx`, `DioramaWorld.tsx`, `uiStore.ts`):** Removed the horizontal diorama drag overlay and rotation toolbar (`Rotate diorama left/right`) plus unused `venueRotationRad`/`rotateVenue` store state.
+- **Continuous Classical Audio (`audio.ts`, `InvitationShell.tsx`):** Expanded the hidden YouTube IFrame container to `200×113` (preventing headless suspension), added `window.location.origin` & mute-prebuffer fallback with WAV fallback, and kept lightweight gesture unlock listeners active until unmuted Sitar & Flute playback (`CqXjW27NlHs`) runs cleanly.
+- **Scroll Stage Buffering & Dead Code Removal (`ScrollVideoStage.tsx`):** Added eager chapter-anchor sheet preloading + zero-clear canvas guard against scroll flash, and removed unused `ReducedMotionToggle.tsx`.
+- **Comprehensive Solo Documentation (`README.md`, `docs/screenshots/`):** Captured clean high-DPI showcase screenshots and authored a full architectural, cultural, and engineering `README.md` crediting **Ananya Biju (`@itsananyaaa`)**.
+
 ## [0.5.0] — Couple Opening Portraits, Auto-On Music & Kerala Wedding Card Refinement
 - **Opening Title Hierarchy & Flanking Couple (`01-Opening.tsx`):** Restructured typography to `THE WEDDING OF` → `Smrithi & Ved` → `at` → `Guruvayur, Kerala`, paired with transparent tightly-trimmed cutouts of the Bride (`public/images/couple/bride.png`, left) and Groom (`public/images/couple/groom.png`, right) gently leaning alongside the title card and smoothly fading out on scroll.
 - **Music Default On (`uiStore.ts`, `audio.ts`, `InvitationShell.tsx`):** Enabled continuous `Sitar & Flute` YouTube instrumental playback (`CqXjW27NlHs`) by default (`muted: false`), triggering immediately on player ready or first touch/wheel/click/key gesture.

@@ -1,10 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import React, { useEffect, useMemo } from "react";
 import { useTexture } from "@react-three/drei";
-import * as THREE from "three";
-import { useUIStore } from "@/stores/uiStore";
 import {
   BRASS_PROPS,
   BELL_METAL_PROPS,
@@ -14,14 +11,10 @@ import {
 
 /**
  * Chapter 8: Guruvayur — The Venue
- * Rotatable brass-based miniature exterior diorama matching Guruvayur East & West Nadas,
+ * Brass-based miniature exterior diorama matching Guruvayur East & West Nadas,
  * hipped Kerala roofs, Deepastambham, Dwajasthambham, and Kulam pond corner.
  */
 export function DioramaWorld({ visible }: { visible: boolean }) {
-  const targetRot = useUIStore((s) => s.venueRotationRad);
-  const reducedMotion = useUIStore((s) => s.reducedMotion);
-  const groupRef = useRef<THREE.Group>(null);
-
   const [roofMap, plasterMap] = useTexture([
     "/textures/clay_roof_tiles/diff.jpg",
     "/textures/clay_plaster/diff.jpg",
@@ -37,16 +30,6 @@ export function DioramaWorld({ visible }: { visible: boolean }) {
     };
   }, [lowerRoofGeo, upperRoofGeo]);
 
-  useFrame((_, dt) => {
-    if (!groupRef.current) return;
-    const alpha = reducedMotion ? 1 : Math.min(1, dt * 12);
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(
-      groupRef.current.rotation.y,
-      targetRot,
-      alpha
-    );
-  });
-
   return (
     <group visible={visible}>
       {/* Tabletop dark teak surface */}
@@ -55,7 +38,7 @@ export function DioramaWorld({ visible }: { visible: boolean }) {
         <meshStandardMaterial color="#3B2518" roughness={0.75} />
       </mesh>
 
-      <group ref={groupRef} position={[0, 0, 0]}>
+      <group position={[0, 0, 0]}>
         {/* Brass diorama plinth */}
         <mesh position={[0, 0.05, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[2.08, 2.22, 0.22, 36]} />

@@ -39,7 +39,6 @@ export interface UIState {
   thresholdBellPulse: number;
   hallScrollProgress: number;
   muhurthamLitWicks: number[];
-  venueRotationRad: number;
   sadyaServedCount: number;
   blessingsCount: number;
   petalBurstSeq: number;
@@ -71,7 +70,6 @@ export interface UIState {
   lightMuhurthamWick: (wickIndex: number) => void;
   toggleMuhurthamWick: (wickIndex: number) => void;
   resetMuhurthamWicks: () => void;
-  rotateVenue: (deltaRad: number) => void;
   serveNextSadyaDish: (maxDishes: number) => void;
   resetSadya: () => void;
   setBlessingsCount: (count: number) => void;
@@ -127,7 +125,6 @@ export const useUIStore = create<UIState>((set, get) => ({
   thresholdBellPulse: 0,
   hallScrollProgress: 0,
   muhurthamLitWicks: [],
-  venueRotationRad: 0,
   sadyaServedCount: 0,
   blessingsCount: 0,
   petalBurstSeq: 0,
@@ -232,8 +229,6 @@ export const useUIStore = create<UIState>((set, get) => ({
       muhurthamLitWicks: [],
       liveAnnouncement: "Muhurtham lamp wicks extinguished. Tap to light again.",
     }),
-  rotateVenue: (deltaRad) =>
-    set((s) => ({ venueRotationRad: s.venueRotationRad + deltaRad })),
   serveNextSadyaDish: (maxDishes) =>
     set((s) => ({
       sadyaServedCount: Math.min(maxDishes, s.sadyaServedCount + 1),
@@ -254,7 +249,6 @@ export const useUIStore = create<UIState>((set, get) => ({
       thresholdBellPulse: 0,
       hallScrollProgress: 0,
       muhurthamLitWicks: [],
-      venueRotationRad: 0,
       sadyaServedCount: 0,
       finaleWaveStarted: false,
       finaleAllLit: false,
