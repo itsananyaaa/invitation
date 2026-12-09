@@ -95,6 +95,7 @@ export const eventRecordSchema = z.object({
   optional: z.boolean(),
   visible: z.boolean(),
   capacityNote: z.string().optional(),
+  highlights: z.array(z.string().min(1)).optional(),
 });
 
 export const sadyaDishSchema = z.object({

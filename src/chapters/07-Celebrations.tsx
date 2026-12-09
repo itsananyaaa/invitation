@@ -46,157 +46,159 @@ export function CelebrationsChapter() {
               </h2>
             </div>
             <p className="cinema-text-shadow text-xs text-[#E6C98A]">
-              Activate any card to view venue, dress code, and swatches
+              Tap any card to explore rituals, venue, and attire
             </p>
           </div>
 
-        {/* Horizontal snap rail on narrow screens, 5-column or 3-column grid on wide screens */}
-        <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
-          {visibleEvents.map((ev) => {
-            const isFlipped = !!flippedMap[ev.id];
-            const tilt = tiltMap[ev.id] ?? { rx: 0, ry: 0 };
-            const startISO = unwrap(ev.startISO);
-            const endISO = unwrap(ev.endISO);
-            const dateText = startISO ? formatISTDate(startISO) : "To be announced";
-            const timeText = startISO ? formatISTTimeRange(startISO, endISO) : "";
-            const venueName =
-              ev.venueRef === "temple"
-                ? weddingConfig.venue.name
-                : unwrap(weddingConfig.venue.celebrationVenue.name);
+          <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
+            {visibleEvents.map((ev) => {
+              const isFlipped = !!flippedMap[ev.id];
+              const tilt = tiltMap[ev.id] ?? { rx: 0, ry: 0 };
+              const startISO = unwrap(ev.startISO);
+              const endISO = unwrap(ev.endISO);
+              const dateText = startISO ? formatISTDate(startISO) : "To be announced";
+              const timeText = startISO ? formatISTTimeRange(startISO, endISO) : "";
+              const venueName =
+                ev.venueRef === "temple"
+                  ? weddingConfig.venue.name
+                  : unwrap(weddingConfig.venue.celebrationVenue.name);
 
-            return (
-              <div
-                key={ev.id}
-                className="perspective-1200 w-[280px] shrink-0 snap-center sm:w-[300px] lg:w-auto"
-                onMouseMove={(e) => {
-                  if (reducedMotion || window.innerWidth < 1024) return;
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                  const ny = (e.clientY - rect.top) / rect.height - 0.5;
-                  setTiltMap((prev) => ({
-                    ...prev,
-                    [ev.id]: { rx: -ny * 6, ry: nx * 6 },
-                  }));
-                  setActiveEventTint(ev.tintHex);
-                }}
-                onMouseLeave={() => {
-                  setTiltMap((prev) => ({ ...prev, [ev.id]: { rx: 0, ry: 0 } }));
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleCard(ev.id, ev.tintHex)}
-                  onFocus={() => setActiveEventTint(ev.tintHex)}
-                  aria-pressed={isFlipped}
-                  className="relative block min-h-[380px] w-full rounded-xl text-left focus-visible:outline-none"
+              return (
+                <div
+                  key={ev.id}
+                  className="perspective-1200 w-[280px] shrink-0 snap-center sm:w-[300px] lg:w-auto"
+                  onMouseMove={(e) => {
+                    if (reducedMotion || window.innerWidth < 1024) return;
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    setTiltMap((prev) => ({
+                      ...prev,
+                      [ev.id]: { rx: -ny * 6, ry: nx * 6 },
+                    }));
+                    setActiveEventTint(ev.tintHex);
+                  }}
+                  onMouseLeave={() => {
+                    setTiltMap((prev) => ({ ...prev, [ev.id]: { rx: 0, ry: 0 } }));
+                  }}
                 >
-                  <div
-                    className={`preserve-3d relative h-[380px] w-full ${
-                      reducedMotion ? "" : "transition-transform duration-500"
-                    }`}
-                    style={{
-                      transform: isFlipped
-                        ? "rotateY(180deg)"
-                        : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => toggleCard(ev.id, ev.tintHex)}
+                    onFocus={() => setActiveEventTint(ev.tintHex)}
+                    aria-pressed={isFlipped}
+                    className="relative block h-[430px] w-full rounded-xl text-left focus-visible:outline-none"
                   >
-                    {/* Front Face */}
                     <div
-                      aria-hidden={isFlipped}
-                      className={`backface-hidden absolute inset-0 flex flex-col overflow-hidden rounded-xl border border-[#C49A45] bg-[#FFF8E9] shadow-md ${
-                        isFlipped ? "invisible" : ""
+                      className={`preserve-3d relative h-full w-full ${
+                        reducedMotion ? "" : "transition-transform duration-500"
                       }`}
+                      style={{
+                        transform: isFlipped
+                          ? "rotateY(180deg)"
+                          : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                      }}
                     >
-                      <div className="relative h-40 w-full overflow-hidden bg-[#D9C5A0]">
-                        <img
-                          src={ev.image}
-                          alt={`${ev.title.en} celebration artwork`}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between p-4">
-                        <div>
-                          <h3 className="font-display text-xl font-semibold text-[#310E17]">
-                            {ev.title.en}
-                          </h3>
-                          <div className="text-xs text-[#493022]">
-                            <MalayalamLabel ml={ev.title.ml} />
-                          </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#493022]">
-                            {ev.meaning}
-                          </p>
+                      {/* Front Face */}
+                      <div
+                        aria-hidden={isFlipped}
+                        className={`backface-hidden absolute inset-0 flex flex-col overflow-hidden rounded-xl border border-[#C49A45] bg-[#FFF8E9] shadow-md ${
+                          isFlipped ? "invisible" : ""
+                        }`}
+                      >
+                        <div className="relative h-40 shrink-0 w-full overflow-hidden bg-[#D9C5A0]">
+                          <img
+                            src={ev.image}
+                            alt={`${ev.title.en} celebration artwork`}
+                            className="h-full w-full object-cover"
+                          />
                         </div>
-                        <div className="border-t border-[#D9C5A0] pt-2.5 text-xs font-medium text-[#310E17]">
-                          <p>{dateText}</p>
-                          {timeText && <p className="text-[#651C27]">{timeText}</p>}
-                          <span className="mt-1 inline-block text-[11px] font-semibold uppercase tracking-wider text-[#651C27]">
-                            Tap for details ↻
+                        <div className="flex flex-1 flex-col justify-between overflow-hidden p-4">
+                          <div>
+                            <h3 className="font-display text-xl font-semibold leading-tight text-[#310E17]">
+                              {ev.title.en}
+                            </h3>
+                            <div className="mt-0.5 text-xs text-[#493022]">
+                              <MalayalamLabel ml={ev.title.ml} />
+                            </div>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#493022]">
+                              {ev.meaning}
+                            </p>
+                          </div>
+                          <div className="border-t border-[#D9C5A0] pt-2.5 text-xs font-medium text-[#310E17]">
+                            <p>{dateText}</p>
+                            {timeText && <p className="text-[#651C27]">{timeText}</p>}
+                            <span className="mt-1.5 inline-block text-[10px] font-semibold uppercase tracking-wider text-[#651C27]">
+                              Tap for rituals &amp; attire ↻
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Back Face: Cultural Rituals, Venue & Attire strictly inside bounds */}
+                      <div
+                        aria-hidden={!isFlipped}
+                        className={`backface-hidden absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-xl border border-[#C49A45] bg-[#2B0C14] p-4 text-[#FFF8E9] shadow-md ${
+                          reducedMotion ? "" : "rotate-y-180"
+                        } ${!isFlipped ? "invisible" : ""}`}
+                      >
+                        <div className="space-y-2">
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6C98A]">
+                              Traditions &amp; Venue
+                            </p>
+                            <h3 className="font-display mt-0.5 text-xl font-semibold leading-tight text-[#FFF8E9]">
+                              {ev.title.en}
+                            </h3>
+                          </div>
+
+                          <p className="text-[11px] leading-snug text-[#FFF8E9]/90">
+                            <strong className="text-[#E6C98A]">Venue:</strong> {venueName}
+                          </p>
+                          <p className="text-[11px] leading-snug text-[#FFF8E9]/90">
+                            <strong className="text-[#E6C98A]">Attire:</strong> {ev.dressCode}
+                          </p>
+
+                          {ev.highlights && ev.highlights.length > 0 && (
+                            <div className="border-t border-[#C49A45]/35 pt-2">
+                              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E6C98A]">
+                                Sacred Highlights
+                              </p>
+                              <ul className="mt-1 space-y-1">
+                                {ev.highlights.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-1.5 text-[11px] leading-snug text-[#FFF8E9]/90"
+                                  >
+                                    <span className="mt-0.5 text-[9px] text-[#E6C98A]" aria-hidden="true">
+                                      ✦
+                                    </span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {ev.capacityNote && weddingConfig.venue.templeCapacityNote.show && (
+                            <p className="rounded border border-[#C49A45]/45 bg-[#651C27]/45 p-1.5 text-[10px] leading-snug text-[#FFF8E9]">
+                              {ev.capacityNote}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="mt-2 shrink-0 border-t border-[#C49A45]/35 pt-2">
+                          <span className="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#E6C98A]">
+                            Tap to flip back ↻
                           </span>
                         </div>
                       </div>
                     </div>
-
-                    {/* Back Face */}
-                    <div
-                      aria-hidden={!isFlipped}
-                      className={`backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl border border-[#C49A45] bg-[#310E17] p-4 text-[#FFF8E9] shadow-md ${
-                        reducedMotion ? "" : "rotate-y-180"
-                      } ${!isFlipped ? "invisible" : ""}`}
-                    >
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-widest text-[#E6C98A]">
-                          Venue &amp; Attire
-                        </p>
-                        <h3 className="font-display mt-1 text-xl font-semibold text-[#FFF8E9]">
-                          {ev.title.en}
-                        </h3>
-                        <p className="mt-2 text-xs text-[#FFF8E9]/90">
-                          <strong className="text-[#E6C98A]">Venue:</strong> {venueName}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[#FFF8E9]/90">
-                          <strong className="text-[#E6C98A]">Dress code:</strong>{" "}
-                          {ev.dressCode}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[#D9C5A0]">
-                          {ev.description}
-                        </p>
-                        {ev.capacityNote && weddingConfig.venue.templeCapacityNote.show && (
-                          <p className="mt-2 rounded border border-[#C49A45]/50 bg-[#651C27]/40 p-2 text-[11px] text-[#FFF8E9]">
-                            {ev.capacityNote}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <p className="mb-1.5 text-[10px] uppercase tracking-wider text-[#E6C98A]">
-                          Palette Swatches
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {ev.swatches.map((sw) => (
-                            <span
-                              key={sw.name}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#C49A45]/60 bg-[#FFF8E9]/10 px-2 py-0.5 text-[10px]"
-                            >
-                              <span
-                                className="h-2.5 w-2.5 rounded-full border border-white/40"
-                                style={{ backgroundColor: sw.hex }}
-                                aria-hidden="true"
-                              />
-                              {sw.name}
-                            </span>
-                          ))}
-                        </div>
-                        <span className="mt-2 inline-block text-[11px] font-semibold uppercase tracking-wider text-[#E6C98A]">
-                          Tap to flip back ↻
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </button>
-              </div>
-            );
-          })}
-        </div>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

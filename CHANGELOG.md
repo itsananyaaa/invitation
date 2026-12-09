@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] — Couple Opening Portraits, Auto-On Music & Kerala Wedding Card Refinement
+- **Opening Title Hierarchy & Flanking Couple (`01-Opening.tsx`):** Restructured typography to `THE WEDDING OF` → `Smrithi & Ved` → `at` → `Guruvayur, Kerala`, paired with transparent tightly-trimmed cutouts of the Bride (`public/images/couple/bride.png`, left) and Groom (`public/images/couple/groom.png`, right) gently leaning alongside the title card and smoothly fading out on scroll.
+- **Music Default On (`uiStore.ts`, `audio.ts`, `InvitationShell.tsx`):** Enabled continuous `Sitar & Flute` YouTube instrumental playback (`CqXjW27NlHs`) by default (`muted: false`), triggering immediately on player ready or first touch/wheel/click/key gesture.
+- **Celebrations Cards & Sadya Prose (`07-Celebrations.tsx`, `wedding.config.ts`, `09-Sadya.tsx`):** Replaced Palette Swatches with authentic documented Hindu Kerala wedding rituals (`Lagna Patrika`, `Mothiram Maattal`, `Manjal Neattu`, `Thalikettu`, `Pudavakoda`, `Sadya`), enforced strict card bounds with matched editorial fonts, and updated Chapter 9 Sadya copy in italic `Cormorant Garamond`.
+- **Live Blessings Cache (`app/api/blessings/route.ts`):** Disabled stale HTTP caching (`no-store`) so new blessings reflect immediately across reloads.
+
 ## [0.4.0] — Card-Free Editorial Cinema Layout & Dark Vintage Scroll RSVP
 - **Card-Free Editorial Flow:** Replaced opaque cards in Chapters 01–04, 06, 08, 09, 11, and 12 with feathered dark gradient scrims and luminous ivory/gold typography (`Cormorant Garamond` + `Hanken Grotesk`) so the 40-second Guruvayur videography remains the focal visual character, keeping cards strictly on Our Story (`05-OurStory.tsx`) and The Wedding Celebrations (`07-Celebrations.tsx`).
 - **Focused Cleanup:** Removed the Sadya interactive dish box (`09-Sadya.tsx`), RSVP privacy disclaimer (`10-RSVP.tsx`), Finale Visual Credits section (`12-Finale.tsx`), and top-right Motion toggle button (`InvitationShell.tsx`).

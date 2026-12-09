@@ -79,9 +79,13 @@ class InvitationAudioManager {
           onReady: (e) => {
             this.ytPlayer = e.target;
             e.target.setVolume(62);
-            if (!this.muted && this.unlocked) {
-              e.target.unMute();
-              e.target.playVideo();
+            if (!this.muted) {
+              try {
+                e.target.unMute();
+                e.target.playVideo();
+              } catch {
+                e.target.mute();
+              }
             } else {
               e.target.mute();
             }

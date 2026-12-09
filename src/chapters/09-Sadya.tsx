@@ -27,11 +27,12 @@ export function SadyaChapter() {
         </div>
       </div>
 
-      {/* Subtle feathered bottom editorial line with zero obstructing boxes */}
+      {/* Lyrical editorial closing verse in aesthetic Cormorant Garamond serif */}
       <div className="cinema-scrim-bottom w-full px-4 pb-24 pt-16 text-center">
-        <p className="cinema-text-shadow mx-auto max-w-xl text-xs font-medium tracking-wide text-[#FFF8E9] sm:text-sm">
-          Golden parippu, crispy upperi, aromatic sambar, and warm palada payasam poured
-          fresh onto the banana leaf in timeless Kerala hospitality.
+        <p className="font-display cinema-title-shadow mx-auto max-w-2xl text-lg italic leading-relaxed tracking-wide text-[#FFF8E9] sm:text-2xl">
+          From crisp upperi at the corner to golden payasam poured last — every flavour
+          laid upon the tender banana leaf as an offering of love, abundance, and
+          togetherness.
         </p>
       </div>
     </section>

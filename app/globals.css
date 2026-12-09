@@ -81,10 +81,10 @@ body {
 
 .cinema-scrim-radial {
   background: radial-gradient(
-    ellipse at center,
-    rgba(24, 7, 11, 0.62) 0%,
-    rgba(24, 7, 11, 0.34) 55%,
-    rgba(24, 7, 11, 0) 100%
+    closest-side at center,
+    rgba(24, 7, 11, 0.56) 0%,
+    rgba(24, 7, 11, 0.28) 55%,
+    rgba(24, 7, 11, 0) 96%
   );
 }
 

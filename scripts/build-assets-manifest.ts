@@ -97,6 +97,22 @@ function buildEntry(rel: string): AssetEntry {
     };
   }
 
+  if (rel.startsWith("/images/couple/")) {
+    const slug = path.basename(rel, ".png");
+    return {
+      id: `couple-portrait-${slug}`,
+      name: `Couple Portrait Cutout — ${slug}`,
+      author: "User Supplied",
+      sourceUrl: "local://public/images/couple",
+      licence: "ORIGINAL",
+      attribution: `Couple portrait figure (${slug}) supplied for the wedding invitation`,
+      modified: true,
+      usedIn: ["chapter-1"],
+      localPath: rel,
+      verifiedOn,
+    };
+  }
+
   if (rel.startsWith("/images/events/")) {
     const slug = path.basename(rel, ".png");
     return {

@@ -160,6 +160,11 @@ const rawWeddingConfig = {
       image: "/images/events/nischayam.png",
       optional: true,
       visible: true,
+      highlights: [
+        "Lagna Patrika reading & auspicious date affirmation",
+        "Mothiram Maattal (ring exchange) with elders' blessings",
+        "Ashtamangalyam & betel-leaf dakshina presentation",
+      ],
     },
     {
       id: "preparations",
@@ -188,6 +193,11 @@ const rawWeddingConfig = {
       image: "/images/events/preparations.png",
       optional: false,
       visible: true,
+      highlights: [
+        "Manjal Neattu (Haldi) turmeric & sandalwood blessing",
+        "Courtyard Nilavilakku lighting with fresh jasmine strands",
+        "Family welcome over warm snacks and traditional music",
+      ],
     },
     {
       id: "muhurtham",
@@ -220,6 +230,11 @@ const rawWeddingConfig = {
       image: "/images/events/muhurtham.png",
       optional: false,
       visible: true,
+      highlights: [
+        "Varane Aanayikkal & Madhuparkam groom welcome",
+        "Thalikettu — tying the sacred Thali at the auspicious hour",
+        "Pudavakoda (kasavu saree gift) & Malakal Charthal garlands",
+      ],
       capacityNote:
         "Temple wedding party limits may apply per Devaswom guidelines; confirm final attendance details with the families.",
     },
@@ -250,6 +265,11 @@ const rawWeddingConfig = {
       image: "/images/events/sadya.png",
       optional: false,
       visible: true,
+      highlights: [
+        "19-course vegetarian feast served on tender plantain leaf",
+        "Upperi, Avial, Olan, Erissery, Sambar & Parippu with ghee",
+        "Crowned with warm Ada Pradhaman & Palada Payasam",
+      ],
     },
     {
       id: "reception",
@@ -278,6 +298,11 @@ const rawWeddingConfig = {
       image: "/images/events/reception.png",
       optional: false,
       visible: true,
+      highlights: [
+        "Brass Uruli candlelit courtyard reception",
+        "Classical Nadaswaram & acoustic sitar-flute recital",
+        "Unhurried portraits and heartfelt fellowship with guests",
+      ],
     },
   ],
   story: [

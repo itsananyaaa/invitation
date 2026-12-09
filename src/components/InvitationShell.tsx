@@ -59,6 +59,8 @@ export function InvitationShell() {
     };
 
     window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("wheel", onFirstGesture, { once: true, passive: true });
     window.addEventListener("keydown", onFirstGesture, { once: true, passive: true });
 
     const engine = new ScrollEngine();
@@ -89,6 +91,8 @@ export function InvitationShell() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("touchstart", onFirstGesture);
+      window.removeEventListener("wheel", onFirstGesture);
       window.removeEventListener("keydown", onFirstGesture);
       window.removeEventListener("keydown", onKeyDown);
       engine.destroy();

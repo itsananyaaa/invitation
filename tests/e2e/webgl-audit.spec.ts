@@ -66,11 +66,17 @@ test.describe("WebGL 3D Journey, Memory Plateau & Visual Verification", () => {
         if (
           loop === 0 &&
           (slug === "#sacred-threshold" ||
+            slug === "#celebrations" ||
             slug === "#sadya" ||
             slug === "#rsvp" ||
             slug === "#finale" ||
             slug === "#muhurtham")
         ) {
+          if (slug === "#celebrations") {
+            await page.locator("#celebrations").getByRole("button", { name: /Nischayam/i }).click();
+            await page.locator("#celebrations").getByRole("button", { name: /Muhurtham/i }).click();
+            await page.waitForTimeout(550);
+          }
           if (slug === "#sadya") {
             await page.waitForTimeout(250);
           }

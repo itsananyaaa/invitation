@@ -32,6 +32,34 @@
       "verifiedOn": "2026-12-08"
     },
     {
+      "id": "couple-portrait-bride",
+      "name": "Couple Portrait Cutout — bride",
+      "author": "User Supplied",
+      "sourceUrl": "local://public/images/couple",
+      "licence": "ORIGINAL",
+      "attribution": "Couple portrait figure (bride) supplied for the wedding invitation",
+      "modified": true,
+      "usedIn": [
+        "chapter-1"
+      ],
+      "localPath": "/images/couple/bride.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "couple-portrait-groom",
+      "name": "Couple Portrait Cutout — groom",
+      "author": "User Supplied",
+      "sourceUrl": "local://public/images/couple",
+      "licence": "ORIGINAL",
+      "attribution": "Couple portrait figure (groom) supplied for the wedding invitation",
+      "modified": true,
+      "usedIn": [
+        "chapter-1"
+      ],
+      "localPath": "/images/couple/groom.png",
+      "verifiedOn": "2026-12-08"
+    },
+    {
       "id": "event-art-muhurtham",
       "name": "Celebration Card Artwork — muhurtham",
       "author": "AI Generated Placeholder (Gemini Image Model)",

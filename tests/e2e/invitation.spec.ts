@@ -43,7 +43,13 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     await expect(page.locator("h1")).toContainText("Smrithi");
+    await expect(page.locator("#opening").getByText("at", { exact: true })).toBeVisible();
+    await expect(page.locator("#opening").getByText("Guruvayur, Kerala", { exact: true })).toBeVisible();
     await expect(page.locator("#opening").getByText("Sunday, 7 February 2027")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Sitar & Flute/i })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
     await expect(page.getByText(/DEMO DATE|DEMO DATA/i)).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Enter Invitation" })).toBeVisible();
 
@@ -127,11 +133,13 @@ test.describe("Smrithi & Ved Kerala 3D Wedding Invitation — Full Audit", () =>
     await wickBtn.click();
     await expect(wickBtn).toHaveText("Light next wick (0/5)");
 
-    // Ch7: Flip celebration card
+    // Ch7: Flip celebration card — verify rituals shown and no Palette Swatches
     const flipBtn = page.locator("#celebrations").getByRole("button", { name: /Nischayam/i });
     await flipBtn.scrollIntoViewIfNeeded();
     await flipBtn.click();
     await expect(flipBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#celebrations")).not.toContainText("Palette Swatches");
+    await expect(flipBtn).toContainText("Sacred Highlights");
 
     // Ch8: Venue links, disabled concierge button, diorama rotate
     const venueSec = page.locator("#venue");

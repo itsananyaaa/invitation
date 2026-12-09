@@ -111,7 +111,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   templeReady: false,
 
   audioUnlocked: false,
-  muted: true,
+  muted: false,
   reducedMotion: false,
   manualReducedMotion: null,
 
