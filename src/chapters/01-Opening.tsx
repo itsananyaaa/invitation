@@ -55,14 +55,15 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
     <section
       id={chapter.slug}
       aria-label={chapter.a11yLabel}
-      className="chapter-viewport pointer-events-none relative z-10 flex flex-col items-center justify-center overflow-x-clip px-2 py-12 text-center safe-top sm:px-4"
+      className="chapter-viewport pointer-events-none relative z-10 flex flex-col items-center justify-center overflow-x-clip px-4 py-12 text-center safe-top"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="relative mx-auto my-auto flex w-full max-w-6xl items-end justify-center">
-        {/* Bride leaning gently against the left edge of the burgundy title card */}
+      {/* Center Title Card strictly aligned at horizontal center (50vw) */}
+      <div className="relative mx-auto my-auto flex w-full max-w-md items-center justify-center lg:max-w-xl">
+        {/* Bride leaning symmetrically against the left edge of the frosted card (extra offset compensates saree clearance) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-20 hidden select-none items-end justify-end md:flex md:w-44 md:-mr-6 lg:w-64 lg:-mr-7 xl:w-72"
+          className="pointer-events-none absolute bottom-0 right-full z-20 hidden select-none md:block md:w-48 md:-mr-14 lg:w-64 lg:-mr-20 xl:w-72 xl:-mr-24"
           style={{
             opacity: coupleOpacity,
             transform: `translate3d(-${coupleDriftPx}px, 0, 0) scale(${0.96 + 0.04 * coupleOpacity})`,
@@ -73,21 +74,21 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
           <img
             src="/images/couple/bride.png"
             alt=""
-            className="max-h-[70dvh] w-full origin-bottom rotate-[2.2deg] object-contain drop-shadow-[0_18px_28px_rgba(12,3,6,0.82)]"
+            className="max-h-[70dvh] w-full origin-bottom rotate-[2deg] object-contain drop-shadow-[0_18px_28px_rgba(12,3,6,0.75)]"
           />
         </div>
 
-        {/* Center Reddish-Burgundy Frosted Title Card */}
-        <div className="pointer-events-auto relative z-10 my-auto max-w-md rounded-3xl border border-[#C49A45]/70 bg-[#310E17]/78 px-6 py-7 text-[#FFF8E9] shadow-2xl backdrop-blur-md sm:px-10 sm:py-9 lg:max-w-xl">
+        {/* Translucent Burgundy Frosted Title Card */}
+        <div className="pointer-events-auto relative z-10 w-full rounded-3xl border border-[#E6C98A]/55 bg-[#310E17]/42 px-6 py-7 text-[#FFF8E9] shadow-[0_24px_60px_rgba(12,3,6,0.55)] backdrop-blur-md sm:px-10 sm:py-9">
           <div className="mx-auto flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#E6C98A]/75 sm:w-12" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#E6C98A]">
+            <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.34em] text-[#E6C98A]">
               The Wedding of
             </p>
             <span className="h-px w-8 bg-[#E6C98A]/75 sm:w-12" aria-hidden="true" />
           </div>
 
-          <h1 className="font-display mt-3 text-5xl font-semibold tracking-tight text-[#FFF8E9] sm:text-7xl">
+          <h1 className="font-display cinema-title-shadow mt-3 text-5xl font-semibold tracking-tight text-[#FFF8E9] sm:text-7xl">
             {weddingConfig.couple.bride.display}{" "}
             <span className="font-normal italic text-[#E6C98A]">&amp;</span>{" "}
             {weddingConfig.couple.groom.display}
@@ -98,33 +99,37 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
             <MalayalamLabel ml={weddingConfig.couple.groom.ml} />
           </div>
 
-          <p className="font-display mt-2 text-2xl italic text-[#E6C98A] sm:text-3xl">at</p>
-          <p className="font-display text-2xl font-medium tracking-wide text-[#FFF8E9] sm:text-4xl">
+          <p className="font-display cinema-text-shadow mt-2 text-2xl italic text-[#E6C98A] sm:text-3xl">at</p>
+          <p className="font-display cinema-title-shadow text-2xl font-medium tracking-wide text-[#FFF8E9] sm:text-4xl">
             Guruvayur, Kerala
           </p>
 
-          <p className="mx-auto mt-3.5 max-w-md text-sm leading-relaxed text-[#FFF8E9]/95 sm:text-base">
+          <p className="cinema-text-shadow mx-auto mt-3.5 max-w-md text-sm leading-relaxed text-[#FFF8E9] sm:text-base">
             {weddingConfig.couple.welcomeLine}
           </p>
 
-          <div className="mt-4 inline-flex items-center justify-center rounded-full border border-[#C49A45]/80 bg-[#1B070C]/80 px-5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#FFF8E9] sm:text-sm">
+          <div className="mt-4 inline-flex items-center justify-center rounded-full border border-[#E6C98A]/65 bg-[#1B070C]/60 px-5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#FFF8E9] sm:text-sm">
             <span>{dateDisplay}</span>
           </div>
 
           <div className="mt-5 flex flex-col items-center gap-2">
-            <Button onClick={handleEnter} variant="primary" className="px-9 py-3 text-base shadow-lg">
+            <Button
+              onClick={handleEnter}
+              variant="primary"
+              className="border-[#E6C98A]/80 bg-[#4A1723]/85 px-9 py-3 text-base shadow-lg hover:bg-[#5E1F2E]"
+            >
               Enter Invitation
             </Button>
-            <p className="text-xs font-medium tracking-wider text-[#E6C98A]">
+            <p className="cinema-text-shadow text-xs font-medium tracking-wider text-[#E6C98A]">
               Scroll gently or use the chapter menu below
             </p>
           </div>
         </div>
 
-        {/* Groom leaning gently against the right edge of the burgundy title card */}
+        {/* Groom leaning symmetrically against the right edge of the frosted card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-20 hidden select-none items-end justify-start md:flex md:w-44 md:-ml-6 lg:w-64 lg:-ml-7 xl:w-72"
+          className="pointer-events-none absolute bottom-0 left-full z-20 hidden select-none md:block md:w-48 md:-ml-5 lg:w-64 lg:-ml-7 xl:w-72 xl:-ml-8"
           style={{
             opacity: coupleOpacity,
             transform: `translate3d(${coupleDriftPx}px, 0, 0) scale(${0.96 + 0.04 * coupleOpacity})`,
@@ -135,7 +140,7 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
           <img
             src="/images/couple/groom.png"
             alt=""
-            className="max-h-[72dvh] w-full origin-bottom -rotate-[2.2deg] object-contain drop-shadow-[0_18px_28px_rgba(12,3,6,0.82)]"
+            className="max-h-[72dvh] w-full origin-bottom -rotate-[2deg] object-contain drop-shadow-[0_18px_28px_rgba(12,3,6,0.75)]"
           />
         </div>
       </div>

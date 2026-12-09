@@ -70,10 +70,10 @@ export function InvitationShell() {
       }
     };
 
-    window.addEventListener("pointerdown", onTrustedGesture, { passive: true });
-    window.addEventListener("click", onTrustedGesture, { passive: true });
-    window.addEventListener("touchend", onTrustedGesture, { passive: true });
-    window.addEventListener("keydown", onTrustedGesture, { passive: true });
+    window.addEventListener("pointerdown", onTrustedGesture, { capture: true, passive: true });
+    window.addEventListener("click", onTrustedGesture, { capture: true, passive: true });
+    window.addEventListener("touchstart", onTrustedGesture, { capture: true, passive: true });
+    window.addEventListener("keydown", onTrustedGesture, { capture: true, passive: true });
 
     const engine = new ScrollEngine();
     engineRef.current = engine;
@@ -102,10 +102,10 @@ export function InvitationShell() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("pointerdown", onTrustedGesture);
-      window.removeEventListener("click", onTrustedGesture);
-      window.removeEventListener("touchend", onTrustedGesture);
-      window.removeEventListener("keydown", onTrustedGesture);
+      window.removeEventListener("pointerdown", onTrustedGesture, { capture: true });
+      window.removeEventListener("click", onTrustedGesture, { capture: true });
+      window.removeEventListener("touchstart", onTrustedGesture, { capture: true });
+      window.removeEventListener("keydown", onTrustedGesture, { capture: true });
       window.removeEventListener("keydown", onKeyDown);
       engine.destroy();
       engineRef.current = null;

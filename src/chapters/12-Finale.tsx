@@ -30,8 +30,8 @@ export function FinaleChapter({ onReturnBeginning }: FinaleProps) {
       className="pointer-events-none relative z-10 flex flex-col justify-end"
       style={{ minHeight: `${chapter.scrollSpanVh}vh` }}
     >
-      <div className="cinema-scrim-bottom pointer-events-auto w-full px-4 pb-28 pt-24 text-center text-[#FFF8E9]">
-        <div className="mx-auto max-w-2xl">
+      <div className="pointer-events-auto flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 pb-16 pt-8 text-center text-[#FFF8E9]">
+        <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-center rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(20,6,9,0.72)_0%,rgba(20,6,9,0.32)_58%,transparent_88%)] px-6 py-10 text-center">
           <p className="cinema-text-shadow text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98A]">
             Chapter 12 · Vilakkumadam &amp; Courtyard Lamps
           </p>
@@ -51,7 +51,7 @@ export function FinaleChapter({ onReturnBeginning }: FinaleProps) {
             {weddingConfig.couple.closingLine}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-3">
             {!waveStarted && (
               <Button onClick={triggerWave} variant="primary">
                 Light the first lamp ✦

@@ -79,7 +79,7 @@ export interface UIState {
   resetAllInteractions: () => void;
 }
 
-const MUTE_STORAGE_KEY = "smrithi-ved-muted";
+const MUTE_STORAGE_KEY = "smrithi-ved-muted-v2";
 const REDUCED_STORAGE_KEY = "smrithi-ved-reduced-motion";
 
 export function readStoredBool(key: string): boolean | null {

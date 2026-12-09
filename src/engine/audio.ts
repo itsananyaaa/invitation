@@ -68,7 +68,7 @@ class InvitationAudioManager {
         videoId: YOUTUBE_TRACK_ID,
         playerVars: {
           autoplay: 1,
-          mute: 0,
+          mute: 1,
           loop: 1,
           playlist: YOUTUBE_TRACK_ID,
           controls: 0,
@@ -84,34 +84,27 @@ class InvitationAudioManager {
           onReady: (e) => {
             this.ytReady = true;
             this.ytPlayer = e.target;
-            e.target.setVolume(65);
-            if (!this.muted) {
-              // Attempt immediate unmuted start on load; fall back to muted pre-buffer if browser restricts
+            e.target.setVolume(72);
+            // Keep video pre-buffered in Chrome even prior to user gesture
+            try {
+              e.target.playVideo();
+            } catch {
+              // Ignore
+            }
+            if (!this.muted && this.unlocked) {
               try {
                 e.target.unMute();
                 e.target.playVideo();
               } catch {
-                e.target.mute();
-                e.target.playVideo();
+                // Will unmute cleanly on first trusted gesture
               }
-              window.setTimeout(() => {
-                if (!this.muted && !this.ytPlaying && this.ytPlayer) {
-                  try {
-                    this.ytPlayer.mute();
-                    this.ytPlayer.playVideo();
-                  } catch {
-                    // Ignore
-                  }
-                }
-              }, 350);
-            } else {
+            } else if (this.muted) {
               e.target.mute();
             }
           },
           onStateChange: (e) => {
             if (e.data === 1) {
-              // Actually playing unmuted?
-              const isStillMuted = this.ytPlayer?.isMuted?.() ?? false;
+              const isStillMuted = this.ytPlayer?.isMuted?.() ?? true;
               this.ytPlaying = !isStillMuted;
               if (this.ytPlaying && this.ambience && !this.ambience.paused) {
                 this.ambience.pause();
@@ -220,8 +213,11 @@ class InvitationAudioManager {
     if (this.ytPlayer && this.ytReady && !this.ytErrored) {
       try {
         this.ytPlayer.unMute();
-        this.ytPlayer.setVolume(65);
+        this.ytPlayer.setVolume(72);
         this.ytPlayer.playVideo();
+        const st = this.ytPlayer.getPlayerState?.();
+        const stillMuted = this.ytPlayer.isMuted?.() ?? false;
+        this.ytPlaying = st === 1 && !stillMuted;
       } catch {
         // Fallback bed handles initial gesture if player is still buffering
       }
