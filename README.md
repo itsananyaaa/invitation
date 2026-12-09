@@ -424,11 +424,15 @@ npm run dev         # Starts dev server at http://localhost:3000
 
 ## Licensing & Third-Party Attributions
 
+### Music & Audio Acknowledgements
+- **Background Classical Instrumental:** *"Most Beautiful Indian Wedding Classical Instrumental | Joyful Background Music | Sitar | Flute"* by **[ClassicalTune](https://www.youtube.com/@ClassicalTune)** — embedded and streamed directly via the official YouTube IFrame Player API ([watch on YouTube](https://www.youtube.com/watch?v=CqXjW27NlHs), Video ID `CqXjW27NlHs`). All musical rights remain with the original creator under the YouTube Standard License; no audio file from the video is downloaded or redistributed in this repository.
+- **Temple Bell Chime & Dawn Ambience (`public/audio/bell-chime.wav`, `public/audio/dawn-ambience.wav`):** Original **CC0-1.0** synthesized WebAudio harmonic chimes and C-tanpura drone pad created in [`scripts/process-assets.py`](scripts/process-assets.py).
+
+### Code, Fonts, Materials & Dependencies
 - **Source Code:** Licensed under the **[MIT License](LICENSE)** (`Copyright © 2026 Ananya Biju`).
-- **Fonts, Textures, Audio & Libraries:** Documented in full in **[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)** and verified mechanically against **`assets.json`** via `npm run verify:assets`:
+- **Full Ledger:** Verified mechanically against **`assets.json`** via `npm run verify:assets` and detailed in **[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)**:
   - **Typography:** Self-hosted **Cormorant Garamond**, **Hanken Grotesk**, and **Noto Serif Malayalam** under **SIL OFL 1.1**.
   - **PBR Materials:** Poly Haven textures (`dark_wood`, `clay_roof_tiles`, `clay_plaster`, `granite_tile_02`) under **CC0-1.0 Universal**.
-  - **Audio:** Original synthesized WAV chimes/ambience (**CC0-1.0**) + YouTube IFrame track streamed via official embed API (**YouTube Standard License**).
   - **Animation Engine:** `gsap` governed by the **GSAP Standard "No Charge" License** alongside MIT npm dependencies (`next`, `react`, `three`, `@react-three/fiber`, `lenis`, `zustand`, `zod`).
   - **Sample Portraits & Demo Video:** Non-MIT showcase assets governed by [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md); replace sample couple media before launching a real wedding invitation.
 

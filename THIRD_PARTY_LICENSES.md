@@ -52,7 +52,7 @@ Verified via the Poly Haven public API and stored under `public/textures/`:
 |---|---|---|
 | `public/audio/bell-chime.wav` | Procedurally synthesized via Python DSP & WebAudio harmonic partials (`scripts/process-assets.py`) | **CC0-1.0 Universal** |
 | `public/audio/dawn-ambience.wav` | Procedurally synthesized C-tanpura harmonic pad (`scripts/process-assets.py`) | **CC0-1.0 Universal** |
-| Classical Sitar & Flute Track (`CqXjW27NlHs`) | Embedded dynamically via official YouTube IFrame Player API (`https://www.youtube.com/watch?v=CqXjW27NlHs`) | **YouTube Standard License** — streamed directly from YouTube; audio file is not redistributed or bundled in this repo. |
+| Classical Sitar & Flute Track (`CqXjW27NlHs`) | *"Most Beautiful Indian Wedding Classical Instrumental \| Joyful Background Music \| Sitar \| Flute"* by **[ClassicalTune](https://www.youtube.com/@ClassicalTune)** — embedded dynamically via official YouTube IFrame Player API ([YouTube link](https://www.youtube.com/watch?v=CqXjW27NlHs)) | **YouTube Standard License** — streamed directly from YouTube; audio file is not redistributed or bundled in this repo. |
 
 ---
 
