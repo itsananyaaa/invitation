@@ -14,6 +14,7 @@
 [![Three.js](https://img.shields.io/badge/Three.js-R3F_9-000000?logo=three.js)](https://threejs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG_2.2_AA-344B35)](https://www.w3.org/TR/WCAG22/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-C49A45.svg)](LICENSE)
 
 **Live Production URL:** [smrithi-ved-invitation.vercel.app](https://smrithi-ved-invitation.vercel.app) · **Author:** **Ananya Biju ([@itsananyaaa](https://github.com/itsananyaaa))**
 
@@ -50,6 +51,7 @@
 - [Project Structure](#project-structure)
 - [Automated Testing & Verification Matrix](#automated-testing--verification-matrix)
 - [Local Setup & Free Cloud Deployment](#local-setup--free-cloud-deployment)
+- [Licensing & Third-Party Attributions](#licensing--third-party-attributions)
 
 ---
 
@@ -417,6 +419,18 @@ npm run dev         # Starts dev server at http://localhost:3000
 1. Push/fork to GitHub and import into **[Vercel](https://vercel.com)** (**Free Hobby Tier** — native Next.js 15 support, zero credit card).
 2. Create a free Redis database at **[Upstash Console](https://console.upstash.com)** and copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
 3. Add the environment variables documented in [`.env.example`](.env.example) (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `ADMIN_TOKEN`, `RATE_LIMIT_SALT`, `NAME_HASH_SALT`) to Vercel Project Settings and redeploy — `/api/health` will switch cleanly to `storageKind: "remote"`.
+
+---
+
+## Licensing & Third-Party Attributions
+
+- **Source Code:** Licensed under the **[MIT License](LICENSE)** (`Copyright © 2026 Ananya Biju`).
+- **Fonts, Textures, Audio & Libraries:** Documented in full in **[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)** and verified mechanically against **`assets.json`** via `npm run verify:assets`:
+  - **Typography:** Self-hosted **Cormorant Garamond**, **Hanken Grotesk**, and **Noto Serif Malayalam** under **SIL OFL 1.1**.
+  - **PBR Materials:** Poly Haven textures (`dark_wood`, `clay_roof_tiles`, `clay_plaster`, `granite_tile_02`) under **CC0-1.0 Universal**.
+  - **Audio:** Original synthesized WAV chimes/ambience (**CC0-1.0**) + YouTube IFrame track streamed via official embed API (**YouTube Standard License**).
+  - **Animation Engine:** `gsap` governed by the **GSAP Standard "No Charge" License** alongside MIT npm dependencies (`next`, `react`, `three`, `@react-three/fiber`, `lenis`, `zustand`, `zod`).
+  - **Sample Portraits & Demo Video:** Non-MIT showcase assets governed by [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md); replace sample couple media before launching a real wedding invitation.
 
 ---
 
