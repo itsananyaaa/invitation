@@ -129,7 +129,7 @@ export function OpeningChapter({ onEnter }: OpeningProps) {
         {/* Groom leaning symmetrically against the right edge of the frosted card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-full z-20 hidden select-none md:block md:w-48 md:-ml-5 lg:w-64 lg:-ml-7 xl:w-72 xl:-ml-8"
+          className="pointer-events-none absolute bottom-0 left-full z-20 hidden select-none md:block md:w-48 md:-ml-8 lg:w-64 lg:-ml-11 xl:w-72 xl:-ml-12"
           style={{
             opacity: coupleOpacity,
             transform: `translate3d(${coupleDriftPx}px, 0, 0) scale(${0.96 + 0.04 * coupleOpacity})`,
